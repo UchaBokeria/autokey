@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import { Inbox, KeyRound, LayoutDashboard, MailOpen, ScrollText, Tags, Wallet } from 'lucide-react'
+import { Inbox, KeyRound, LayoutDashboard, MailOpen, ScrollText, Settings, Tags, Wallet } from 'lucide-react'
 import { setToken } from './lib/api'
 import { CardsPage } from './pages/Cards'
+import { ConfigPage } from './pages/Config'
 import { InboxPage } from './pages/Inbox'
 import { LogsPage } from './pages/Logs'
 import { OTPPage } from './pages/OTP'
@@ -20,6 +21,7 @@ const tabs = [
   { id: 'otp', label: 'OTP', icon: MailOpen },
   { id: 'stock', label: 'Stock', icon: Tags },
   { id: 'logs', label: 'Logs', icon: ScrollText },
+  { id: 'config', label: 'Config', icon: Settings },
 ] as const
 
 type TabId = (typeof tabs)[number]['id']
@@ -74,6 +76,7 @@ export default function App() {
         {tab === 'otp' && <OTPPage />}
         {tab === 'stock' && <StockPage />}
         {tab === 'logs' && <LogsPage />}
+        {tab === 'config' && <ConfigPage />}
       </main>
     </div>
   )

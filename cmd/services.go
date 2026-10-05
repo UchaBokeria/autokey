@@ -1,7 +1,6 @@
 package cmd
 
 import (
-	"encoding/json"
 	"fmt"
 	"net/url"
 	"strings"
@@ -38,9 +37,7 @@ var servicesDomainCmd = &cobra.Command{
 		if len(args) == 0 {
 			all := v.GetStringMap("services")
 			if jsonOut {
-				raw, _ := json.MarshalIndent(all, "", "  ")
-				fmt.Println(string(raw))
-				return nil
+				return emitJSON(all)
 			}
 			if len(all) == 0 {
 				ui.Info("no services configured — services domain omegameta https://host")

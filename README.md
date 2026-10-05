@@ -118,6 +118,16 @@ Every CLI command maps 1:1 to one function — nothing hidden:
 | `browser install` | playwright driver download (one-time) |
 | `services domain [name] [url]` | show/set service base URL |
 
+Global output flags (every data command): `--json` (stdout stays
+pipe-clean — human logs go to stderr, `| jq` works) and
+`-o/--output FILE` (same payload to file, 0600):
+
+```sh
+autokey email mint --json | jq -r .email
+autokey cards list --provider custom --json -o cards.json
+autokey keys generate --provider custom --qty 5 --json | jq -r .email
+```
+
 ## Browser automation (#1)
 
 Per-request headless runs: signup (password-default, OTP fallback) →

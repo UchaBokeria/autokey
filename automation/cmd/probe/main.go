@@ -18,15 +18,16 @@ import (
 
 func main() {
 	var (
-		port   = flag.Int("port", 9223, "Chrome DevTools port")
-		url    = flag.String("url", "", "open fresh tab at URL")
-		attach = flag.String("attach", "", "attach to existing tab id prefix")
-		js     = flag.String("js", "", "JS to evaluate (repeatable)")
-		click  = flag.String("click", "", "click visible text (button kind, exact)")
-		typ    = flag.String("type", "", "keyboard-type text into focused input")
-		wt     = flag.String("waittext", "", "wait until body contains text")
-		shot   = flag.String("shot", "", "screenshot path")
-		wait   = flag.Duration("wait", 8*time.Second, "settle wait")
+		port    = flag.Int("port", 9223, "Chrome DevTools port")
+		url     = flag.String("url", "", "open fresh tab at URL")
+		attach  = flag.String("attach", "", "attach to existing tab id prefix")
+		js      = flag.String("js", "", "JS to evaluate (repeatable)")
+		click   = flag.String("click", "", "click visible text (button kind, exact)")
+		clickxy = flag.String("clickxy", "", "click at viewport coords X,Y")
+		typ     = flag.String("type", "", "keyboard-type text into focused input")
+		wt      = flag.String("waittext", "", "wait until body contains text")
+		shot    = flag.String("shot", "", "screenshot path")
+		wait    = flag.Duration("wait", 8*time.Second, "settle wait")
 	)
 	flag.Parse()
 	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
@@ -66,12 +67,22 @@ func main() {
 	if err != nil {
 		fatal(err)
 	}
-	defer client.Close()
+	defer func() { _ = client.Close() }()
 	sess, err := cdp.AttachTo(ctx, client, tgtID)
 	if err != nil {
 		fatal(err)
 	}
 	time.Sleep(*wait)
+	if *clickxy != "" {
+		var x, y int
+		if _, err := fmt.Sscanf(*clickxy, "%d,%d", &x, &y); err != nil {
+			fatal(fmt.Errorf("bad -clickxy %q (want X,Y): %w", *clickxy, err))
+		}
+		if err := sess.Click(ctx, x, y); err != nil {
+			fatal(err)
+		}
+		fmt.Println("clicked at:", x, y)
+	}
 	if *click != "" {
 		if err := ui.ClickText(ctx, sess, *click, "button", "exact"); err != nil {
 			fatal(err)

@@ -34,6 +34,7 @@ func Execute() error {
 func init() {
 	rootCmd.PersistentFlags().BoolVarP(&verbose, "verbose", "v", false, "verbose output")
 	rootCmd.PersistentFlags().BoolVar(&jsonOut, "json", false, "machine-readable JSON output")
+	rootCmd.PersistentFlags().StringVarP(&outputFile, "output", "o", "", "write payload to file instead of stdout (0600)")
 	rootCmd.PersistentFlags().StringVar(&cfgFile, "config", "", "config file (default ~/.autoApiKeys/config.yaml)")
 	rootCmd.PersistentFlags().BoolVarP(&assumeYes, "yes", "y", false, "assume yes for prompts")
 	rootCmd.PersistentFlags().BoolVar(&dryRun, "dry-run", false, "preview without mutating")

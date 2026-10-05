@@ -28,7 +28,12 @@ user tests manually.
 ## 3. Locator strategy (B3, hard requirement)
 
 Order per element: accessible-label → visible text → role →
-css → xpath. First match wins. IDs/classes are last resort.
+placeholder → css → xpath. First match wins. IDs/classes are last
+resort. Scope covers top document **plus same-origin iframes**
+(billing embeds render out-of-frame; top `innerText` never includes
+them — verified on the mock 2026-10-05). Modal scope is structural:
+native `dialog[open]` where present, overlay container (e.g.
+`div.ov.on`) otherwise — never title/role guessing.
 Profiles declare ordered fallback lists per element. A selector
 health-check dry-run walks every step and fails fast before any
 signup submit. UI change → update profile data, never framework code.
@@ -101,11 +106,31 @@ signup submit. UI change → update profile data, never framework code.
   rejects; `WaitForOTP(email, hardened timeout)` concurrently with
   page load (buffer result); resend-once on timeout, then fail.
   Backend unfinished → expect this path broken until devops ships.
-- Billing: billing page → add payment method → country → PAN/expiry/
+- Billing: billing page → add payment method → country (optional —
+  skipped when absent; the mock has no country step) → PAN/expiry/
   CVV/name → save → wait confirmation token on DOM.
 - Keys: API-keys page → create × qty → collect → return. Persistence
   via unchanged `tryCard` writes.
 - DOB widget modes: profile declares `dob_mode`; try selects-first.
+
+## 8a. Mock verification notes (2026-10-05, localplatform router)
+
+Verified live via `automation/cmd/apikey` (CDP-direct, 5/6 green across
+two fix cycles; failures diagnosed from step logs, fixed, re-verified).
+Applies to the mock; profile steps above stay authoritative for prod:
+
+- Routes need params: bare `/billing` renders shell-only. Rebuild routes
+  from the live location (`origin + route + ?team_id=…&project_id=…`);
+  sidebar clicks mis-land under Comet re-renders (observed → `/status`).
+- Billing is iframe-embedded (`/api/billing/embed`, same-origin):
+  `Add payment method` / `Card details` / card state visible only via
+  iframe-piercing finders; coords need iframe-offset correction.
+- Card modal fields are placeholder-anchored (`Name on card`, `Card
+  number`, `MM/YY`, `CVV`) + `Save`; no country step; card state is
+  in-memory only (no refresh between save and keys; PAN never logged).
+- Auth chooser renders slowly (many `Continue as` rows): wait up to 30s
+  for either landing state before branching (exact `Log into another
+  account`, fallback contains `another account`).
 
 ## 9. CLI + setup
 

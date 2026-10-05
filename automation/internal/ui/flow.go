@@ -31,8 +31,14 @@ type Flow struct {
 	Last     string
 	OTP      string // default 123456
 	KeyName  string
-	ShotDir  string // screenshots land here (captcha evidence etc.)
-	Log      func(format string, args ...any)
+	// Card feeds the billing step (pool card in production, test PAN in mock).
+	// Values never hit logs except last4 on success.
+	CardNumber string
+	CardExp    string // MM/YY
+	CardCVV    string
+	CardName   string
+	ShotDir    string // screenshots land here (captcha evidence etc.)
+	Log        func(format string, args ...any)
 }
 
 func (f *Flow) log(format string, args ...any) {
@@ -55,6 +61,10 @@ func (f *Flow) Run(ctx context.Context, s *cdp.Session) (string, error) {
 	}
 	if err := f.onboarding(ctx, s); err != nil {
 		_ = s.Screenshot(ctx, f.ShotDir+"/fail-onboarding.png")
+		return "", err
+	}
+	if err := f.billing(ctx, s); err != nil {
+		_ = s.Screenshot(ctx, f.ShotDir+"/fail-billing.png")
 		return "", err
 	}
 	key, err := f.apiKey(ctx, s)
@@ -84,18 +94,36 @@ func (f *Flow) auth(ctx context.Context, s *cdp.Session) error {
 		return err
 	}
 	// Account list -> "Log into another account" when present; the mock
-	// may already sit at the identity choice, so tolerate absence. Every
-	// navigation click verifies its effect and retries with fresh coords
-	// (Comet re-renders shift elements mid-click).
+	// may already sit at the identity choice, so tolerate absence. The
+	// chooser renders slowly (many "Continue as" rows), so WAIT for
+	// either landing state first — a single immediate check misses the
+	// button when it renders after the Navigate settle. Every navigation
+	// click verifies its effect and retries with fresh coords (Comet
+	// re-renders shift elements mid-click). Contains fallback covers
+	// into/to wording and split spans.
+	if err := WaitText(ctx, s, 30*time.Second,
+		"Log into another account", "another account", "Use mobile number or email"); err != nil {
+		t, _ := Text(ctx, s, 500)
+		return fmt.Errorf("auth landing: %w (at %.500s)", err, t)
+	}
 	if ok, _ := HasText(ctx, s, "Log into another account", "button", "exact"); ok {
 		f.log("auth: account list -> log into another account")
 		if err := ClickAdvance(ctx, s, "Log into another account", "button", "exact",
 			15*time.Second, 3, "Use mobile number or email", "Log in or create an account"); err != nil {
 			return err
 		}
+	} else if ok, _ := HasText(ctx, s, "another account", "button", "contains"); ok {
+		f.log("auth: account list -> another-account fallback (contains)")
+		if err := ClickAdvance(ctx, s, "another account", "button", "contains",
+			15*time.Second, 3, "Use mobile number or email", "Log in or create an account"); err != nil {
+			return err
+		}
+	} else {
+		f.log("auth: already at identity choice")
 	}
 	if err := WaitText(ctx, s, 20*time.Second, "Use mobile number or email"); err != nil {
-		return fmt.Errorf("auth identity screen: %w", err)
+		t, _ := Text(ctx, s, 500)
+		return fmt.Errorf("auth identity screen: %w (at %.500s)", err, t)
 	}
 	f.log("auth: identity -> email channel")
 	if err := ClickAdvance(ctx, s, "Use mobile number or email", "button", "exact",
@@ -425,7 +453,6 @@ func clickType(ctx context.Context, s *cdp.Session, x, y int, text string) error
 	}
 	return nil
 }
-
 
 // keyValue extracts the fresh key from the created dialog: prefer an
 // mmeta-mock-* token in the OPEN dialog's text, inputs, or code blocks

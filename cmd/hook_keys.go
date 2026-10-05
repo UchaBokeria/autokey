@@ -1,7 +1,6 @@
 package cmd
 
 import (
-	"encoding/json"
 	"fmt"
 	"time"
 
@@ -94,9 +93,7 @@ var keysGenerateCmd = &cobra.Command{
 				return err
 			}
 			if jsonOut {
-				raw, _ := json.Marshal(map[string]any{"email": keyEmail, "keys": keys})
-				fmt.Println(string(raw))
-				return nil
+				return emitJSON(map[string]any{"email": keyEmail, "keys": keys})
 			}
 			ui.Ok("generated %d keys for %s", len(keys), keyEmail)
 			return nil
@@ -107,6 +104,9 @@ var keysGenerateCmd = &cobra.Command{
 		detail, err := flow.GenerateDetails(a.ctx, deps, providerName, keyQty)
 		if err != nil {
 			return err
+		}
+		if jsonOut {
+			return emitJSON(detail)
 		}
 		ui.Ok("email=%s card=%s last4=%s provider=%s", detail.Email, detail.CardID, detail.Last4, detail.Provider)
 		return nil
@@ -143,9 +143,7 @@ VALUES(?,?,?,?,?,?,?,?)`, pool.UUID4(), email, "x", 0, "", "reserved", now, now)
 			return fmt.Errorf("reserve email: %w", err)
 		}
 		if jsonOut {
-			raw, _ := json.Marshal(map[string]any{"email": email, "status": "reserved"})
-			fmt.Println(string(raw))
-			return nil
+			return emitJSON(map[string]any{"email": email, "status": "reserved"})
 		}
 		ui.Ok("minted %s (reserved)", email)
 		return nil
@@ -186,8 +184,7 @@ var inboxOTPCmd = &cobra.Command{
 			if !ok {
 				return fmt.Errorf("no code found for %s", otpEmail)
 			}
-			printOTP(r)
-			return nil
+			return printOTP(r)
 		}
 		if otpTimeout <= 0 {
 			otpTimeout = 2 * time.Minute
@@ -197,22 +194,20 @@ var inboxOTPCmd = &cobra.Command{
 		if err != nil {
 			return err
 		}
-		printOTP(r)
-		return nil
+		return printOTP(r)
 	},
 }
 
-func printOTP(r mail.OTPResult) {
+func printOTP(r mail.OTPResult) error {
 	if jsonOut {
-		raw, _ := json.Marshal(map[string]any{
+		return emitJSON(map[string]any{
 			"email": r.Recipient, "code": r.Code,
 			"subject": r.Subject, "from": r.Sender, "received_at": r.ReceivedAt,
 		})
-		fmt.Println(string(raw))
-		return
 	}
 	ui.Ok("OTP for %s: %s", r.Recipient, r.Code)
 	ui.Dim("from=%s subj=%q at=%s", r.Sender, r.Subject, r.ReceivedAt)
+	return nil
 }
 
 var inboxListCmd = &cobra.Command{
@@ -230,12 +225,35 @@ var inboxListCmd = &cobra.Command{
 			return err
 		}
 		defer func() { _ = rows.Close() }()
-		for rows.Next() {
-			var id, rcpt, from, subj, at string
-			_ = rows.Scan(&id, &rcpt, &from, &subj, &at)
-			ui.Info("%s -> %s from=%s subj=%q", at, rcpt, from, subj)
+		type row struct {
+			ID         string `json:"message_id"`
+			Recipient  string `json:"recipient"`
+			From       string `json:"from"`
+			Subject    string `json:"subject"`
+			ReceivedAt string `json:"received_at"`
 		}
-		return rows.Err()
+		var out []row
+		for rows.Next() {
+			var r row
+			var at string
+			_ = rows.Scan(&r.ID, &r.Recipient, &r.From, &r.Subject, &at)
+			r.ReceivedAt = at
+			if jsonOut {
+				out = append(out, r)
+				continue
+			}
+			ui.Info("%s -> %s from=%s subj=%q", at, r.Recipient, r.From, r.Subject)
+		}
+		if err := rows.Err(); err != nil {
+			return err
+		}
+		if jsonOut {
+			if out == nil {
+				out = []row{}
+			}
+			return emitJSON(out)
+		}
+		return nil
 	},
 }
 
@@ -367,6 +385,9 @@ var workerStatusCmd = &cobra.Command{
 		routing, catchAll, err := deps.Status(a.ctx)
 		if err != nil {
 			return err
+		}
+		if jsonOut {
+			return emitJSON(map[string]any{"routing": routing, "catch_all": catchAll})
 		}
 		ui.Info("routing: %s", routing)
 		ui.Info("catch-all: %s", catchAll)

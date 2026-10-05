@@ -1,7 +1,6 @@
 package cmd
 
 import (
-	"encoding/json"
 	"fmt"
 	"os"
 	"strings"
@@ -39,9 +38,7 @@ var cardsListCmd = &cobra.Command{
 			return err
 		}
 		if jsonOut {
-			raw, _ := json.MarshalIndent(cards, "", "  ")
-			fmt.Println(string(raw))
-			return nil
+			return emitJSON(cards)
 		}
 		if len(cards) == 0 {
 			ui.Info("pool is empty for service %q", service)
@@ -75,9 +72,7 @@ var cardsRemoteCmd = &cobra.Command{
 			return err
 		}
 		if jsonOut {
-			raw, _ := json.MarshalIndent(cards, "", "  ")
-			fmt.Println(string(raw))
-			return nil
+			return emitJSON(cards)
 		}
 		if len(cards) == 0 {
 			ui.Info("no cards at kripi")
@@ -190,6 +185,9 @@ func runCardsAddCustom(cmd *cobra.Command, a *app) error {
 		return err
 	}
 	_ = cmd
+	if jsonOut {
+		return emitJSON(map[string]any{"id": ref.ID, "provider": "custom", "last4": ref.Last4, "label": label})
+	}
 	ui.Ok("custom card %q registered as %s (last4=%s)", label, ref.ID, ref.Last4)
 	return nil
 }
@@ -243,6 +241,9 @@ var cardsCreateCmd = &cobra.Command{
 		}
 		if err := pool.Register(a.ctx, a.sqldb, name, ref.ID, ref.Last4, ref.BIN, ref.Name); err != nil {
 			return err
+		}
+		if jsonOut {
+			return emitJSON(map[string]any{"id": ref.ID, "provider": name, "last4": ref.Last4, "bin": ref.BIN})
 		}
 		ui.Ok("minted %s (%s) — registered in pool", ref.ID, name)
 		if name == "onramp" {

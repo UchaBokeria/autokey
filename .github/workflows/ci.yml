@@ -23,3 +23,16 @@ jobs:
           version: v2.12.2
       - name: test
         run: go test ./...
+  automation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.27"
+      - name: gofmt
+        run: test -z "$(gofmt -l automation/)"
+      - name: vet
+        run: cd automation && CGO_ENABLED=0 go vet ./...
+      - name: unit tests (no Chrome needed; live E2E is manual via router)
+        run: cd automation && go test ./...

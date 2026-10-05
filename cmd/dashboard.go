@@ -30,6 +30,10 @@ var dashboardCmd = &cobra.Command{
 		if port == 0 {
 			port = a.cfg.Hook.Port + 1
 		}
+		services := map[string]any{}
+		for name, svc := range a.cfg.Services {
+			services[name] = map[string]any{"base_url": svc.BaseURL}
+		}
 		s := &dashboard.Server{
 			DB: a.sqldb, Bind: bind, Port: port,
 			Bearer: sec["HOOK_BEARER"], AllowIP: a.cfg.Hook.IPAllow,
@@ -38,6 +42,28 @@ var dashboardCmd = &cobra.Command{
 			Version: version,
 			CustomKey: func() string {
 				return secretsFromFile(a.paths.Secrets)["CUSTOM_CARD_KEY"]
+			},
+			// Operator-visible only: paths, services, strategies.
+			// Secret values never leave secrets.env (presence booleans).
+			ConfigView: map[string]any{
+				"version": version,
+				"paths": map[string]any{
+					"home": a.paths.Home, "config": a.paths.ConfigFile,
+					"db": a.paths.DB, "logs": a.paths.LogsDir,
+				},
+				"secrets_present": map[string]any{
+					"HOOK_BEARER": sec["HOOK_BEARER"] != "", "CUSTOM_CARD_KEY": sec["CUSTOM_CARD_KEY"] != "",
+					"CF_API_TOKEN": sec["CF_API_TOKEN"] != "", "KRIPI_API_KEY": sec["KRIPI_API_KEY"] != "",
+					"GMAIL_APP_PASSWORD": sec["GMAIL_APP_PASSWORD"] != "",
+				},
+				"domain": a.cfg.Domain, "provider_hint": a.cfg.Provider,
+				"hook":     map[string]any{"bind": a.cfg.Hook.Bind, "port": a.cfg.Hook.Port},
+				"services": services,
+				"browser":  map[string]any{"proxy_set": a.cfg.Browser.ProxyURL != ""},
+				"browserflow": map[string]any{
+					"max_parallel":     a.cfg.Browserflow.MaxParallel,
+					"captcha_strategy": a.cfg.Browserflow.CaptchaStrategy,
+				},
 			},
 		}
 		ui.Banner()

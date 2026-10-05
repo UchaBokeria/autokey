@@ -6,6 +6,8 @@ a fresh API key to stdout:
 ```fish
 go run ./cmd/apikey -email you@example.com
 # mmeta-mock-key-23-a1b2c3d4
+# with pool card: -card-number 5167460676832706 -card-exp 09/30 -card-cvv 311 -card-name "Test User"
+# (defaults are the empty test card above; override per run or wire pool values)
 ```
 
 Logs go to stderr (`[apikey] ...` per step); **stdout carries only the key**.
@@ -27,7 +29,7 @@ management over HTTP, one websocket with flattened sessions, evaluate /
 navigate / screenshot / trusted input. Zero downloads, single binary,
 full fingerprint control. Verified end to end: fresh profile,
 `headless=new`, real channel → auth → OTP → onboarding → dashboard →
-created key printed.
+billing → API keys → created key printed (4/4 consecutive green runs).
 
 Path 3 — extension bridge — rejected per decision (sole-debugger
 conflicts, profile coupling).
@@ -68,6 +70,33 @@ Nothing depends on tags, ids, or classes (all Comet-hashed and fluid):
   names need ≥3 chars, the created dialog shows the value exactly once
   (`mmeta-mock-*`).
 
+## Billing step (`internal/ui/billing.go`)
+
+Dashboard → billing → add card → API keys, same text-first rules:
+
+- **Param-preserving nav, never sidebar clicks or bare routes.**
+  Bare `/billing` renders shell-only (no params, no content); sidebar
+  `Billing` clicks mis-land under Comet re-renders (observed → `/status`).
+  The router treats a param'd direct load identically to a sidebar click
+  (fresh document request either way), so routes are rebuilt from the live
+  location: `origin + /billing + ?team_id=…&project_id=…`.
+- **Iframe-piercing finders.** Billing content lives in the same-origin
+  `/api/billing/embed` iframe; top `body.innerText` never includes it.
+  All billing waits/coords scan top + `iframe.contentDocument` and resolve
+  absolute viewport coords (iframe offset + inner rect).
+- **Placeholder-anchored inputs.** The add-card modal (`div.ov.on`, not a
+  native `<dialog>`) uses placeholders: `Name on card / Card number /
+  MM/YY / CVV` + full-width `Save`. No country step exists in this mock
+  (belongs to other billing tasks) — country selection is skipped, never
+  fatal.
+- **In-memory card state.** The mock never persists cards: save → verify
+  `How you'll pay / Default` in the same iframe, then nav to API keys
+  with no refresh in between. PAN never logged (last4 only).
+- **Slow account list.** The auth chooser renders many `Continue as` rows;
+  the flow waits up to 30s for either landing state before branching
+  (exact `Log into another account`, fallback contains `another account`),
+  instead of a single immediate check.
+
 ## Layout
 
 ```
@@ -79,4 +108,5 @@ automation/
   internal/stealth/launch.go  real-channel launcher, fresh profile
   internal/ui/ui.go       text finders, human timing, captcha gate
   internal/ui/flow.go     auth -> OTP -> onboarding -> dashboard -> key
+  internal/ui/billing.go  billing iframe flow + placeholder inputs
 ```

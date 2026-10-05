@@ -32,10 +32,13 @@ type Server struct {
 	Version string
 	// CustomKey resolves CUSTOM_CARD_KEY for account decrypt (debugging).
 	CustomKey func() string
+	// ConfigView is static operator-visible config (paths, services,
+	// strategies). Never carries secret values — presence booleans only.
+	ConfigView map[string]any
 }
 
 func (s *Server) api() *API {
-	return &API{DB: s.DB, Onramp: s.Onramp, Now: time.Now, Version: s.Version, CustomKey: s.CustomKey}
+	return &API{DB: s.DB, Onramp: s.Onramp, Now: time.Now, Version: s.Version, CustomKey: s.CustomKey, ConfigView: s.ConfigView}
 }
 
 func (s *Server) authorize(r *http.Request) bool {
@@ -232,6 +235,14 @@ func (s *Server) routes() *http.ServeMux {
 			return
 		}
 		ok(w, map[string]any{"success": true})
+	}))
+	mux.HandleFunc("/api/config", guard(func(w http.ResponseWriter, r *http.Request) {
+		out, err := api.ConfigShow(r.Context())
+		if err != nil {
+			fail(w, http.StatusInternalServerError, err.Error())
+			return
+		}
+		ok(w, out)
 	}))
 	mux.HandleFunc("/api/logs", guard(func(w http.ResponseWriter, r *http.Request) {
 		n, _ := strconv.Atoi(r.URL.Query().Get("lines"))

@@ -11,6 +11,7 @@ import (
 	"flag"
 	"fmt"
 	"os"
+	"strings"
 	"time"
 
 	"github.com/uchabokeria/autokey/automation/internal/cdp"
@@ -27,6 +28,10 @@ func main() {
 		last     = flag.String("last", "User", "last name")
 		otp      = flag.String("otp", "123456", "mock OTP PIN")
 		keyName  = flag.String("name", "automation", "API key name")
+		cardNum  = flag.String("card-number", "5167460676832706", "card PAN for billing step (pool card in prod)")
+		cardExp  = flag.String("card-exp", "09/30", "card expiry MM/YY")
+		cardCVV  = flag.String("card-cvv", "311", "card CVV")
+		cardName = flag.String("card-name", "", "name on card (default First Last)")
 		chrome   = flag.String("chrome", "", "Chrome binary override (CHROME_PATH also works)")
 		headed   = flag.Bool("headed", false, "visible window instead of headless=new")
 		shots    = flag.String("shots", ".", "screenshot directory")
@@ -35,6 +40,15 @@ func main() {
 	flag.Parse()
 	if *email == "" {
 		fmt.Fprintln(os.Stderr, "error: -email is required (fresh per run)")
+		os.Exit(2)
+	}
+	if n := len(strings.Map(func(r rune) rune {
+		if r >= '0' && r <= '9' {
+			return r
+		}
+		return -1
+	}, *cardNum)); n < 12 {
+		fmt.Fprintf(os.Stderr, "error: -card-number must hold >=12 digits (got %d)\n", n)
 		os.Exit(2)
 	}
 	log := func(format string, args ...any) {
@@ -55,7 +69,7 @@ func main() {
 		fmt.Fprintln(os.Stderr, "error: launch:", err)
 		os.Exit(1)
 	}
-	defer browser.Close()
+	defer func() { _ = browser.Close() }()
 	log("chrome on :%d (profile %s)", browser.Port, browser.Profile)
 
 	tgt, err := cdp.NewTab(ctx, browser.Port, *base+"/")
@@ -84,7 +98,7 @@ func main() {
 		fmt.Fprintln(os.Stderr, "error: dial:", err)
 		os.Exit(1)
 	}
-	defer client.Close()
+	defer func() { _ = client.Close() }()
 	sess, err := cdp.AttachTo(ctx, client, tgt.ID)
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "error: attach:", err)
@@ -95,6 +109,8 @@ func main() {
 		BaseURL: *base, Email: *email, Password: *password,
 		First: *first, Last: *last, OTP: *otp,
 		KeyName: *keyName, ShotDir: *shots, Log: log,
+		CardNumber: *cardNum, CardExp: *cardExp, CardCVV: *cardCVV,
+		CardName: *cardName,
 	}
 	key, err := flow.Run(ctx, sess)
 	if err != nil {

@@ -24,6 +24,16 @@ type API struct {
 	Version string
 	// CustomKey resolves CUSTOM_CARD_KEY for account decrypt (debugging).
 	CustomKey func() string
+	// ConfigView is static operator-visible config (no secret values).
+	ConfigView map[string]any
+}
+
+// ConfigShow returns the operator-visible config snapshot.
+func (a *API) ConfigShow(_ context.Context) (map[string]any, error) {
+	if a.ConfigView == nil {
+		return map[string]any{}, nil
+	}
+	return a.ConfigView, nil
 }
 
 func writeJSON(w http.ResponseWriter, code int, v any) {

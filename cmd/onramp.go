@@ -1,7 +1,6 @@
 package cmd
 
 import (
-	"encoding/json"
 	"fmt"
 
 	"github.com/spf13/cobra"
@@ -24,9 +23,7 @@ var onrampStockCmd = &cobra.Command{
 			return err
 		}
 		if jsonOut {
-			raw, _ := json.MarshalIndent(stock, "", "  ")
-			fmt.Println(string(raw))
-			return nil
+			return emitJSON(stock)
 		}
 		for _, p := range stock {
 			ui.Info("%s (%s): %s min=%.2f max=%.2f tickers=%d",
@@ -49,6 +46,9 @@ var onrampStatusCmd = &cobra.Command{
 		if err != nil {
 			return err
 		}
+		if jsonOut {
+			return emitJSON(s)
+		}
 		ui.Info("payment=%s issuer=%s redeem=%s", s.PaymentStatus, s.IssuerStatus, s.RedeemLink)
 		return nil
 	},
@@ -68,6 +68,9 @@ var providerListCmd = &cobra.Command{
 			return err
 		}
 		defer a.close()
+		if jsonOut {
+			return emitJSON(map[string]any{"providers": a.providerNames(), "hint": a.cfg.Provider})
+		}
 		for name := range a.providers() {
 			mark := " "
 			if name == a.cfg.Provider {

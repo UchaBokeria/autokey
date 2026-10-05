@@ -161,7 +161,7 @@ func (c *Client) Close() error { return c.conn.Close(websocket.StatusNormalClosu
 
 // Session is one attached flattened target.
 type Session struct {
-	C *Client
+	C  *Client
 	ID string
 }
 

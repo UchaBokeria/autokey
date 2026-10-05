@@ -119,7 +119,20 @@ export const api = {
   stock: () => get<{ stock: Record<string, StockProduct> }>('/api/onramp/stock'),
   removeCustom: (id: string) => del(`/api/cards-custom/${id}`),
   logs: (lines = 100) => get<{ lines: string[] }>(`/api/logs?lines=${lines}`),
+  config: () => get<ConfigData>('/api/config'),
 };
+
+export interface ConfigData {
+  version?: string
+  domain?: string
+  provider_hint?: string
+  paths?: Record<string, string>
+  secrets_present?: Record<string, boolean>
+  services?: Record<string, { base_url?: string }>
+  hook?: Record<string, string | number>
+  browser?: Record<string, boolean>
+  browserflow?: Record<string, string | number>
+}
 
 export interface StepRow {
   step: string
