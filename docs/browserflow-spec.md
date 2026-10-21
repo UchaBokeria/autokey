@@ -78,7 +78,7 @@ signup submit. UI change → update profile data, never framework code.
 ## 6. CAPTCHA/blocker recovery (configurable, default pause-manual)
 
 - `browserflow.captcha_strategy`: `pause-manual` (default) |
-  `abort-quarantine` | `backoff-retry`. Flag `--captcha-strategy`,
+  `abort-quarantine` | `backoff-retry` | `2captcha-solve` (opt-in, TWOCAPTCHA_KEY). Flag `--captcha-strategy`,
   setup prompt. No solvers, ever.
 - pause-manual: hold job, dashboard/CLI resume.
 - abort-quarantine: screenshot, mark `blocked-captcha`, release card,
@@ -113,7 +113,68 @@ signup submit. UI change → update profile data, never framework code.
   via unchanged `tryCard` writes.
 - DOB widget modes: profile declares `dob_mode`; try selects-first.
 
-## 8a. Mock verification notes (2026-10-05, localplatform router)
+## 8a. Live-verified endgame (2026-10-06, user walkthrough, dev.meta.ai)
+
+Manual pass with automation running alongside established the missing
+ladder — every item implemented, text-anchored, optional where the mock
+lacks it (mock stays green):
+
+- Fresh email per run is REQUIRED twice over: recycled addresses also
+  fail at send time (OTP never arrives). Failure shows no error — the
+  code screen just never gets mail (distinguish from expired-code: no
+  verdict vs inline `incorrect`).
+- Entry CSRF flakiness (Meta bug): retry the `Start building` click up to
+  3×; each attempt can land auth directly, so re-check between tries.
+- Captcha (`Confirm you're human`, shield + Continue): gate detects
+  (extended signatures), screenshots, aborts `blocked-captcha` per
+  pause-manual — never solved. Rare in automation; operator solves
+  externally and resumes.
+- Photo upload (once per account, JPEG accepted): config
+  `browserflow.profile_photo` + setup prompt + `services photo [path]`
+  (validated: readable, image ext, ≤10MB) + dashboard Config presence +
+  automation `uploadPhoto` via CDP `DOM.setFileInputFiles` (empty = skip).
+- Blank white page between steps: patience, not failure — 60s onboarding
+  boot wait; never treat early emptiness as an error.
+- Billing extras ladder: `Add payment method` → `Select location and
+  currency` (defaults USA/USD, immutable — `Next`) → card form
+  (`Name on card` REQUIRED — validation error shows otherwise) →
+  `Save` → optional `Business name` dialog — SKIP via X/Escape, never
+  submit (legal/tax attestation stays human). Then API keys → obtain key.
+- Your test card (`4413…9077`, live-confirmed Mastercard, "added to your
+  account") stays the repo default for mock runs.
+
+## 8b. Fresh email per run — hard rule (verified 2026-10-06, dev.meta.ai)
+
+Meta throttles OTP per address: after ~10 code sends an address starts
+getting `incorrect` verdicts on valid, freshly-delivered codes. Codes are
+otherwise stable per address (same digits re-sent) — always use the latest
+mail, feed within minutes. Consequences, all enforced:
+
+- Every request mints a fresh unique address (`pool.CreateUniqueEmailUser`,
+  uniqueness-checked against `requests`; 10-try loop). Never recycle.
+- `keys generate --email` refuses addresses with done/pending requests;
+  failed attempts may retry (same address, new run).
+- Automation sends exactly one code request per run (no Resend clicks);
+  live runs feed the code out-of-band (`-otp-file`).
+- One login per browser profile per run (fresh temp default); `-profile`
+  reuse is a debugging affordance only, never production.
+
+## 8c. Billing recovery recipe (verified 2026-10-07, user walkthrough)
+
+When billing sticks at "Loading billing...": LOG OUT + LOG BACK IN on the
+same account (re-auth refreshes session/entitlement) → human check
+("Confirm you're human" shield+Continue → Google reCAPTCHA Enterprise
+"I'm not a robot" checkbox; operator solves, automation pauses via
+`blocked-captcha`, never solves) → BLANK WHITE page ~10s (wait, never
+verdict on emptiness) → payment section loads. Implemented:
+`Flow.relogin` (account menu → Log out → full `auth()` → captcha gate →
+60s settle), recovery round 2 in the surface loop (round 1 = patient wait,
+round 2 = re-login, rounds 3-5 = reloads), reCAPTCHA signatures (text +
+iframe marker) in `CaptchaCheck`, distinct re-login human-check errors
+("solve in browser, then resume"). OTP-file feed must be re-armed by the
+caller before the recovery round (delete consumed file).
+
+## 8d. Mock verification notes (2026-10-05, localplatform router)
 
 Verified live via `automation/cmd/apikey` (CDP-direct, 5/6 green across
 two fix cycles; failures diagnosed from step logs, fixed, re-verified).

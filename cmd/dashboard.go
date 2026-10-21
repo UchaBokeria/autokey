@@ -55,14 +55,24 @@ var dashboardCmd = &cobra.Command{
 					"HOOK_BEARER": sec["HOOK_BEARER"] != "", "CUSTOM_CARD_KEY": sec["CUSTOM_CARD_KEY"] != "",
 					"CF_API_TOKEN": sec["CF_API_TOKEN"] != "", "KRIPI_API_KEY": sec["KRIPI_API_KEY"] != "",
 					"GMAIL_APP_PASSWORD": sec["GMAIL_APP_PASSWORD"] != "",
+					"TWOCAPTCHA_KEY":     sec["TWOCAPTCHA_KEY"] != "",
+					"CAPSOLVER_KEY":      sec["CAPSOLVER_KEY"] != "",
+					"NOPECHA_KEY":        sec["NOPECHA_KEY"] != "",
 				},
 				"domain": a.cfg.Domain, "provider_hint": a.cfg.Provider,
 				"hook":     map[string]any{"bind": a.cfg.Hook.Bind, "port": a.cfg.Hook.Port},
 				"services": services,
-				"browser":  map[string]any{"proxy_set": a.cfg.Browser.ProxyURL != ""},
+				"browser": map[string]any{
+					"proxy_set": a.cfg.Browser.ProxyURL != "",
+					// Presence only: URL/user visible, password never leaves secrets.
+					"proxy_url":  a.cfg.Browser.ProxyURL,
+					"proxy_user": a.cfg.Browser.ProxyUser,
+					"proxy_pass": sec["PROXY_PASS"] != "",
+				},
 				"browserflow": map[string]any{
 					"max_parallel":     a.cfg.Browserflow.MaxParallel,
 					"captcha_strategy": a.cfg.Browserflow.CaptchaStrategy,
+					"profile_photo":    a.cfg.Browserflow.ProfilePhoto,
 				},
 			},
 		}

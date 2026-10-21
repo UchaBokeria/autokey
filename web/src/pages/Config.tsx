@@ -61,8 +61,12 @@ export function ConfigPage() {
         <KV k="hook.bind" v={String(hook.bind ?? '')} />
         <KV k="hook.port" v={String(hook.port ?? '')} />
         <KV k="browser.proxy_set" v={String(browser.proxy_set ?? false)} />
+        <KV k="browser.proxy_url" v={String(browser.proxy_url ?? '')} />
+        <KV k="browser.proxy_user" v={String(browser.proxy_user ?? '')} />
+        <KV k="browser.proxy_pass" v={String(browser.proxy_pass ?? false)} />
         <KV k="browserflow.max_parallel" v={String(flow.max_parallel ?? '')} />
         <KV k="browserflow.captcha_strategy" v={String(flow.captcha_strategy ?? '')} />
+        <KV k="browserflow.profile_photo" v={String(flow.profile_photo ?? '(skip)')} />
       </Card>
       <Card>
         <CardTitle>secrets presence (values never leave secrets.env)</CardTitle>

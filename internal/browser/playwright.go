@@ -89,7 +89,7 @@ func (d *PlaywrightDriver) Launch(ctx context.Context, opts Options) (Session, e
 		lopts.ExecutablePath = pw.String(exe)
 	}
 	if opts.ProxyURL != "" {
-		lopts.Proxy = &pw.Proxy{Server: opts.ProxyURL}
+		lopts.Proxy = &pw.Proxy{Server: opts.ProxyURL, Username: pw.String(opts.ProxyUser), Password: pw.String(opts.ProxyPass)}
 	}
 	bctx, err := inst.Chromium.LaunchPersistentContext(opts.ProfileDir, lopts)
 	if err != nil {

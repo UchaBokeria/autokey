@@ -1,0 +1,20 @@
+1. make sure we log everything and cli supports fetching things from log and log display also some kind of guard for log size reduction after some time on default changable from cli and dashboard
+2. demonstrate dashboard 
+3. add hooks and telegram bot support and also integration with existing tg bot (all configurable with cli and dashboard)
+4. add guards for cpu ram requirements if user runs on enviornment that has no enough resources and make it so it displays estimated or exact resoure its gonna use nicely
+5. we want to add something like this cli and dashboard should have api key autokey-something and i make request to blackwall server where our project is running, it automatically routes to available key if the key has no balance or low (configurable with cli and dash) balance and no other keys are eligble too it starts to create while holds request but does not terminate it if it gets terminated from requester it shows error with good message key update is loading please wait or something. so i can have one api key on local while keys rotate with balance on the server. make sure dashboard shows it well nice ui intuitive and all that.make sure its super fast not creating much latency . actually help me shape out strategy templates for routing (cli and dash should list show them and describe brief short but understandable writing style) ask me questions around this.
+6. add spark keys in the db for routing we will build LLM_2343106059838013_J1Fq8uJ-F8cLr68AOLxArfdMjHg and LLM_2100988953870194_vu_VkK-EcUnGlLU6kl6oTpzMExw LLM_2008505916504477_SGj5Cyglf3_MrK7KmgL2IUiZX9o (check all three balance and see if they work if any of them out of balance exclude them)
+7. add tg integration for cli and dash too, user has bot (cli dash gives instructions breifly shrotly easily how to create a bot with botfather and inputs code and bot creds) so we can send notifications about balance running out balance, new keys generated, proxy expiration comming soon, expired keys proxy captcha service balance running out and ran out, integration with out manual captcha resolve giving link or something to resolve, stats for total and each account created - token usage billing usage (including free 20$ credits) commands to check stats generate key custom run autoamtion (key registers in our db and also pastes in tg chat), errors reporting if something goes wrong stats about our routes etc..
+8. make sure we let captcha or other integration keys be confiurable cli and dash and asked on install
+9. make sure that we have retry logics refreshes on stale or broken pages as we discussed
+10. make sure proxy captcha resolve navigation retries/refresh and architectural tools wwhich are not service (in this case meta) specific are well structured in code as reusable components so we can reuse them for other services in the future
+11. make sure when its not running automation ram wont be used constantly for our service and after it's done the job (e.g if it's queuing x number runs after that) it will clean up so ram wont be eaten. it must make sure to check os ram + overhead default 4gb (configurable from cli dash and asks with default suggestion in installation). it runs parallel jobs only when enough ram space if not queues. also add max ram usage limit for cli dash installtion default 16. make sure it wont leak ram or oom no matter what and safely work with cpu too.
+LLM_1119934847393640_YLxHkzgg0wGsvTCXmP3ytgvrWB0
+measure one whole flow how much ram cpu uses (in details nested automation part spikes background browser itself), wire that up with dashboard and cli live display on some command. also we need to check balance programatically when hitting a threshold like 3$ left (configurable from dashboard and cli default $3), it must trigger flow to create a new key.
+make sure that every browser process is controlled in cli and dashboard stop start monitor if many browsers spawend ps should display them ideally with resource usage and pid so if something goes wild we can kill it. also running flow kill for cli and dash.
+
+
+
+
+LLM_1316662831539362_aGbORWYQMV9N41NxDZnikZEip3M
+LLM_1640566904390083_dE3AFS7QLdIR88Tp3lWPOQLvihQ

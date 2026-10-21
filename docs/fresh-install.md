@@ -83,5 +83,8 @@ curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:8765/v1/inbox \
   `autokey setup` asks, or set `browser.proxy_url` / `--proxy` per run.
   API/mail stay direct.
 - CAPTCHA policy (never solved): default `pause-manual`;
-  `--captcha-strategy abort-quarantine|backoff-retry`.
+  `--captcha-strategy abort-quarantine|backoff-retry|2captcha-solve` (2captcha needs TWOCAPTCHA_KEY in secrets.env).
+- Profile photo for browser onboarding (optional): `autokey setup` asks,
+  or `autokey services photo /path/to/photo.jpg` (validated: image ext,
+  ≤10MB). Shown (presence only) in the dashboard Config tab.
 - 24/7 host: see `docs/blackwall.md` for the blackwall runbook.

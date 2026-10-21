@@ -25,7 +25,11 @@ type Options struct {
 	// Channel prefers system Chrome ("chrome") when present.
 	Channel string
 	// ProxyURL is optional residential egress (browser traffic only).
-	ProxyURL string
+	// Server only (socks5://host:port); ProxyUser/ProxyPass delivered via
+	// CDP auth challenge (Chrome can't parse inline userinfo). Empty disables.
+	ProxyURL  string
+	ProxyUser string
+	ProxyPass string
 	// Viewport, Locale, Timezone for fingerprint consistency.
 	Viewport string // e.g. "1366x768"
 	Locale   string // e.g. "en-US"

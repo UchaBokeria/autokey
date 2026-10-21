@@ -31,8 +31,10 @@ type Answers struct {
 	EnableSvc   bool
 	WalletAlert float64
 	ProxyURL    string
+	ProxyUser   string
 	Captcha     string
 	MaxParallel int
+	PhotoPath   string
 }
 
 // Wizard runs the interactive first-run setup.
@@ -78,8 +80,13 @@ func Wizard() (Answers, error) {
 				huh.NewOption("Pause for manual solve (default)", "pause-manual"),
 				huh.NewOption("Abort + quarantine card", "abort-quarantine"),
 				huh.NewOption("Backoff retry (fresh profile/IP)", "backoff-retry"),
+				huh.NewOption("2captcha human workers (needs TWOCAPTCHA_KEY)", "2captcha-solve"),
+				huh.NewOption("CapSolver AI (needs CAPSOLVER_KEY, primary solver)", "capsolver-solve"),
+				huh.NewOption("NopeCHA AI grid solver (needs NOPECHA_KEY, second leg)", "nopecha-solve"),
 			).Value(&a.Captcha),
-			huh.NewInput().Title("Residential proxy URL for browser traffic (optional, blank = direct)").Value(&a.ProxyURL),
+			huh.NewInput().Title("Residential proxy server for browser traffic (optional, socks5://host:port, blank = direct)").Value(&a.ProxyURL),
+			huh.NewInput().Title("Proxy username (optional, blank = no auth)").Value(&a.ProxyUser),
+			huh.NewInput().Title("Profile photo path (optional: uploaded at the photo onboarding step)").Value(&a.PhotoPath),
 			huh.NewConfirm().Title("Install to /usr/local/bin?").Value(&a.InstallBin),
 			huh.NewConfirm().Title("Enable systemd --user service? (default on)").Value(&a.EnableSvc),
 		),
@@ -144,10 +151,12 @@ poller:
 browserflow:
   max_parallel: %d
   captcha_strategy: "%s"
+  profile_photo: "%s"
 browser:
   proxy_url: "%s"
+  proxy_user: "%s"
 wallet_alert_usd: %.2f
-`, a.Domain, a.Provider, a.Bind, a.BIN, a.Amount, a.OnrampProd, a.ZoneID, a.MaxParallel, a.Captcha, a.ProxyURL, a.WalletAlert)
+`, a.Domain, a.Provider, a.Bind, a.BIN, a.Amount, a.OnrampProd, a.ZoneID, a.MaxParallel, a.Captcha, a.PhotoPath, a.ProxyURL, a.ProxyUser, a.WalletAlert)
 	if err := os.WriteFile(paths.ConfigFile, []byte(cfg), 0o600); err != nil {
 		return paths, fmt.Errorf("write config: %w", err)
 	}
@@ -164,6 +173,9 @@ CF_API_TOKEN=%s
 HOOK_BEARER=%s
 KRIPI_WEBHOOK_SECRET=
 GMAIL_APP_PASSWORD=
+TWOCAPTCHA_KEY=
+CAPSOLVER_KEY=
+NOPECHA_KEY=
 %s`, a.KripiKey, a.CFToken, bearer, customKeyLine)
 	if err := os.WriteFile(paths.Secrets, []byte(secrets), 0o600); err != nil {
 		return paths, fmt.Errorf("write secrets: %w", err)

@@ -30,10 +30,13 @@ type Runner struct {
 	ProxyURL    string
 	MaxParallel int
 	Captcha     CaptchaStrategy
-	OTPTimeout  time.Duration
-	MailWait    func(ctx context.Context, recipient string, timeout time.Duration) (OTPCode, error)
-	Now         func() time.Time
-	Log         func(requestID, step string, ms int64, ok bool, detail string)
+	// TwoCaptchaKey enables the 2captcha-solve strategy (human workers).
+	// Empty + 2captcha-solve = run fails fast, never silent-skips.
+	TwoCaptchaKey string
+	OTPTimeout    time.Duration
+	MailWait      func(ctx context.Context, recipient string, timeout time.Duration) (OTPCode, error)
+	Now           func() time.Time
+	Log           func(requestID, step string, ms int64, ok bool, detail string)
 }
 
 // OTPCode is the mail code plus metadata the profile needs.
@@ -118,7 +121,9 @@ func (rn *Runner) emit(requestID, step string, ms int64, ok bool, detail string)
 	}
 }
 
-// onCaptcha dispatches to the configured recovery strategy. Never solves.
+// onCaptcha dispatches to the configured recovery strategy. pause-manual
+// (default) never solves; 2captcha-solve delegates to the 2captcha
+// human-worker API and the step retries with the token injected.
 func (rn *Runner) onCaptcha(ctx context.Context, r *Run, sess browser.Session, step string, err error) error {
 	shot := ""
 	if sess != nil {
@@ -141,6 +146,11 @@ func (rn *Runner) onCaptcha(ctx context.Context, r *Run, sess browser.Session, s
 		return &BlockedError{Step: step, Detail: detail}
 	case CaptchaRetry:
 		return &RetryableError{Step: step, Detail: detail}
+	case CaptchaSolve2Captcha:
+		if rn.TwoCaptchaKey == "" {
+			return &PausedError{Step: step, Detail: detail + " (2captcha-solve without TWOCAPTCHA_KEY — held for manual)"}
+		}
+		return &Solve2CaptchaError{Step: step, Detail: detail}
 	default: // CaptchaPause
 		return &PausedError{Step: step, Detail: detail}
 	}
@@ -150,6 +160,18 @@ func (rn *Runner) onCaptcha(ctx context.Context, r *Run, sess browser.Session, s
 type BlockedError struct {
 	Step   string
 	Detail string
+}
+
+// Solve2CaptchaError routes the run to the 2captcha solver: the driver
+// extracts the sitekey, solves via human workers, injects the token, and
+// retries the step. Key absence degrades to PausedError (never silent).
+type Solve2CaptchaError struct {
+	Step   string
+	Detail string
+}
+
+func (e *Solve2CaptchaError) Error() string {
+	return fmt.Sprintf("browserflow: 2captcha-solve at %s (%s)", e.Step, e.Detail)
 }
 
 func (e *BlockedError) Error() string {

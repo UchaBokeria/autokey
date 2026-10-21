@@ -13,7 +13,8 @@ import (
 	"github.com/uchabokeria/autokey/internal/provider"
 )
 
-// CaptchaStrategy selects blocker recovery behavior. No solvers, ever.
+// CaptchaStrategy selects blocker recovery behavior. pause-manual (the
+// default) never solves; 2captcha-solve is opt-in only (user-provided key).
 type CaptchaStrategy string
 
 const (
@@ -23,6 +24,15 @@ const (
 	CaptchaAbort CaptchaStrategy = "abort-quarantine"
 	// CaptchaRetry reruns with a fresh profile/IP, capped attempts.
 	CaptchaRetry CaptchaStrategy = "backoff-retry"
+	// CaptchaSolve2Captcha sends reCAPTCHA Enterprise widgets to the
+	// 2captcha human-worker API (TWOCAPTCHA_KEY). Opt-in only.
+	CaptchaSolve2Captcha CaptchaStrategy = "2captcha-solve"
+	// CaptchaSolveCapSolver sends reCAPTCHA Enterprise widgets to the
+	// CapSolver AI API (CAPSOLVER_KEY). Opt-in only, primary solver.
+	CaptchaSolveCapSolver CaptchaStrategy = "capsolver-solve"
+	// CaptchaSolveNopeCHA classifies the image grid via the NopeCHA AI
+	// Recognition API (NOPECHA_KEY). Opt-in only, second leg after tokens.
+	CaptchaSolveNopeCHA CaptchaStrategy = "nopecha-solve"
 )
 
 // ParseCaptchaStrategy validates user input from flag/config/setup.
@@ -34,8 +44,14 @@ func ParseCaptchaStrategy(s string) (CaptchaStrategy, error) {
 		return CaptchaAbort, nil
 	case CaptchaRetry:
 		return CaptchaRetry, nil
+	case CaptchaSolve2Captcha:
+		return CaptchaSolve2Captcha, nil
+	case CaptchaSolveCapSolver:
+		return CaptchaSolveCapSolver, nil
+	case CaptchaSolveNopeCHA:
+		return CaptchaSolveNopeCHA, nil
 	default:
-		return "", fmt.Errorf("unknown captcha strategy %q (pause-manual|abort-quarantine|backoff-retry)", s)
+		return "", fmt.Errorf("unknown captcha strategy %q (pause-manual|abort-quarantine|backoff-retry|2captcha-solve|capsolver-solve|nopecha-solve)", s)
 	}
 }
 

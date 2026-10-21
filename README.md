@@ -139,7 +139,7 @@ autokey services domain omegameta https://host   # dev host now, prod later
 autokey cards add --label mine --country US       # billing country, default US
 autokey keys generate --provider custom --qty 1 \
   --proxy http://user:pass@host:port \            # optional residential egress
-  --captcha-strategy pause-manual                 # or abort-quarantine|backoff-retry
+  --captcha-strategy pause-manual                 # or abort-quarantine|backoff-retry|2captcha-solve
 ```
 
 Long runs: `POST /v1/generate {"async":true}` → `202 {request_id}`,

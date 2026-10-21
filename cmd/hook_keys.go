@@ -84,6 +84,19 @@ var keysGenerateCmd = &cobra.Command{
 		}
 		if keyEmail != "" {
 			// Direct single-shot with explicit email+card.
+			// Fresh-email rule (OTP tarpit): Meta starts rejecting codes
+			// after ~10 sends to one address. Refuse a recycled address
+			// that already completed or is in flight; failed attempts may
+			// be retried (same address, new run).
+			var live int
+			if err := a.sqldb.QueryRowContext(a.ctx,
+				`SELECT COUNT(*) FROM requests WHERE email=? AND status IN ('done','pending')`,
+				keyEmail).Scan(&live); err != nil {
+				return fmt.Errorf("email reuse check: %w", err)
+			}
+			if live > 0 {
+				return fmt.Errorf("email %q already used by a completed/in-flight request — mint a fresh one (email mint); providers throttle recycled addresses", keyEmail)
+			}
 			secrets, err := prov.Secrets(a.ctx, keyCard)
 			if err != nil {
 				return err
@@ -405,8 +418,8 @@ func init() {
 	keysGenerateCmd.Flags().StringVar(&keyCard, "card", "", "card ID for explicit mode")
 	keysGenerateCmd.Flags().IntVarP(&keyQty, "qty", "n", 1, "keyQuantity 1..100")
 	keysGenerateCmd.Flags().StringVar(&keyProvider, "provider", "", "card provider kripi|onramp|custom (required)")
-	keysGenerateCmd.Flags().StringVar(&keyProxy, "proxy", "", "residential proxy URL for browser traffic (default browser.proxy_url)")
-	keysGenerateCmd.Flags().StringVar(&keyCaptcha, "captcha-strategy", "", "pause-manual|abort-quarantine|backoff-retry (default config)")
+	keysGenerateCmd.Flags().StringVar(&keyProxy, "proxy", "", "residential proxy server, no creds (socks5://host:port; default browser.proxy_url)")
+	keysGenerateCmd.Flags().StringVar(&keyCaptcha, "captcha-strategy", "", "pause-manual|abort-quarantine|backoff-retry|2captcha-solve (default config)")
 	keysGenerateCmd.Flags().IntVar(&keyMaxParallel, "max-parallel", 0, "cap concurrent browser runs (default config, 1 = serial)")
 	keysCmd.AddCommand(keysGenerateCmd)
 	rootCmd.AddCommand(keysCmd)

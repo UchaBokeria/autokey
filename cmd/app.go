@@ -160,7 +160,14 @@ func (a *app) flowDepsWith(ov *runOverrides) flow.Deps {
 			}
 			return ""
 		}(),
-		Proxy:   proxySrc,
+		Proxy:     proxySrc,
+		ProxyUser: a.cfg.Browser.ProxyUser,
+		ProxyPass: func() string {
+			if sec["PROXY_PASS"] != "" {
+				return sec["PROXY_PASS"]
+			}
+			return a.cfg.Browser.ProxyPass
+		}(),
 		Captcha: strategy,
 		Key:     func() string { return sec["CUSTOM_CARD_KEY"] },
 		Now:     time.Now,

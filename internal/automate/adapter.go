@@ -21,7 +21,10 @@ type Adapter struct {
 	Driver  browser.Driver
 	BaseURL string
 	Proxy   string
-	Captcha browserflow.CaptchaStrategy
+	// ProxyUser/ProxyPass for authenticated egress (CDP/proxy auth, never URL).
+	ProxyUser string
+	ProxyPass string
+	Captcha   browserflow.CaptchaStrategy
 	// OTPTimeout for the hardened WaitForOTP path.
 	OTPTimeout time.Duration
 	Key        func() string
@@ -133,6 +136,8 @@ func (a *Adapter) GenerateFor(ctx context.Context, r *browserflow.Run) ([]string
 				ProfileDir: profileDir,
 				Headless:   true,
 				ProxyURL:   proxyOf(ctx, a.Proxy),
+				ProxyUser:  a.ProxyUser,
+				ProxyPass:  a.ProxyPass,
 				RunDir:     runDir,
 			}
 			opts.Defaults()

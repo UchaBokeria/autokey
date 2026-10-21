@@ -10,6 +10,7 @@ import (
 	"flag"
 	"fmt"
 	"os"
+	"strings"
 	"time"
 
 	"github.com/uchabokeria/autokey/automation/internal/cdp"
@@ -24,8 +25,10 @@ func main() {
 		js      = flag.String("js", "", "JS to evaluate (repeatable)")
 		click   = flag.String("click", "", "click visible text (button kind, exact)")
 		clickxy = flag.String("clickxy", "", "click at viewport coords X,Y")
+		press   = flag.String("press", "", "press a key (Enter, Escape, Tab) via trusted CDP input")
 		typ     = flag.String("type", "", "keyboard-type text into focused input")
 		wt      = flag.String("waittext", "", "wait until body contains text")
+		upload  = flag.String("upload", "", "set file input files: EXPR|PATH (EXPR = JS evaluating to <input type=file>)")
 		shot    = flag.String("shot", "", "screenshot path")
 		wait    = flag.Duration("wait", 8*time.Second, "settle wait")
 	)
@@ -78,10 +81,16 @@ func main() {
 		if _, err := fmt.Sscanf(*clickxy, "%d,%d", &x, &y); err != nil {
 			fatal(fmt.Errorf("bad -clickxy %q (want X,Y): %w", *clickxy, err))
 		}
-		if err := sess.Click(ctx, x, y); err != nil {
+		if err := sess.HoverClick(ctx, x, y); err != nil {
 			fatal(err)
 		}
 		fmt.Println("clicked at:", x, y)
+	}
+	if *press != "" {
+		if err := sess.PressKey(ctx, *press); err != nil {
+			fatal(err)
+		}
+		fmt.Println("pressed:", *press)
 	}
 	if *click != "" {
 		if err := ui.ClickText(ctx, sess, *click, "button", "exact"); err != nil {
@@ -97,6 +106,16 @@ func main() {
 			time.Sleep(120 * time.Millisecond)
 		}
 		fmt.Println("typed:", *typ)
+	}
+	if *upload != "" {
+		parts := strings.SplitN(*upload, "|", 2)
+		if len(parts) != 2 {
+			fatal(fmt.Errorf("bad -upload %q (want EXPR|PATH)", *upload).Error())
+		}
+		if err := sess.SetFileInputFiles(ctx, parts[0], []string{parts[1]}); err != nil {
+			fatal(err)
+		}
+		fmt.Println("uploaded:", parts[1])
 	}
 	if *wt != "" {
 		if err := ui.WaitText(ctx, sess, 30*time.Second, *wt); err != nil {

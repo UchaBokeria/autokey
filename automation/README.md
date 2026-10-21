@@ -6,8 +6,14 @@ a fresh API key to stdout:
 ```fish
 go run ./cmd/apikey -email you@example.com
 # mmeta-mock-key-23-a1b2c3d4
-# with pool card: -card-number 5167460676832706 -card-exp 09/30 -card-cvv 311 -card-name "Test User"
+# with pool card: -card-number 4413576585539077 -card-exp 09/31 -card-cvv 375 -card-name "Test User"
 # (defaults are the empty test card above; override per run or wire pool values)
+
+# live dev.meta.ai (verified through dashboard; billing pending, see below):
+# -entry "Start building" -otp-file /tmp/otp.txt   # poll PATH for the real
+# -profile DIR   # reuse profile (keeps login; default fresh temp per run)
+go run ./cmd/apikey -base https://dev.meta.ai -entry "Start building" \
+  -email you@uchabokeria.space -otp-file /tmp/otp.txt
 ```
 
 Logs go to stderr (`[apikey] ...` per step); **stdout carries only the key**.
@@ -69,6 +75,61 @@ Nothing depends on tags, ids, or classes (all Comet-hashed and fluid):
   fails validation — defaults are `Test User`), OTP is `123456`, key
   names need ≥3 chars, the created dialog shows the value exactly once
   (`mmeta-mock-*`).
+
+## Live dev.meta.ai status (verified 2026-10-06, ~15 OTP dances)
+
+Working end to end, text-anchored throughout: `Start building` entry →
+`Use mobile number or email` → email → `Continue` → birthday
+(Month/Day/Year, auto-set today−20y) → `Confirm` → code screen
+(`Resend code`, submit `Next`) → dashboard. Live-only behaviors handled:
+save-info modal dismissal (`Not now`, it reappears), host-change handoff
+(auth.meta.com → dev.meta.ai, not just `/onboarding`), onboarding skip for
+returning users, `fillVerified` (fresh coords + verify + clear-retry for
+layout-shift misses), `codeFieldLen`/`match` diagnostics (lengths/booleans,
+never values), `-otp-file` live mode (codes arrive out-of-band; one send
+per run — always use the latest), verdict detection (`incorrect`/`expired`
+vs blocked-submit with no verdict).
+
+Operational findings:
+- Fresh email per run is REQUIRED, not just design: after ~10 OTP sends
+  an address starts getting `incorrect` verdicts on valid codes (tarpit).
+  Production already mints fresh emails — compliant by construction.
+- Codes are stable per email across re-sends (same digits repeated);
+  always use the latest mail, feed within minutes.
+- Orphaned Chromes accumulate on killed runs (410 seen): `pkill -f
+  '[s]tealth-prof'` (never bare patterns — self-match kills your shell);
+  apikey now reaps Chrome on SIGINT/SIGTERM; stealth retries launch 3×
+  and drops stale Singleton locks on reused profiles.
+
+Blocked: billing content. The dashboard and `/billing?team_id=…` shell
+load fine, but the billing section never boots in automation sessions:
+embed iframe (`/api/billing/embed`, same-origin, eager, real rect) never
+navigates — frame tree shows `chrome-error` pages; the bootstrap itself
+serves 200 with a nonce form auto-POSTing to
+`billing.dev.meta.ai/bootstrap/`, which answers "Sorry, this content
+isn't available right now". Not automation-detectable: no console errors,
+no failed loads in CDP events, prefetch/RSC all 200 with valid session
+cookies. Reads as a Meta-side refusal for these test teams (entitlement
+or dev-env outage), not a selector problem. Next: check billing in a real
+browser session; if it works there, diff automation-vs-real (cookies,
+flags); if not, it's Meta-side and we wait.
+
+Update: banner CTA (`Go to billing` → `/billing?team_id=…`) works as entry
+and is tried before param-nav. Surface detection runs 5 reload rounds
+(top markers → AX tree → embed frame) plus Try-again recovery; the embed
+gets a `contentWindow.location.reload()` kick. Two screenshots caught full
+billing pixels while DOM/AX stayed shell — treated as compositor
+evidence only, never trusted for clicks. UA override (`Chrome/150`, no
+`HeadlessChrome` token), unthrottled flags, lifecycle active, sparse
+polling, persistent `-profile` sessions for OTP-free iteration.
+
+Smoking gun (2026-10-07): the embed bootstrap is CSP-blocked —
+`"Sending form data to billing.dev.meta.ai/bootstrap/ violates form-action"`.
+The 200 bootstrap carries a nonce that fails Meta's own directive, so the
+auto-submit dies and the section never boots. The flow now fails fast with
+BOOTSTRAP BLOCKED instead of burning reloads. This is Meta's embed
+handshake broken for these teams, not automation: no client config, UA,
+or timing can fix a server that 403s its own bootstrap POST.
 
 ## Billing step (`internal/ui/billing.go`)
 

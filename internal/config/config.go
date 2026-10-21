@@ -95,12 +95,21 @@ type Browserflow struct {
 	MaxParallel int `mapstructure:"max_parallel"`
 	// CaptchaStrategy: pause-manual (default) | abort-quarantine | backoff-retry.
 	CaptchaStrategy string `mapstructure:"captcha_strategy"`
+	// ProfilePhoto is a local image path uploaded at the "upload photo"
+	// onboarding step (verified on live: JPEG accepted, asked once per
+	// account). Empty = skip the step. Asked at setup, changeable via CLI.
+	ProfilePhoto string `mapstructure:"profile_photo"`
 }
 
 // Browser holds optional residential egress for browser traffic only.
 // API/mail/direct stay direct. Empty ProxyURL disables.
+// ProxyURL carries server only (socks5://host:port) — Chrome can't parse
+// inline userinfo; ProxyUser/ProxyPass arrive via CDP Fetch.authChallengeResponse.
+// ProxyPass lives in secrets.env as PROXY_PASS (0600, never logged).
 type Browser struct {
-	ProxyURL string `mapstructure:"proxy_url"`
+	ProxyURL  string `mapstructure:"proxy_url"`
+	ProxyUser string `mapstructure:"proxy_user"`
+	ProxyPass string `mapstructure:"proxy_pass"`
 }
 
 // Defaults returns the default configuration.
