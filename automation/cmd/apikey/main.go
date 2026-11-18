@@ -21,6 +21,7 @@ import (
 	"github.com/uchabokeria/autokey/automation/internal/otpfeed"
 	"github.com/uchabokeria/autokey/automation/internal/stealth"
 	"github.com/uchabokeria/autokey/automation/internal/ui"
+	"github.com/uchabokeria/autokey/automation/internal/xvfb"
 )
 
 // capExtDir resolves the unpacked CapSolver extension dir for the
@@ -138,6 +139,19 @@ func main() {
 		profDir, profCopy = master, true
 		log("profile master: %s (per-run copy)", master)
 	}
+	// Headed runs need a live screen — without :42 nothing works
+	// (verified: headed is load-bearing for Meta's risk checks). Ensure
+	// Xvfb + viewer bridge BEFORE launch; fail loud if no display.
+	displayVal := *display
+	if *headed {
+		if displayVal == "" {
+			displayVal = xvfb.Display
+		}
+		if err := xvfb.Ensure(ctx, log); err != nil {
+			fmt.Fprintln(os.Stderr, "error:", err)
+			os.Exit(1)
+		}
+	}
 	browser, err := stealth.Launch(ctx, stealth.Options{
 		ChromePath:   *chrome,
 		Headed:       *headed,
@@ -149,7 +163,7 @@ func main() {
 		ProxyPass:    proxyPassVal,
 		NoExtensions: *noext,
 		ExtensionDir: extDir,
-		Display:      *display,
+		Display:      displayVal,
 		// Policy-installed CapSolver reads its key from
 		// chrome.storage.local; seeded per-run so frozen
 		// profiles stay secret-free.

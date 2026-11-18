@@ -9,3 +9,5 @@ dist/
 lastchat.json
 session-*.md
 localplatform/
+cards.json
+firebase-debug.log

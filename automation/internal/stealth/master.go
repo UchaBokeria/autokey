@@ -11,9 +11,10 @@ import (
 // BuildMaster builds a trimmed, secret-free profile master from a live
 // Chrome profile for automation runs. Keeps the trust signals a fresh
 // temp profile lacks (and that risk engines score): History, HSTS
-// transport state, extension install records (incl. CapSolver), the
-// Variations/field-trial seed in Local State, GPU/WebGL residue,
-// first-run/completed-onboarding markers, favicons/bookmarks.
+// transport state, extension install records (CapSolver ONLY — all other
+// extensions are stripped, see slimExtensions), the Variations/field-trial
+// seed in Local State, GPU/WebGL residue, first-run/completed-onboarding
+// markers, favicons/bookmarks.
 //
 // Drops: all cookies/sessions (top-level + Default), Singleton locks,
 // cache blobs (Cache, Code Cache, GPUCache, Dawn*), crash dumps,
@@ -44,6 +45,15 @@ func BuildMaster(src, dst, solverExtID string) error {
 	// Crash/serviceworker residue that bloats or wedges copies.
 	for _, n := range []string{"Crashpad", "Service Worker", "Session Storage", "SessionStorage", "SessionStorage-wal"} {
 		_ = os.RemoveAll(filepath.Join(dst, "Default", n))
+	}
+	// Slim extensions: CapSolver ONLY. User extensions (Claude, ChatGPT,
+	// ZeroOmega, Plasma, etc.) eat RAM per run-copy and add fingerprint
+	// surface; verified live the flow needs only the solver. Chrome
+	// built-ins (component extensions under /opt) are prefs-only and stay
+	// untouched — only Default/Extensions dirs + their prefs records go.
+	if err := slimExtensions(dst, solverExtID); err != nil {
+		_ = os.RemoveAll(dst)
+		return fmt.Errorf("slim extensions: %w", err)
 	}
 	// Solver extension storage: wipe any stored key (secret-free
 	// master). The install record in Preferences + files in
@@ -123,6 +133,49 @@ func copyDirFiltered(src, dst string) error {
 		_ = copyFile(path, target, info.Mode())
 		return nil
 	})
+}
+
+// slimExtensions removes every extension install except keepID from the
+// master copy: Default/Extensions/<id> dirs, their Preferences records,
+// and their Local Extension Settings. Chrome component extensions (paths
+// under /opt, no dir in Default/Extensions) are left alone — removing
+// their prefs records breaks internal features. Returns the removed ids.
+func slimExtensions(master, keepID string) error {
+	extDir := filepath.Join(master, "Default", "Extensions")
+	ents, err := os.ReadDir(extDir)
+	if err != nil {
+		return nil // no extensions dir — nothing to slim
+	}
+	prefsPath := filepath.Join(master, "Default", "Preferences")
+	raw, err := os.ReadFile(prefsPath)
+	if err != nil {
+		return err
+	}
+	var prefs map[string]any
+	if err := json.Unmarshal(raw, &prefs); err != nil {
+		return err
+	}
+	settings, _ := prefs["extensions"].(map[string]any)
+	var set map[string]any
+	if settings != nil {
+		set, _ = settings["settings"].(map[string]any)
+	}
+	for _, e := range ents {
+		id := e.Name()
+		if id == keepID || id == "Temp" {
+			continue
+		}
+		_ = os.RemoveAll(filepath.Join(extDir, id))
+		_ = os.RemoveAll(filepath.Join(master, "Default", "Local Extension Settings", id))
+		if set != nil {
+			delete(set, id)
+		}
+	}
+	out, err := json.Marshal(prefs)
+	if err != nil {
+		return err
+	}
+	return os.WriteFile(prefsPath, out, 0o600)
 }
 
 // ensureExtRecord guarantees the solver extension loads in copies: an
