@@ -64,40 +64,39 @@ func (f *Flow) phoneLeg(ctx context.Context, s *cdp.Session) error {
 		return nil // not our page
 	}
 	// Rate-lock: "Too many failed attempts" — Google blocks the NUMBER
-	// for a few hours. Wait it out ON THIS PAGE (re-reading state);
-	// submit exactly once when the banner clears and Next enables.
+	// for a few hours. Wait ON THIS PAGE; when the banner clears the
+	// page usually RE-RENDERS (chooser or fresh form) — return nil and
+	// let the googleLogin loop re-dispatch on the new state (verified:
+	// blind submit after clear hits 'no-tel').
 	if strings.Contains(txt, "Too many failed attempts") {
-		f.step("phone verification rate-locked; waiting for the cooldown to clear")
-		deadline := time.Now().Add(4 * time.Hour)
-		submitted := false
+		f.step("phone verification rate-locked; waiting (reload-poll every 10 min)")
+		deadline := time.Now().Add(8 * time.Hour)
 		for time.Now().Before(deadline) {
-			time.Sleep(60 * time.Second)
+			// The banner is a page-load snapshot — it NEVER updates in
+			// place. Reload periodically to re-query the lock (passive:
+			// no submission, so the cooldown isn't reset). Verified after
+			// a 12h stale-DOM wait.
+			time.Sleep(10 * time.Minute)
+			cur, _ := ui.Location(ctx, s)
+			if cur == "" {
+				f.log("lock-poll: no location")
+				continue
+			}
+			if err := s.Navigate(ctx, cur, 8e9); err != nil {
+				f.log("lock-poll reload: %v", err)
+			}
+			time.Sleep(3 * time.Second)
 			t2, _ := docText(s)
 			if !strings.Contains(t2, "Too many failed attempts") {
-				f.step("lock cleared, submitting once")
-				if err := f.pickArmenia(ctx, s); err != nil {
-					f.log("country: %v", err)
-				}
-				if err := typeInto(ctx, s, `input[type=tel]`, f.Phone); err != nil {
-					return err
-				}
-				if err := clickGoogleNext(ctx, s); err != nil {
-					return err
-				}
-				submitted = true
-				time.Sleep(8 * time.Second)
-				t3, _ := docText(s)
-				if strings.Contains(t3, "Too many failed attempts") {
-					f.step("locked again — backing off 30 min")
-					time.Sleep(30 * time.Minute)
-					continue
-				}
-				break
+				f.step("lock cleared — re-dispatching on the new page state")
+				return nil
+			}
+			loc, _ := ui.Location(ctx, s)
+			if strings.Contains(loc, "sessionexpired") || strings.Contains(t2, "You're not signed in") {
+				return errStatic("session expired during lock wait")
 			}
 		}
-		_ = submitted
-		// Fall through to re-evaluate the state on return.
-		txt, _ = docText(s)
+		return errWaitDevice
 	}
 	f.step("google: phone verification leg — entering number")
 
@@ -113,6 +112,15 @@ func (f *Flow) phoneLeg(ctx context.Context, s *cdp.Session) error {
 		  return 'clicked';
 		})()`)
 		time.Sleep(3 * time.Second)
+	}
+
+	// Wait for the tel form to actually render (chooser click re-renders).
+	telDeadline := time.Now().Add(30 * time.Second)
+	for time.Now().Before(telDeadline) {
+		if selVisible(ctx, s, `input[type=tel]`) {
+			break
+		}
+		time.Sleep(time.Second)
 	}
 
 	// Country: ensure Armenia (+374) — resets between pages.

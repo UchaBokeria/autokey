@@ -78,16 +78,27 @@ func (f *Flow) googleLogin(ctx context.Context, s *cdp.Session) error {
 	// 5h: the phone-verification rate-lock wait happens inside this loop.
 	deadline := time.Now().Add(5 * time.Hour)
 	for time.Now().Before(deadline) {
-		loc, _ := ui.Location(ctx, s)
+		loc, err := ui.Location(ctx, s)
+		if err != nil {
+			// Page navigating (SPA transition) — settle and re-read.
+			f.log("oauth: location read failed (%v), retrying", err)
+			time.Sleep(3 * time.Second)
+			continue
+		}
 		switch {
 		case strings.Contains(loc, "accounts.google.com"):
-			if ensurePhoneLeg(ctx, s) {
-				if err := f.phoneLeg(ctx, s); err != nil {
-					return err
+			// Guard every step: navigation races throw "js exception"
+			// mid-transition — treat as retryable, never fatal (verified:
+			// run13 died on one EXACTLY as the captcha passed).
+			err := f.stepGuarded(ctx, s)
+			if err != nil {
+				if strings.Contains(err.Error(), "js exception") ||
+					strings.Contains(err.Error(), "navigated") ||
+					strings.Contains(err.Error(), "Detached") {
+					f.log("oauth: transient eval error (%v), retrying", err)
+					time.Sleep(3 * time.Second)
+					continue
 				}
-				continue
-			}
-			if err := f.googleStep(ctx, s); err != nil {
 				return err
 			}
 		case strings.Contains(loc, "modal.com"):
@@ -100,6 +111,14 @@ func (f *Flow) googleLogin(ctx context.Context, s *cdp.Session) error {
 		}
 	}
 	return errors.New("google oauth: timed out")
+}
+
+// stepGuarded runs one oauth loop step (phone leg or googleStep).
+func (f *Flow) stepGuarded(ctx context.Context, s *cdp.Session) error {
+	if ensurePhoneLeg(ctx, s) {
+		return f.phoneLeg(ctx, s)
+	}
+	return f.googleStep(ctx, s)
 }
 
 func (f *Flow) googleStep(ctx context.Context, s *cdp.Session) error {
