@@ -46,7 +46,7 @@ func (c *Client) post(ctx context.Context, path string, form url.Values, dst any
 
 type Purchase struct {
 	Success        int     `json:"success"`
-	Number         string  `json:"number"`      // full number with country code, no +
+	Number         int64   `json:"number"`       // full number with country code, no +
 	CC             string  `json:"cc"`          // country code digits
 	PhoneNumber    string  `json:"phonenumber"` // local part
 	OrderID        string  `json:"orderid"`

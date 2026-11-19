@@ -249,7 +249,7 @@ func (f *Flow) smspoolPhoneLeg(ctx context.Context, s *cdp.Session) error {
 	f.log("smspool: order %s %s+%s $%.2f (balance $%.2f)",
 		order.OrderID, order.CC, order.PhoneNumber, order.Cost, order.CurrentBalance)
 
-	full := "+" + strings.ReplaceAll(order.Number, " ", "")
+	full := "+" + fmt.Sprint(order.Number)
 	v, err := s.Evaluate(ctx, fmt.Sprintf(`(function(){
 	  var t=document.querySelector('input[type=tel]');
 	  if(!t) return 'no-tel';
