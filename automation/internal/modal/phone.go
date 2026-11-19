@@ -10,6 +10,7 @@ import (
 
 	"github.com/uchabokeria/autokey/automation/internal/cdp"
 	"github.com/uchabokeria/autokey/automation/internal/fivesim"
+	"github.com/uchabokeria/autokey/automation/internal/smspool"
 	"github.com/uchabokeria/autokey/automation/internal/ui"
 )
 
@@ -129,6 +130,13 @@ func (f *Flow) phoneLeg(ctx context.Context, s *cdp.Session) error {
 	// input auto-switches the country flag on a leading +), then the SMS
 	// code is pulled from the 5SIM API and typed automatically — the
 	// whole verification runs without any human step.
+	if f.SmsPoolKey != "" {
+		if err := f.smspoolPhoneLeg(ctx, s); err != nil {
+			f.log("smspool leg: %v (falling back to -phone)", err)
+		} else {
+			return f.smspoolCodeLeg(ctx, s)
+		}
+	}
 	if f.FiveSimKey != "" {
 		if err := f.fivesimPhoneLeg(ctx, s); err != nil {
 			f.log("5sim leg: %v (falling back to -phone)", err)
@@ -221,6 +229,69 @@ func (f *Flow) fivesimCodeLeg(ctx context.Context, s *cdp.Session) error {
 	}
 	// Type the code into the pin field(s). Google may render one input
 	// or split boxes; cover both.
+	if err := typeInto(ctx, s, `input[name=code]`, code); err != nil {
+		if err2 := typeIntoFocusedOrSelector(ctx, s, `input[type=tel], input[inputmode=numeric]`, code); err2 != nil {
+			return fmt.Errorf("code entry: %v / %v", err, err2)
+		}
+	}
+	return clickGoogleNext(ctx, s)
+}
+
+// smspoolPhoneLeg purchases a Google-capable number and enters it
+// E.164-style (the leading + switches Google's country flag).
+func (f *Flow) smspoolPhoneLeg(ctx context.Context, s *cdp.Session) error {
+	sc := smspool.New(f.SmsPoolKey)
+	order, err := sc.Purchase(ctx, f.SmsPoolCountry, f.SmsPoolService)
+	if err != nil {
+		return err
+	}
+	f.smspoolOrder = order
+	f.log("smspool: order %s %s+%s $%.2f (balance $%.2f)",
+		order.OrderID, order.CC, order.PhoneNumber, order.Cost, order.CurrentBalance)
+
+	full := "+" + strings.ReplaceAll(order.Number, " ", "")
+	v, err := s.Evaluate(ctx, fmt.Sprintf(`(function(){
+	  var t=document.querySelector('input[type=tel]');
+	  if(!t) return 'no-tel';
+	  t.focus();
+	  var d=Object.getOwnPropertyDescriptor(Object.getPrototypeOf(t),'value');
+	  d.set.call(t,%s);
+	  t.dispatchEvent(new Event('input',{bubbles:true}));
+	  t.dispatchEvent(new Event('change',{bubbles:true}));
+	  return t.value;
+	})()`, jsq(full)))
+	if err != nil {
+		return err
+	}
+	if str, _ := v.(string); !strings.Contains(str, full[1:6]) {
+		return fmt.Errorf("tel value not set: %v", v)
+	}
+	return clickGoogleNext(ctx, s)
+}
+
+// smspoolCodeLeg polls /sms/check until the code lands, then types it
+// into Google's code entry and submits.
+func (f *Flow) smspoolCodeLeg(ctx context.Context, s *cdp.Session) error {
+	if f.smspoolOrder == nil {
+		return errStatic("no smspool order")
+	}
+	sc := smspool.New(f.SmsPoolKey)
+	f.step("smspool: waiting for the SMS code (order %s)", f.smspoolOrder.OrderID)
+	code, err := sc.WaitForCode(ctx, f.smspoolOrder.OrderID, 18*time.Minute)
+	if err != nil {
+		_ = sc.Cancel(ctx, f.smspoolOrder.OrderID)
+		return err
+	}
+	f.log("smspool: code %s received", code)
+
+	// Wait for Google's code-entry form to render.
+	deadline := time.Now().Add(60 * time.Second)
+	for time.Now().Before(deadline) {
+		if ok, _ := uiHas(s, "Enter the code"); ok {
+			break
+		}
+		time.Sleep(2 * time.Second)
+	}
 	if err := typeInto(ctx, s, `input[name=code]`, code); err != nil {
 		if err2 := typeIntoFocusedOrSelector(ctx, s, `input[type=tel], input[inputmode=numeric]`, code); err2 != nil {
 			return fmt.Errorf("code entry: %v / %v", err, err2)

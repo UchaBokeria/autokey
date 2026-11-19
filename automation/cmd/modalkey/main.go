@@ -65,8 +65,14 @@ func main() {
 	}
 	phone := flag.String("phone", "98791580", "verification phone digits (Armenia +374 assumed)")
 	fivesimKey := flag.String("fivesim-key", "", "5sim.net API key (or FIVESIM_KEY env) — fully-automatic SMS verification")
+	smspoolKey := flag.String("smspool-key", "", "smspool.net API key (or SMSPOOL_KEY env) — non-VoIP numbers, takes precedence")
+	smspoolCountry := flag.String("smspool-country", "1", "SMSPool country id (1 = United States)")
+	smspoolService := flag.String("smspool-service", "395", "SMSPool service id (395 = Google/Gmail)")
 	if *fivesimKey == "" {
 		*fivesimKey = os.Getenv("FIVESIM_KEY")
+	}
+	if *smspoolKey == "" {
+		*smspoolKey = os.Getenv("SMSPOOL_KEY")
 	}
 	capKey := os.Getenv("CAPSOLVER_KEY")
 	nopeKey := os.Getenv("NOPECHA_KEY")
@@ -160,20 +166,23 @@ func main() {
 		// Card holder = the email's username (user rule: name matches
 		// the Google-identity username, e.g. dev01@uchabokeria.space
 		// → "dev01").
-		CardHolder:  cardHolderFor(*gEmail),
-		Address1:    *addr1,
-		City:        *city,
-		Postcode:    *zip,
-		Country:     *country,
-		Model:       *model,
-		Until:       *until,
-		ShotDir:     *shots,
-		Log:         log,
-		DevToolsPort: browser.Port,
-		CaptchaKey:   capKey,
-		NopeKey:      nopeKey,
-		Phone:        *phone,
-		FiveSimKey:   *fivesimKey,
+		CardHolder:     cardHolderFor(*gEmail),
+		Address1:       *addr1,
+		City:           *city,
+		Postcode:       *zip,
+		Country:        *country,
+		Model:          *model,
+		Until:          *until,
+		ShotDir:        *shots,
+		Log:            log,
+		DevToolsPort:   browser.Port,
+		CaptchaKey:     capKey,
+		NopeKey:        nopeKey,
+		Phone:          *phone,
+		FiveSimKey:     *fivesimKey,
+		SmsPoolKey:     *smspoolKey,
+		SmsPoolCountry: *smspoolCountry,
+		SmsPoolService: *smspoolService,
 	}
 	res, err := flow.Run(ctx, sess)
 	if err != nil {

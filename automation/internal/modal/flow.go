@@ -10,6 +10,7 @@ import (
 
 	"github.com/uchabokeria/autokey/automation/internal/cdp"
 	"github.com/uchabokeria/autokey/automation/internal/fivesim"
+	"github.com/uchabokeria/autokey/automation/internal/smspool"
 )
 
 const signupURL = "https://modal.com/signup"
@@ -63,9 +64,18 @@ type Flow struct {
 	// FiveSimKey enables fully-automatic SMS verification via 5sim.net:
 	// buy a virtual number per run, receive the code via API.
 	FiveSimKey string
+	// SmsPoolKey enables fully-automatic SMS verification via smspool.net
+	// (non-VoIP numbers — Google's preferred kind). Takes precedence.
+	SmsPoolKey string
+	// SmsPoolCountry/SmsPoolService: SMSPool order parameters ("1"=US,
+	// "395"=Google/Gmail).
+	SmsPoolCountry string
+	SmsPoolService string
 
 	// fivesimOrder tracks the bought activation for the code leg.
 	fivesimOrder *fivesim.Order
+	// smspoolOrder tracks the SMSPool purchase for the code leg.
+	smspoolOrder *smspool.Purchase
 
 	workspace string
 	lastWK    string
