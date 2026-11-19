@@ -63,9 +63,13 @@ func main() {
 	log := func(format string, args ...any) {
 		fmt.Fprintf(os.Stderr, "[modalkey] "+format+"\n", args...)
 	}
+	phone := flag.String("phone", "98791580", "verification phone digits (Armenia +374 assumed)")
+	fivesimKey := flag.String("fivesim-key", "", "5sim.net API key (or FIVESIM_KEY env) — fully-automatic SMS verification")
+	if *fivesimKey == "" {
+		*fivesimKey = os.Getenv("FIVESIM_KEY")
+	}
 	capKey := os.Getenv("CAPSOLVER_KEY")
 	nopeKey := os.Getenv("NOPECHA_KEY")
-	phone := flag.String("phone", "98791580", "verification phone digits (Armenia +374 assumed)")
 	_ = os.MkdirAll(*shots, 0o755)
 
 	ctx, cancel := context.WithTimeout(context.Background(), *timeout)
@@ -169,6 +173,7 @@ func main() {
 		CaptchaKey:   capKey,
 		NopeKey:      nopeKey,
 		Phone:        *phone,
+		FiveSimKey:   *fivesimKey,
 	}
 	res, err := flow.Run(ctx, sess)
 	if err != nil {

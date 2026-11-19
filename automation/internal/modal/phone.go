@@ -3,11 +3,13 @@ package modal
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"regexp"
 	"strings"
 	"time"
 
 	"github.com/uchabokeria/autokey/automation/internal/cdp"
+	"github.com/uchabokeria/autokey/automation/internal/fivesim"
 	"github.com/uchabokeria/autokey/automation/internal/ui"
 )
 
@@ -123,6 +125,18 @@ func (f *Flow) phoneLeg(ctx context.Context, s *cdp.Session) error {
 		time.Sleep(time.Second)
 	}
 
+	// 5SIM mode: buy a virtual number, type it E.164-style (Google's tel
+	// input auto-switches the country flag on a leading +), then the SMS
+	// code is pulled from the 5SIM API and typed automatically — the
+	// whole verification runs without any human step.
+	if f.FiveSimKey != "" {
+		if err := f.fivesimPhoneLeg(ctx, s); err != nil {
+			f.log("5sim leg: %v (falling back to -phone)", err)
+		} else {
+			return f.fivesimCodeLeg(ctx, s)
+		}
+	}
+
 	// Country: ensure Armenia (+374) — resets between pages.
 	if err := f.pickArmenia(ctx, s); err != nil {
 		f.log("country: %v", err)
@@ -137,6 +151,82 @@ func (f *Flow) phoneLeg(ctx context.Context, s *cdp.Session) error {
 	}
 	time.Sleep(5 * time.Second)
 	return nil
+}
+
+// fivesimPhoneLeg buys a virtual number and enters it into the IAP form.
+func (f *Flow) fivesimPhoneLeg(ctx context.Context, s *cdp.Session) error {
+	fc := fivesim.New(f.FiveSimKey)
+	country, operator, cost, err := fc.BestCountry(ctx, "google")
+	if err != nil {
+		// Fall back to a fixed known-good country.
+		country, operator = "england", "any"
+		f.log("5sim best-country: %v (trying england/any)", err)
+	}
+	order, err := fc.BuyActivation(ctx, country, operator, "google")
+	if err != nil {
+		return fmt.Errorf("buy: %w", err)
+	}
+	f.fivesimOrder = order
+	f.log("5sim: order %d %s (%s/%s) $%.2f", order.ID, order.Phone, country, operator, cost)
+
+	// Type the FULL E.164 number — the leading + makes Google's
+	// libphonenumber input switch the country flag by itself (verified:
+	// the field reformatted "+374 …" correctly from a setter value).
+	phone := strings.ReplaceAll(order.Phone, " ", "")
+	if !strings.HasPrefix(phone, "+") {
+		phone = "+" + phone
+	}
+	v, err := s.Evaluate(ctx, fmt.Sprintf(`(function(){
+	  var t=document.querySelector('input[type=tel]');
+	  if(!t) return 'no-tel';
+	  t.focus();
+	  var d=Object.getOwnPropertyDescriptor(Object.getPrototypeOf(t),'value');
+	  d.set.call(t,%s);
+	  t.dispatchEvent(new Event('input',{bubbles:true}));
+	  t.dispatchEvent(new Event('change',{bubbles:true}));
+	  return t.value;
+	})()`, jsq(phone)))
+	if err != nil {
+		return err
+	}
+	if str, _ := v.(string); !strings.Contains(str, phone[1:6]) {
+		return fmt.Errorf("tel value not set: %v", v)
+	}
+	return clickGoogleNext(ctx, s)
+}
+
+// fivesimCodeLeg waits for the SMS via the 5SIM API, types the code,
+// submits, and finishes the order.
+func (f *Flow) fivesimCodeLeg(ctx context.Context, s *cdp.Session) error {
+	if f.fivesimOrder == nil {
+		return errStatic("no 5sim order")
+	}
+	fc := fivesim.New(f.FiveSimKey)
+	f.step("5sim: waiting for the SMS code (order %d)", f.fivesimOrder.ID)
+	code, err := fc.WaitForCode(ctx, f.fivesimOrder.ID, 12*time.Minute)
+	if err != nil {
+		_ = fc.Cancel(ctx, f.fivesimOrder.ID)
+		return err
+	}
+	f.log("5sim: code %s received", code)
+	_ = fc.Finish(ctx, f.fivesimOrder.ID)
+
+	// Wait for Google's code-entry form.
+	deadline := time.Now().Add(60 * time.Second)
+	for time.Now().Before(deadline) {
+		if ok, _ := uiHas(s, "Enter the code"); ok {
+			break
+		}
+		time.Sleep(2 * time.Second)
+	}
+	// Type the code into the pin field(s). Google may render one input
+	// or split boxes; cover both.
+	if err := typeInto(ctx, s, `input[name=code]`, code); err != nil {
+		if err2 := typeIntoFocusedOrSelector(ctx, s, `input[type=tel], input[inputmode=numeric]`, code); err2 != nil {
+			return fmt.Errorf("code entry: %v / %v", err, err2)
+		}
+	}
+	return clickGoogleNext(ctx, s)
 }
 
 var errWaitDevice = errStatic("device approval not granted in time")

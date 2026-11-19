@@ -9,6 +9,7 @@ import (
 	"context"
 
 	"github.com/uchabokeria/autokey/automation/internal/cdp"
+	"github.com/uchabokeria/autokey/automation/internal/fivesim"
 )
 
 const signupURL = "https://modal.com/signup"
@@ -59,6 +60,12 @@ type Flow struct {
 	// Phone is the verification phone number (digits, no country code;
 	// Armenia +374 assumed per deployment).
 	Phone string
+	// FiveSimKey enables fully-automatic SMS verification via 5sim.net:
+	// buy a virtual number per run, receive the code via API.
+	FiveSimKey string
+
+	// fivesimOrder tracks the bought activation for the code leg.
+	fivesimOrder *fivesim.Order
 
 	workspace string
 	lastWK    string
