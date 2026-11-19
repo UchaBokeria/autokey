@@ -246,8 +246,8 @@ func (f *Flow) smspoolPhoneLeg(ctx context.Context, s *cdp.Session) error {
 		return err
 	}
 	f.smspoolOrder = order
-	f.log("smspool: order %s %s+%s $%.2f (balance $%.2f)",
-		order.OrderID, order.CC, order.PhoneNumber, order.Cost, order.CurrentBalance)
+	f.log("smspool: order %s %s+%s cost %s (balance $%.2f)",
+		order.OrderID, order.CC, order.PhoneNumber, order.Cost.String(), order.CurrentBalance)
 
 	full := "+" + fmt.Sprint(order.Number)
 	v, err := s.Evaluate(ctx, fmt.Sprintf(`(function(){
