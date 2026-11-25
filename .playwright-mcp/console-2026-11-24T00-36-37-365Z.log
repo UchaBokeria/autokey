@@ -1,0 +1,1 @@
+[    3434ms] [WARNING] Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://m.stripe.network') does not match the recipient window's origin ('https://js.stripe.com'). @ https://js.stripe.com/v3/fingerprinted/js/m-outer-df5ee3b49f88025f22168cdfc5823764.js:0

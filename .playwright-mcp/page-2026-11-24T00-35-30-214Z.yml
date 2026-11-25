@@ -1,0 +1,17 @@
+- generic [ref=f35e2]:
+  - generic [ref=f35e3]:
+    - img "FPTCLoudLogo" [ref=f35e6]
+    - generic [ref=f35e10]:
+      - banner:
+        - heading [level=1]
+      - generic [ref=f35e14]:
+        - generic [ref=f35e21]:
+          - heading "Oops..." [level=1] [ref=f35e22]
+          - heading "We are sorry!" [level=1] [ref=f35e23]
+          - paragraph [ref=f35e24]: An error occurred, please login again through your application.
+        - link "Back to Application" [ref=f35e27] [cursor=pointer]:
+          - /url: https://ai-test.fptcloud.net/
+  - generic [ref=f35e31]:
+    - generic [ref=f35e32]: https://fptcloud.com
+    - generic [ref=f35e34]: support@fptcloud.com/support@fptcloud.jp (Japan)
+    - generic [ref=f35e36]: 1800 6139 (Vietnam)/+81-800-300-9739 (Japan)

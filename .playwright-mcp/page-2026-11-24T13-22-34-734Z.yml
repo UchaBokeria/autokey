@@ -1,0 +1,124 @@
+- generic [ref=f1e1]:
+  - generic [ref=f1e3]:
+    - generic [ref=f1e4]:
+      - complementary [ref=f1e5]:
+        - generic [ref=f1e8]:
+          - link [ref=f1e9] [cursor=pointer]:
+            - /url: /
+          - generic [ref=f1e12]:
+            - generic [ref=f1e13]:
+              - link [ref=f1e14] [cursor=pointer]:
+                - /url: /
+                - button [ref=f1e15]
+              - link [ref=f1e19] [cursor=pointer]:
+                - /url: /undefined/gpu-containers
+                - button [ref=f1e20]
+            - generic [ref=f1e22]:
+              - generic [ref=f1e23]: ACCOUNT
+              - link [ref=f1e24] [cursor=pointer]:
+                - /url: /pricing/gpu-virtual-machine
+                - button [ref=f1e25]
+              - link [ref=f1e29] [cursor=pointer]:
+                - /url: /undefined/billing
+                - button [ref=f1e30]
+              - link [ref=f1e34] [cursor=pointer]:
+                - /url: /undefined/referral
+                - button [ref=f1e35]
+              - link [ref=f1e39] [cursor=pointer]:
+                - /url: /undefined/usage
+                - button [ref=f1e40]
+              - link [ref=f1e44] [cursor=pointer]:
+                - /url: /undefined/audit-logs
+                - button [ref=f1e45]
+              - button [disabled] [ref=f1e50]
+            - generic [ref=f1e55]:
+              - generic [ref=f1e56]: HELP
+              - link [ref=f1e57] [cursor=pointer]:
+                - /url: https://fptcloud.com/en/fpt-ai-factory-en/
+                - button [ref=f1e58]
+              - link [ref=f1e62] [cursor=pointer]:
+                - /url: https://support.fptcloud.jp/ja-JP/support/home
+                - button [ref=f1e63]
+              - button [ref=f1e67] [cursor=pointer]
+      - generic [ref=f1e68]:
+        - generic [ref=f1e71]:
+          - heading "Home" [level=6] [ref=f1e72]
+          - generic [ref=f1e74]:
+            - combobox "selected" [ref=f1e75] [cursor=pointer]:
+              - generic [ref=f1e76]: EN
+            - button [ref=f1e82] [cursor=pointer]
+            - button "Sign in/Sign up" [ref=f1e86] [cursor=pointer]
+        - main [ref=f1e90]:
+          - generic [ref=f1e91]:
+            - generic [ref=f1e94]:
+              - generic [ref=f1e95]:
+                - generic [ref=f1e96]: Build, Deploy & Scale AI Faster
+                - generic [ref=f1e97]: Build, deploy, and manage your AI workloads from one place.
+              - generic [ref=f1e98]:
+                - link [ref=f1e99] [cursor=pointer]:
+                  - /url: /pricing
+                  - button "View pricing" [ref=f1e100]
+                - button "Enterprise solutions" [ref=f1e102] [cursor=pointer]
+              - img "nvidia" [ref=f1e104]
+            - generic [ref=f1e105]:
+              - generic [ref=f1e106]:
+                - generic [ref=f1e108]:
+                  - generic [ref=f1e110]:
+                    - link "Manage your account" [ref=f1e111] [cursor=pointer]:
+                      - /url: /undefined/billing
+                    - paragraph [ref=f1e114]: Easily manage your credit balance
+                  - button "Add credit" [ref=f1e116] [cursor=pointer]
+                - generic [ref=f1e120]:
+                  - generic [ref=f1e122]:
+                    - text: A large-scale GPU cluster
+                    - paragraph [ref=f1e123]: Contact us to get better pricing for long-term reservation
+                  - link [ref=f1e125] [cursor=pointer]:
+                    - /url: https://aifactory.fptcloud.com/fpt-ai-infrastructure/#contact
+                    - button "Reserve now" [ref=f1e126]
+              - generic [ref=f1e129]:
+                - generic [ref=f1e130]: Case studies
+                - list [ref=f1e134]:
+                  - listitem [ref=f1e135]:
+                    - link "Case studies with NVIDIA" [ref=f1e136] [cursor=pointer]:
+                      - /url: https://www.nvidia.com/en-us/case-studies/fpt-smart-cloud-levels-up-customer-service-operations/
+                    - paragraph [ref=f1e140]: FPT Smart Cloud enhances customer support and workforce development
+                  - listitem [ref=f1e141]:
+                    - link "AI Factory GPU Benchmark Comparison" [ref=f1e142] [cursor=pointer]:
+                      - /url: https://fptcloud.com/en/fpt-gpu-cloud-benchmark-gpus-for-ai-machine-learning/
+                    - paragraph [ref=f1e146]: Measures training speed and scalability across various GPU types to help users choose the best fit for their workloads.
+                  - listitem [ref=f1e147]:
+                    - link "Training LLMs with Slurm on Metal Cloud" [ref=f1e148] [cursor=pointer]:
+                      - /url: https://fptcloud.com/en/use-cases-for-large-language-models-on-metal-cloud/
+                    - paragraph [ref=f1e152]: Explores the realm of distributed training, empowering you to leverage multiple GPUs efficiently to train LLMs using Slurm on Metal Cloud
+                  - listitem [ref=f1e153]:
+                    - link "Vision-Language Models (VLM) for an Insurance company on NVIDIA H100 GPUs" [ref=f1e154] [cursor=pointer]:
+                      - /url: https://fptcloud.com/en/vision-language-models-vlm-use-cases-for-insurance-company-on-nvidia-h100-gpus/
+                    - paragraph [ref=f1e158]: Training large VLMs to power applications such as AI assistants, medical document analysis, and automated insurance claim processing.
+    - generic [ref=f1e161]:
+      - generic [ref=f1e162]:
+        - img "logo footer cloud" [ref=f1e163]
+        - link "About" [ref=f1e164] [cursor=pointer]:
+          - /url: https://fptcloud.com/en/about-us/
+        - link "Contact" [ref=f1e165] [cursor=pointer]:
+          - /url: https://fptcloud.com/en/contact/
+        - link "Terms" [ref=f1e166] [cursor=pointer]:
+          - /url: https://fptcloud.com/en/terms-of-use/
+        - link "Privacy Policy" [ref=f1e167] [cursor=pointer]:
+          - /url: https://fptcloud.com/en/privacy-policy/
+      - generic [ref=f1e168]: © 2026 FPT Corporation. All Rights Reserved.
+      - generic [ref=f1e169]:
+        - generic [ref=f1e170]: support@fptcloud.com - 1900 638 399
+        - generic [ref=f1e171]:
+          - link [ref=f1e172] [cursor=pointer]:
+            - /url: https://www.facebook.com/fptsmartcloud
+          - link [ref=f1e176] [cursor=pointer]:
+            - /url: https://www.linkedin.com/company/fpt-cloud/
+          - link [ref=f1e180] [cursor=pointer]:
+            - /url: https://www.youtube.com/channel/UCJM51jaizo0jSbv35HD2nYA
+  - dialog [ref=f1e186]:
+    - generic [ref=f1e189]:
+      - heading "Sign in to AI Factory" [level=2] [ref=f1e191]
+      - generic [ref=f1e192]: Welcome back! Please sign in to your account
+      - button "Continue with FPT ID" [active] [ref=f1e194] [cursor=pointer]
+      - button "Continue with Google" [ref=f1e205] [cursor=pointer]
+      - button "Continue with Microsoft" [ref=f1e215] [cursor=pointer]

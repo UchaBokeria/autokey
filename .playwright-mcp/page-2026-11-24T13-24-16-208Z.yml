@@ -1,0 +1,131 @@
+- generic [ref=f22e3]:
+  - generic [ref=f22e4]:
+    - complementary [ref=f22e5]:
+      - generic [ref=f22e8]:
+        - link [ref=f22e9] [cursor=pointer]:
+          - /url: /AI-YONL5PGMX
+        - generic [ref=f22e12]:
+          - generic [ref=f22e13]:
+            - link [ref=f22e14] [cursor=pointer]:
+              - /url: /AI-YONL5PGMX
+              - button [ref=f22e15]
+            - link [ref=f22e19] [cursor=pointer]:
+              - /url: /AI-YONL5PGMX/gpu-containers
+              - button [ref=f22e20]
+          - generic [ref=f22e22]:
+            - generic [ref=f22e23]: ACCOUNT
+            - link [ref=f22e24] [cursor=pointer]:
+              - /url: /AI-YONL5PGMX/pricing/gpu-virtual-machine
+              - button [ref=f22e25]
+            - link [ref=f22e29] [cursor=pointer]:
+              - /url: /AI-YONL5PGMX/billing
+              - button [ref=f22e30]
+            - link [ref=f22e34] [cursor=pointer]:
+              - /url: /AI-YONL5PGMX/referral
+              - button [ref=f22e35]
+            - link [ref=f22e39] [cursor=pointer]:
+              - /url: /AI-YONL5PGMX/usage
+              - button [ref=f22e40]
+            - link [ref=f22e44] [cursor=pointer]:
+              - /url: /AI-YONL5PGMX/audit-logs
+              - button [ref=f22e45]
+            - button [disabled] [ref=f22e50]
+          - generic [ref=f22e55]:
+            - generic [ref=f22e56]: HELP
+            - link [ref=f22e57] [cursor=pointer]:
+              - /url: https://fptcloud.com/en/fpt-ai-factory-en/
+              - button [ref=f22e58]
+            - link [ref=f22e62] [cursor=pointer]:
+              - /url: https://support.fptcloud.jp/ja-JP/support/home
+              - button [ref=f22e63]
+            - button [ref=f22e67] [cursor=pointer]
+    - generic [ref=f22e68]:
+      - generic [ref=f22e71]:
+        - heading "Home" [level=6] [ref=f22e72]
+        - generic [ref=f22e74]:
+          - combobox "selected" [ref=f22e75] [cursor=pointer]:
+            - generic [ref=f22e79]: AI-YONL5PGMX
+          - combobox "selected" [ref=f22e85] [cursor=pointer]:
+            - generic [ref=f22e89]: Japan (JPN01)
+          - button [ref=f22e96] [cursor=pointer]:
+            - strong [ref=f22e99]: "Total Balance: $0.00"
+          - combobox "selected" [ref=f22e102] [cursor=pointer]:
+            - generic [ref=f22e103]: EN
+          - button [ref=f22e109] [cursor=pointer]
+          - listitem [ref=f22e114]:
+            - img "User" [ref=f22e116]: U
+      - main [ref=f22e117]:
+        - main [ref=f22e120]:
+          - generic [ref=f22e121]:
+            - generic [ref=f22e123]:
+              - generic [ref=f22e124]:
+                - generic [ref=f22e125]: Build, Deploy & Scale AI Faster
+                - generic [ref=f22e126]: Build, deploy, and manage your AI workloads from one place.
+              - generic [ref=f22e127]:
+                - link [ref=f22e128] [cursor=pointer]:
+                  - /url: /AI-YONL5PGMX/pricing
+                  - button "View pricing" [ref=f22e129]
+                - button "Enterprise solutions" [ref=f22e131] [cursor=pointer]
+              - img "nvidia" [ref=f22e133]
+            - generic [ref=f22e137]:
+              - generic [ref=f22e138]: It is a win-win! Invite friendsto get $25 and give 30% bonus
+              - link [ref=f22e139] [cursor=pointer]:
+                - /url: /AI-YONL5PGMX/referral
+                - button "Invite & Earn $25" [ref=f22e140]
+          - generic [ref=f22e165]:
+            - generic [ref=f22e166]:
+              - generic [ref=f22e168]:
+                - generic [ref=f22e170]:
+                  - link "Manage your account" [ref=f22e171] [cursor=pointer]:
+                    - /url: /AI-YONL5PGMX/billing
+                  - paragraph [ref=f22e174]: Easily manage your credit balance
+                - link [ref=f22e176] [cursor=pointer]:
+                  - /url: /AI-YONL5PGMX/top-up
+                  - button "Add credit" [ref=f22e177]
+              - generic [ref=f22e181]:
+                - generic [ref=f22e183]:
+                  - text: A large-scale GPU cluster
+                  - paragraph [ref=f22e184]: Contact us to get better pricing for long-term reservation
+                - link [ref=f22e186] [cursor=pointer]:
+                  - /url: https://aifactory.fptcloud.com/fpt-ai-infrastructure/#contact
+                  - button "Reserve now" [ref=f22e187]
+            - generic [ref=f22e190]:
+              - generic [ref=f22e191]: Case studies
+              - list [ref=f22e195]:
+                - listitem [ref=f22e196]:
+                  - link "Case studies with NVIDIA" [ref=f22e197] [cursor=pointer]:
+                    - /url: https://www.nvidia.com/en-us/case-studies/fpt-smart-cloud-levels-up-customer-service-operations/
+                  - paragraph [ref=f22e201]: FPT Smart Cloud enhances customer support and workforce development
+                - listitem [ref=f22e202]:
+                  - link "AI Factory GPU Benchmark Comparison" [ref=f22e203] [cursor=pointer]:
+                    - /url: https://fptcloud.com/en/fpt-gpu-cloud-benchmark-gpus-for-ai-machine-learning/
+                  - paragraph [ref=f22e207]: Measures training speed and scalability across various GPU types to help users choose the best fit for their workloads.
+                - listitem [ref=f22e208]:
+                  - link "Training LLMs with Slurm on Metal Cloud" [ref=f22e209] [cursor=pointer]:
+                    - /url: https://fptcloud.com/en/use-cases-for-large-language-models-on-metal-cloud/
+                  - paragraph [ref=f22e213]: Explores the realm of distributed training, empowering you to leverage multiple GPUs efficiently to train LLMs using Slurm on Metal Cloud
+                - listitem [ref=f22e214]:
+                  - link "Vision-Language Models (VLM) for an Insurance company on NVIDIA H100 GPUs" [ref=f22e215] [cursor=pointer]:
+                    - /url: https://fptcloud.com/en/vision-language-models-vlm-use-cases-for-insurance-company-on-nvidia-h100-gpus/
+                  - paragraph [ref=f22e219]: Training large VLMs to power applications such as AI assistants, medical document analysis, and automated insurance claim processing.
+  - generic [ref=f22e222]:
+    - generic [ref=f22e223]:
+      - img "logo footer cloud" [ref=f22e224]
+      - link "About" [ref=f22e225] [cursor=pointer]:
+        - /url: https://fptcloud.com/en/about-us/
+      - link "Contact" [ref=f22e226] [cursor=pointer]:
+        - /url: https://fptcloud.com/en/contact/
+      - link "Terms" [ref=f22e227] [cursor=pointer]:
+        - /url: https://fptcloud.com/en/terms-of-use/
+      - link "Privacy Policy" [ref=f22e228] [cursor=pointer]:
+        - /url: https://fptcloud.com/en/privacy-policy/
+    - generic [ref=f22e229]: © 2026 FPT Corporation. All Rights Reserved.
+    - generic [ref=f22e230]:
+      - generic [ref=f22e231]: support@fptcloud.com - 1900 638 399
+      - generic [ref=f22e232]:
+        - link [ref=f22e233] [cursor=pointer]:
+          - /url: https://www.facebook.com/fptsmartcloud
+        - link [ref=f22e237] [cursor=pointer]:
+          - /url: https://www.linkedin.com/company/fpt-cloud/
+        - link [ref=f22e241] [cursor=pointer]:
+          - /url: https://www.youtube.com/channel/UCJM51jaizo0jSbv35HD2nYA

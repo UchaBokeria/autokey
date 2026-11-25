@@ -1,0 +1,237 @@
+- generic [ref=f2e1]:
+  - banner [ref=f2e3]:
+    - generic [ref=f2e4]:
+      - link "chrome web store" [ref=f2e8] [cursor=pointer]:
+        - /url: /
+      - generic [ref=f2e11]:
+        - search [ref=f2e13]:
+          - generic [ref=f2e19]:
+            - textbox [disabled] [aria-hidden] [ref=f2e20]: Search extensions and themes
+            - combobox "Search Chrome Web Store" [active] [ref=f2e21]
+          - button "Search" [ref=f2e22] [cursor=pointer]
+        - button "More options menu" [ref=f2e32] [cursor=pointer]
+      - generic [ref=f2e39]:
+        - button "Google apps" [ref=f2e43] [cursor=pointer]
+        - link "Sign in" [ref=f2e47] [cursor=pointer]:
+          - /url: https://accounts.google.com/ServiceLogin?passive=1209600&osid=1&continue=https://chromewebstore.google.com/detail/urban-vpn-proxy/eppiocemhmnlbhjplcgkofciiegomcon&followup=https://chromewebstore.google.com/detail/urban-vpn-proxy/eppiocemhmnlbhjplcgkofciiegomcon&ec=GAZApQM
+  - navigation "Navigation tabs" [ref=f2e49]:
+    - tablist [ref=f2e52]:
+      - generic [ref=f2e55]:
+        - tab "Discover" [ref=f2e56] [cursor=pointer]
+        - tab "Extensions" [selected] [ref=f2e57] [cursor=pointer]
+        - tab "Themes" [ref=f2e58] [cursor=pointer]
+  - main [ref=f2e61]:
+    - generic [ref=f2e62]:
+      - generic [ref=f2e65]:
+        - generic [ref=f2e66]:
+          - img "Item logo image for Urban VPN Proxy" [ref=f2e67]
+          - heading "Urban VPN Proxy" [level=1] [ref=f2e68]
+        - generic [ref=f2e69]:
+          - generic [ref=f2e70]:
+            - generic [ref=f2e71]:
+              - img "Average rating 4.7 out of 5 stars." [ref=f2e72]:
+                - generic [ref=f2e73]: "4.7"
+              - generic [ref=f2e76]:
+                - text: (
+                - link [ref=f2e77] [cursor=pointer]:
+                  - /url: ./detail/urban-vpn-proxy/eppiocemhmnlbhjplcgkofciiegomcon/reviews
+                  - paragraph [ref=f2e78]: 69.4K ratings
+                - text: )
+            - button "Ratings are updated daily and may not reflect the most recent reviews." [ref=f2e80] [cursor=pointer]
+          - button "Share" [ref=f2e89] [cursor=pointer]
+        - generic [ref=f2e95]:
+          - link "Extension" [ref=f2e96] [cursor=pointer]:
+            - /url: ./category/extensions
+          - link "Privacy & Security" [ref=f2e97] [cursor=pointer]:
+            - /url: ./category/extensions/make_chrome_yours/privacy
+          - text: 7,000,000 users
+        - generic [ref=f2e100]:
+          - button "Add to Chrome" [disabled]
+      - generic [ref=f2e101]:
+        - region "Media carousel" [ref=f2e102]:
+          - button "Previous slide" [ref=f2e104] [cursor=pointer]
+          - generic [ref=f2e111]:
+            - button "Item media 3 (screenshot) for Urban VPN Proxy" [ref=f2e113] [cursor=pointer]:
+              - img "Item media 3 (screenshot) for Urban VPN Proxy" [ref=f2e114]
+            - button "Item media 4 (screenshot) for Urban VPN Proxy" [ref=f2e116] [cursor=pointer]:
+              - img "Item media 4 (screenshot) for Urban VPN Proxy" [ref=f2e117]
+            - button "Item media 1 (screenshot) for Urban VPN Proxy" [ref=f2e119] [cursor=pointer]:
+              - img "Item media 1 (screenshot) for Urban VPN Proxy" [ref=f2e120]
+            - button "Item media 2 (screenshot) for Urban VPN Proxy" [ref=f2e122] [cursor=pointer]:
+              - img "Item media 2 (screenshot) for Urban VPN Proxy" [ref=f2e123]
+            - button "Item media 3 (screenshot) for Urban VPN Proxy" [ref=f2e125] [cursor=pointer]:
+              - img "Item media 3 (screenshot) for Urban VPN Proxy" [ref=f2e126]
+            - button "Item media 4 (screenshot) for Urban VPN Proxy" [ref=f2e128] [cursor=pointer]:
+              - img "Item media 4 (screenshot) for Urban VPN Proxy" [ref=f2e129]
+            - button "Item media 1 (screenshot) for Urban VPN Proxy" [ref=f2e131] [cursor=pointer]:
+              - img "Item media 1 (screenshot) for Urban VPN Proxy" [ref=f2e132]
+            - button "Item media 2 (screenshot) for Urban VPN Proxy" [ref=f2e134] [cursor=pointer]:
+              - img "Item media 2 (screenshot) for Urban VPN Proxy" [ref=f2e135]
+          - button "Next slide" [ref=f2e137] [cursor=pointer]
+        - generic [ref=f2e143]:
+          - button "Preview slide 1 for Urban VPN Proxy" [ref=f2e144] [cursor=pointer]:
+            - img "Item media 1 (screenshot) for Urban VPN Proxy" [ref=f2e146]
+          - button "Preview slide 2 for Urban VPN Proxy" [ref=f2e148] [cursor=pointer]:
+            - img "Item media 2 (screenshot) for Urban VPN Proxy" [ref=f2e150]
+          - button "Preview slide 3 for Urban VPN Proxy" [ref=f2e152] [cursor=pointer]:
+            - img "Item media 3 (screenshot) for Urban VPN Proxy" [ref=f2e154]
+          - button "Preview slide 4 for Urban VPN Proxy" [ref=f2e156] [cursor=pointer]:
+            - img "Item media 4 (screenshot) for Urban VPN Proxy" [ref=f2e158]
+      - generic [ref=f2e160]:
+        - heading "Overview" [level=2] [ref=f2e162]
+        - generic [ref=f2e164]:
+          - generic [ref=f2e165]:
+            - paragraph [ref=f2e166]: Get the best secured Free VPN access to any website, and unblock content with Urban VPN
+            - paragraph [ref=f2e167]: "Urban VPN: Your Free, Secure VPN Proxy Get secure VPN access to any website and unblock content with Urban VPN. Mask your online identity, stay protected & hide your IP with Urban Free VPN Proxy for Chrome! Urban VPN Free proxy servers are available in 82 countries, hiding your IP and encrypting your internet connection. Urban Cyber Security is the developer of Urban VPN Proxy that provides the most reliable virtual private network, and access to a vast network of 632 free VPN servers. With Urban VPN browser extension for Chrome, you can further enjoy advanced VPN protection, if you choose to protect your browser from phishing attempts, malware and intrusive ads. When you add the Urban free VPN Proxy extension, you get the following: 🌍 Change Your IP Location - Connect to any of our 632 VPN servers in 82 countries, giving you the flexibility to browse with a new IP address. 🛡️ Hide your IP - Protect your IP address by minimizing IP tracking from websites, helping you enjoy a more private online experience. 🔒 Encrypted Connections - With Urban VPN, your traffic stays encrypted using the latest OpenVPN standards, ensuring that ISPs cannot throttle your connection. ⚙️Double VPN – Available in selected VPN locations and gradually rolling out to more. In supported regions, your connection is encrypted twice and sent through 2 VPN servers, no extra setup required. 🛡️ Avoid being tracked by websites- bypass firewalls and browse anonymously! 🛡️ Your ISP may throttle your connection, but when Urban VPN is turned on, your browsing is encrypted, preventing ISPs from throttling your bandwidth. 🔐 Advanced VPN Protection - protection from phishing attempts, malware and intrusive ads. Avoid harmful ads by enabling our ad-blocking feature. (optional). There is no need to download additional software - just click to download, install the extension, and start surfing. Using the Advanced VPN protection features enables you to enjoy anti-phishing, anti-malware, and blocking malicious ads for your browsing. To use the Advance VPN Protection features, we process certain browsing information such as visited URLs, ads shown and interactions with such ads, clickstream data, IP address, and related web activity. This data is sent to our servers for security analysis. Subject to your acceptance of the prominent disclosures provided, we further encourage you to review our privacy policy before installing the Urban VPN extension, available here: Privacy Policy https://www.urban-vpn.com/about-us/privacy-policy-urban-proxy/"
+          - button "See more" [ref=f2e168] [cursor=pointer]
+      - generic [ref=f2e171]:
+        - heading [level=2] [ref=f2e173]:
+          - generic [ref=f2e174]:
+            - text: 4.7 out of 5
+            - img "4.7 out of 5 stars" [ref=f2e175]
+          - text: 69.4K ratings•
+          - paragraph [ref=f2e204]:
+            - link "Learn more about results and reviews." [ref=f2e205] [cursor=pointer]:
+              - /url: https://support.google.com/chrome_webstore/answer/12225786?p=cws_reviews_results
+        - generic [ref=f2e207] [cursor=pointer]:
+          - generic [aria-hidden] [ref=f2e208]: See all reviews
+          - link "See all reviews" [ref=f2e209]:
+            - /url: ./detail/urban-vpn-proxy/eppiocemhmnlbhjplcgkofciiegomcon/reviews
+      - generic [ref=f2e210]:
+        - heading "Details" [level=2] [ref=f2e212]
+        - list [ref=f2e214]:
+          - listitem [ref=f2e215]:
+            - generic [ref=f2e216]: Version
+            - generic [ref=f2e217]: 5.15.1
+          - listitem [ref=f2e218]:
+            - generic [ref=f2e219]: Updated
+            - generic [ref=f2e220]: November 11, 2026
+          - listitem [ref=f2e221]:
+            - link "Flag concern" [ref=f2e223] [cursor=pointer]:
+              - /url: ./detail/eppiocemhmnlbhjplcgkofciiegomcon/report
+          - listitem [ref=f2e224]:
+            - generic [ref=f2e225]: Offered by
+            - generic [ref=f2e226]: Urban VPN
+          - listitem [ref=f2e227]:
+            - generic [ref=f2e228]: Size
+            - generic [ref=f2e229]: 9.74MiB
+          - listitem [ref=f2e230]:
+            - generic [ref=f2e231]: Languages
+            - generic [ref=f2e233]:
+              - text: 11 languages
+              - button "Show more languages" [ref=f2e235] [cursor=pointer]
+          - listitem [ref=f2e241]:
+            - generic [ref=f2e242]: Developer
+            - generic [ref=f2e244]:
+              - generic [ref=f2e245]: Urban Cyber Security INC1007 North Orange Street 4th floor Wilmington, DE 19801 US
+              - group [ref=f2e246]:
+                - generic "Email" [ref=f2e247]
+              - group [ref=f2e252]:
+                - generic "Phone" [ref=f2e253]
+          - listitem [ref=f2e258]:
+            - generic [ref=f2e259]: Trader
+            - generic [ref=f2e260]: This developer has identified itself as a trader per the definition from the European Union and committed to only offer products or services that comply with EU laws.
+          - listitem [ref=f2e261]:
+            - generic [ref=f2e262]:
+              - text: D-U-N-S
+              - button "Learn more about results and reviews" [ref=f2e264] [cursor=pointer]
+            - generic [ref=f2e270]: "117531938"
+      - generic [ref=f2e271]:
+        - heading "Privacy" [level=2] [ref=f2e273]
+        - generic [ref=f2e275]:
+          - generic [ref=f2e276]:
+            - paragraph [ref=f2e277]:
+              - text: Urban VPN Proxy has disclosed the following information regarding the collection and usage of your data. More detailed information can be found in the developer's
+              - link "privacy policy" [ref=f2e278] [cursor=pointer]:
+                - /url: https://www.urban-vpn.com/about-us/privacy-policy-urban-proxy/
+              - text: .
+            - heading "Urban VPN Proxy handles the following:" [level=3] [ref=f2e279]
+            - generic [ref=f2e280]:
+              - generic [ref=f2e281]: Location
+              - generic [ref=f2e287]: Web history
+              - generic [ref=f2e293]: Website content
+            - generic [ref=f2e300] [cursor=pointer]:
+              - generic [aria-hidden] [ref=f2e301]: See details
+              - link "See details" [ref=f2e302]:
+                - /url: ./detail/eppiocemhmnlbhjplcgkofciiegomcon/privacy
+          - generic [ref=f2e304]:
+            - heading "This developer declares that your data is" [level=2] [ref=f2e305]
+            - list [ref=f2e306]:
+              - listitem [ref=f2e307]:
+                - text: Not being sold to third parties, outside of the
+                - link "approved use cases" [ref=f2e308] [cursor=pointer]:
+                  - /url: https://developer.chrome.com/docs/webstore/program-policies/limited-use/
+              - listitem [ref=f2e309]: Not being used or transferred for purposes that are unrelated to the item's core functionality
+              - listitem [ref=f2e310]: Not being used or transferred to determine creditworthiness or for lending purposes
+      - generic [ref=f2e311]:
+        - heading "Related" [level=2] [ref=f2e312]
+        - region "Related items carousel" [ref=f2e315]:
+          - button "Previous slide" [ref=f2e317] [cursor=pointer]
+          - region "Related item slides" [ref=f2e324]:
+            - generic [ref=f2e325]:
+              - generic [ref=f2e327]:
+                - link "Free VPN & Proxy For Chrome - VPNLY" [ref=f2e328] [cursor=pointer]:
+                  - /url: ./detail/free-vpn-proxy-for-chrome/lneaocagcijjdpkcabeanfpdbmapcjjg
+                - generic [ref=f2e329]:
+                  - heading "Free VPN & Proxy For Chrome - VPNLY" [level=3] [ref=f2e330]
+                  - generic [ref=f2e331]:
+                    - img "Average rating 4.0 out of 5 stars." [ref=f2e333]:
+                      - generic [ref=f2e334]: "4.0"
+                    - link "Learn more about results and reviews \"Free VPN & Proxy For Chrome - VPNLY\"." [ref=f2e343] [cursor=pointer]:
+                      - /url: https://support.google.com/chrome_webstore/answer/12225786?p=cws_reviews_results&hl=en-US
+                  - paragraph [ref=f2e344]: Fast, secure and easy to use VPN extension for Chrome that protects your IP and lets you browse privately for free.
+              - generic [ref=f2e346]:
+                - link "Free VPN for Chrome - VPN Proxy 1clickVPN" [ref=f2e347] [cursor=pointer]:
+                  - /url: ./detail/free-vpn-for-chrome-vpn-p/fcfhplploccackoneaefokcmbjfbkenj
+                - generic [ref=f2e348]:
+                  - heading "Free VPN for Chrome - VPN Proxy 1clickVPN" [level=3] [ref=f2e349]
+                  - generic [ref=f2e350]:
+                    - img "Average rating 4.2 out of 5 stars." [ref=f2e352]:
+                      - generic [ref=f2e353]: "4.2"
+                    - link "Learn more about results and reviews \"Free VPN for Chrome - VPN Proxy 1clickVPN\"." [ref=f2e362] [cursor=pointer]:
+                      - /url: https://support.google.com/chrome_webstore/answer/12225786?p=cws_reviews_results&hl=en-US
+                  - paragraph [ref=f2e363]: Free VPN for Chrome, Unlimited Data, Fast Speeds, Secure Encryption, No-Logs Policy. Install 1clickVPN to guard your privacy
+              - generic [ref=f2e365]:
+                - link "Free VPN for Chrome & Ad blocker - Planet VPN" [ref=f2e366] [cursor=pointer]:
+                  - /url: ./detail/free-vpn-for-chrome-ad-bl/hipncndjamdcmphkgngojegjblibadbe
+                - generic [ref=f2e367]:
+                  - heading "Free VPN for Chrome & Ad blocker - Planet VPN" [level=3] [ref=f2e368]
+                  - generic [ref=f2e369]:
+                    - img "Average rating 4.5 out of 5 stars." [ref=f2e371]:
+                      - generic [ref=f2e372]: "4.5"
+                    - link "Learn more about results and reviews \"Free VPN for Chrome & Ad blocker - Planet VPN\"." [ref=f2e381] [cursor=pointer]:
+                      - /url: https://support.google.com/chrome_webstore/answer/12225786?p=cws_reviews_results&hl=en-US
+                  - paragraph [ref=f2e382]: Free VPN trusted by 10M+ users. Hide your IP, browse privately, Block Ads & Trackers - Kill Switch, No-logs, Search history clear
+              - generic [ref=f2e384]:
+                - link "1ClickVPN Proxy for Chrome" [ref=f2e385] [cursor=pointer]:
+                  - /url: ./detail/1clickvpn-proxy-for-chrom/pphgdbgldlmicfdkhondlafkiomnelnk
+                - generic [ref=f2e386]:
+                  - heading "1ClickVPN Proxy for Chrome" [level=3] [ref=f2e387]
+                  - generic [ref=f2e388]:
+                    - img "Average rating 4.8 out of 5 stars." [ref=f2e390]:
+                      - generic [ref=f2e391]: "4.8"
+                    - link "Learn more about results and reviews \"1ClickVPN Proxy for Chrome\"." [ref=f2e400] [cursor=pointer]:
+                      - /url: https://support.google.com/chrome_webstore/answer/12225786?p=cws_reviews_results&hl=en-US
+                  - paragraph [ref=f2e401]: Get the best secured Free VPN extension for Chrome by 1Click VPN
+          - button "Next slide" [ref=f2e403] [cursor=pointer]
+  - contentinfo [ref=f2e409]:
+    - list [ref=f2e410]:
+      - listitem [ref=f2e411]:
+        - link "About Chrome Web Store" [ref=f2e412] [cursor=pointer]:
+          - /url: https://support.google.com/chrome_webstore/answer/1047776?hl=en-US
+        - text: •
+      - listitem [ref=f2e413]:
+        - link "Developer Dashboard" [ref=f2e414] [cursor=pointer]:
+          - /url: https://chrome.google.com/webstore/devconsole/
+        - text: •
+      - listitem [ref=f2e415]:
+        - link "Privacy Policy" [ref=f2e416] [cursor=pointer]:
+          - /url: https://myaccount.google.com/privacypolicy?hl=en-US
+        - text: •
+      - listitem [ref=f2e417]:
+        - link "Terms of Service" [ref=f2e418] [cursor=pointer]:
+          - /url: https://ssl.gstatic.com/chrome/webstore/intl/en-US/gallery_tos.html
+        - text: •
+      - listitem [ref=f2e419]:
+        - link "Help" [ref=f2e420] [cursor=pointer]:
+          - /url: https://support.google.com/chrome_webstore?hl=en-US

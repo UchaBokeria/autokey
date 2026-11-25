@@ -78,8 +78,13 @@ func (f *Flow) phoneLeg(ctx context.Context, s *cdp.Session) error {
 			// The banner is a page-load snapshot — it NEVER updates in
 			// place. Reload periodically to re-query the lock (passive:
 			// no submission, so the cooldown isn't reset). Verified after
-			// a 12h stale-DOM wait.
-			time.Sleep(10 * time.Minute)
+			// a 12h stale-DOM wait. ctx-aware: a -timeout must be able
+			// to end even this wait (time.Sleep ignored it once).
+			select {
+			case <-ctx.Done():
+				return errStatic("run deadline reached during phone lock wait")
+			case <-time.After(10 * time.Minute):
+			}
 			cur, _ := ui.Location(ctx, s)
 			if cur == "" {
 				f.log("lock-poll: no location")
@@ -247,7 +252,7 @@ func (f *Flow) smspoolPhoneLeg(ctx context.Context, s *cdp.Session) error {
 	}
 	f.smspoolOrder = order
 	f.log("smspool: order %s %s+%s cost %s (balance $%.2f)",
-		order.OrderID, order.CC, order.PhoneNumber, order.Cost.String(), order.CurrentBalance)
+		order.OrderID, order.CC, order.PhoneNumber, order.Cost.String(), order.CurrentBalance.String())
 
 	full := "+" + fmt.Sprint(order.Number)
 	v, err := s.Evaluate(ctx, fmt.Sprintf(`(function(){

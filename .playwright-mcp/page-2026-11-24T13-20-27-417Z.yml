@@ -1,0 +1,180 @@
+- generic [ref=f125e1]:
+  - generic [ref=f125e8]:
+    - complementary [ref=f125e9]:
+      - generic [ref=f125e12]:
+        - link [ref=f125e13] [cursor=pointer]:
+          - /url: /AI-MR3W52DLC
+        - generic [ref=f125e16]:
+          - generic [ref=f125e17]:
+            - link [ref=f125e18] [cursor=pointer]:
+              - /url: /AI-MR3W52DLC
+              - button [ref=f125e19]
+            - link [ref=f125e23] [cursor=pointer]:
+              - /url: /AI-MR3W52DLC/gpu-containers
+              - button [ref=f125e24]
+            - link [ref=f125e25] [cursor=pointer]:
+              - /url: https://marketplace.fptcloud.com/en
+              - button [ref=f125e26]
+          - generic [ref=f125e28]:
+            - generic [ref=f125e29]: ACCOUNT
+            - link [ref=f125e30] [cursor=pointer]:
+              - /url: /AI-MR3W52DLC/pricing/gpu-virtual-machine
+              - button [ref=f125e31]
+            - link [ref=f125e35] [cursor=pointer]:
+              - /url: /AI-MR3W52DLC/billing
+              - button [ref=f125e36]
+            - link [ref=f125e40] [cursor=pointer]:
+              - /url: /AI-MR3W52DLC/referral
+              - button [ref=f125e41]
+            - link [ref=f125e45] [cursor=pointer]:
+              - /url: /AI-MR3W52DLC/usage
+              - button [ref=f125e46]
+            - link [ref=f125e50] [cursor=pointer]:
+              - /url: /AI-MR3W52DLC/audit-logs
+              - button [ref=f125e51]
+            - button [disabled] [ref=f125e56]
+          - generic [ref=f125e61]:
+            - generic [ref=f125e62]: HELP
+            - link [ref=f125e63] [cursor=pointer]:
+              - /url: https://fptcloud.com/en/fpt-ai-factory-en/
+              - button [ref=f125e64]
+            - link [ref=f125e68] [cursor=pointer]:
+              - /url: https://support.fptcloud.com/en/support/home
+              - button [ref=f125e69]
+            - button [ref=f125e73] [cursor=pointer]
+    - generic [ref=f125e74]:
+      - generic [ref=f125e77]:
+        - heading "Home" [level=6] [ref=f125e78]
+        - generic [ref=f125e80]:
+          - combobox "selected" [ref=f125e81] [cursor=pointer]:
+            - generic [ref=f125e85]: AI-MR3W52DLC
+          - combobox "selected" [ref=f125e91] [cursor=pointer]:
+            - generic [ref=f125e95]: Hanoi 2 (Vietnam)
+          - button [ref=f125e102] [cursor=pointer]:
+            - strong [ref=f125e105]: "Total Balance: $0.00"
+          - combobox "selected" [ref=f125e108] [cursor=pointer]:
+            - generic [ref=f125e109]: EN
+          - button [ref=f125e115] [cursor=pointer]
+          - listitem [ref=f125e120]:
+            - img "User" [ref=f125e122]: U
+      - main [ref=f125e123]:
+        - main [ref=f125e126]:
+          - generic [ref=f125e127]:
+            - generic [ref=f125e129]:
+              - generic [ref=f125e130]:
+                - generic [ref=f125e131]: Build, Deploy & Scale AI Faster
+                - generic [ref=f125e132]: Build, deploy, and manage your AI workloads from one place.
+              - generic [ref=f125e133]:
+                - link [ref=f125e134] [cursor=pointer]:
+                  - /url: /AI-MR3W52DLC/top-up/pricing
+                  - button "View pricing" [ref=f125e135]
+                - button "Enterprise solutions" [ref=f125e137] [cursor=pointer]
+              - img "nvidia" [ref=f125e139]
+            - generic [ref=f125e143]:
+              - generic [ref=f125e144]: It is a win-win! Invite friendsto get $25 and give 30% bonus
+              - link [ref=f125e145] [cursor=pointer]:
+                - /url: /AI-MR3W52DLC/referral
+                - button "Invite & Earn $25" [ref=f125e146]
+          - generic [ref=f125e171]:
+            - generic [ref=f125e172]: Quick access
+            - generic [ref=f125e173] [cursor=pointer]:
+              - img "/assets/gpu-container-Lk0KNMub.png" [ref=f125e176]
+              - generic [ref=f125e177]:
+                - heading "Run a GPU Container" [level=4] [ref=f125e178]
+                - paragraph [ref=f125e179]: Launch your container in a few minutes and start building immediately.
+            - generic [ref=f125e180] [cursor=pointer]:
+              - img "/assets/gpu-vm-f_X74PYL.png" [ref=f125e183]
+              - generic [ref=f125e184]:
+                - heading "Create a GPU Virtual Machine" [level=4] [ref=f125e185]
+                - paragraph [ref=f125e186]: Build your own environment with full OS-level control.
+            - generic [ref=f125e187] [cursor=pointer]:
+              - img "/assets/ai-inference-B7Fua7oK.png" [ref=f125e190]
+              - generic [ref=f125e191]:
+                - heading "Explore AI Model Inference" [level=4] [ref=f125e192]
+                - paragraph [ref=f125e193]: Explore AI Models, get your API keys and start integrating with Inference API
+          - generic [ref=f125e194]:
+            - generic [ref=f125e195]:
+              - generic [ref=f125e197]:
+                - generic [ref=f125e199]:
+                  - link "Manage your account" [ref=f125e200] [cursor=pointer]:
+                    - /url: /AI-MR3W52DLC/billing
+                  - paragraph [ref=f125e203]: Easily manage your credit balance
+                - link [ref=f125e205] [cursor=pointer]:
+                  - /url: /AI-MR3W52DLC/top-up
+                  - button "Add credit" [ref=f125e206]
+              - generic [ref=f125e210]:
+                - generic [ref=f125e212]:
+                  - text: A large-scale GPU cluster
+                  - paragraph [ref=f125e213]: Contact us to get better pricing for long-term reservation
+                - link [ref=f125e215] [cursor=pointer]:
+                  - /url: https://aifactory.fptcloud.com/fpt-ai-infrastructure/#contact
+                  - button "Reserve now" [ref=f125e216]
+            - generic [ref=f125e219]:
+              - generic [ref=f125e220]: Case studies
+              - list [ref=f125e224]:
+                - listitem [ref=f125e225]:
+                  - link "Case studies with NVIDIA" [ref=f125e226] [cursor=pointer]:
+                    - /url: https://www.nvidia.com/en-us/case-studies/fpt-smart-cloud-levels-up-customer-service-operations/
+                  - paragraph [ref=f125e230]: FPT Smart Cloud enhances customer support and workforce development
+                - listitem [ref=f125e231]:
+                  - link "AI Factory GPU Benchmark Comparison" [ref=f125e232] [cursor=pointer]:
+                    - /url: https://fptcloud.com/en/fpt-gpu-cloud-benchmark-gpus-for-ai-machine-learning/
+                  - paragraph [ref=f125e236]: Measures training speed and scalability across various GPU types to help users choose the best fit for their workloads.
+                - listitem [ref=f125e237]:
+                  - link "Training LLMs with Slurm on Metal Cloud" [ref=f125e238] [cursor=pointer]:
+                    - /url: https://fptcloud.com/en/use-cases-for-large-language-models-on-metal-cloud/
+                  - paragraph [ref=f125e242]: Explores the realm of distributed training, empowering you to leverage multiple GPUs efficiently to train LLMs using Slurm on Metal Cloud
+                - listitem [ref=f125e243]:
+                  - link "Vision-Language Models (VLM) for an Insurance company on NVIDIA H100 GPUs" [ref=f125e244] [cursor=pointer]:
+                    - /url: https://fptcloud.com/en/vision-language-models-vlm-use-cases-for-insurance-company-on-nvidia-h100-gpus/
+                  - paragraph [ref=f125e248]: Training large VLMs to power applications such as AI assistants, medical document analysis, and automated insurance claim processing.
+  - dialog [ref=f125e251]:
+    - generic [ref=f125e252]:
+      - heading "Billing Settings" [level=5] [ref=f125e253]
+      - button "close" [ref=f125e254] [cursor=pointer]:
+        - img "close" [ref=f125e256]
+    - generic [ref=f125e260]:
+      - generic [ref=f125e261]:
+        - generic [ref=f125e262]: Currency
+        - generic [ref=f125e263]: Select a currency for your payment and balance
+        - combobox "selected" [active] [ref=f125e264] [cursor=pointer]:
+          - generic [ref=f125e269]: USD - US dollar
+        - paragraph [ref=f125e276]: "NOTICE: You can only choose once and cannot change it later. Any payments you make will be credited to the balance in this currency."
+      - generic [ref=f125e278]:
+        - generic [ref=f125e279]:
+          - generic [ref=f125e280]: Billing information
+          - generic [ref=f125e282]: Please update your billing information for invoicing and tax purposes. You will be unable to add credits until resolved.
+        - generic [ref=f125e283]:
+          - generic [ref=f125e284] [cursor=pointer]:
+            - generic [ref=f125e285]:
+              - radio "Personal" [checked] [ref=f125e286]
+              - img "radio" [ref=f125e288]
+            - generic [ref=f125e291]: Personal
+          - generic [ref=f125e294] [cursor=pointer]:
+            - radio "Company" [ref=f125e296]
+            - generic [ref=f125e298]: Company
+        - generic [ref=f125e301]:
+          - generic [ref=f125e302]:
+            - generic [ref=f125e303]:
+              - generic [ref=f125e304]: Name*
+              - textbox "Name*" [ref=f125e308]:
+                - /placeholder: Enter name
+            - generic [ref=f125e309]:
+              - generic [ref=f125e310]: Email*
+              - textbox "Email*" [ref=f125e314]:
+                - /placeholder: Enter email address
+                - text: nov24112026-2c2c@uchabokeria.space
+          - generic [ref=f125e315]:
+            - generic [ref=f125e316]: Address*
+            - textbox "Address*" [ref=f125e320]:
+              - /placeholder: Enter address
+          - generic [ref=f125e321]:
+            - generic [ref=f125e322]:
+              - generic [ref=f125e323]: Country*
+              - combobox "Country*" [ref=f125e326] [cursor=pointer]:
+                - generic [ref=f125e327]: Armenia
+            - generic [ref=f125e334]:
+              - generic [ref=f125e335]: Tax code/ID number*
+              - textbox "Tax code/ID number*" [ref=f125e339]:
+                - /placeholder: Enter tax code/ID number
+      - button "Continue" [disabled] [ref=f125e354]

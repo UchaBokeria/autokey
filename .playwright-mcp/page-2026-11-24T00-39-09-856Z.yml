@@ -1,0 +1,136 @@
+- generic [ref=f62e3]:
+  - generic [ref=f62e4]:
+    - complementary [ref=f62e5]:
+      - generic [ref=f62e8]:
+        - link [ref=f62e9] [cursor=pointer]:
+          - /url: /
+        - generic [ref=f62e12]:
+          - generic [ref=f62e13]:
+            - link [ref=f62e14] [cursor=pointer]:
+              - /url: /
+              - button [ref=f62e15]
+            - link [ref=f62e19] [cursor=pointer]:
+              - /url: /undefined/gpu-containers
+              - button [ref=f62e20]
+            - link [ref=f62e21] [cursor=pointer]:
+              - /url: https://marketplace.fptcloud.com/en
+              - button [ref=f62e22]
+          - generic [ref=f62e24]:
+            - generic [ref=f62e25]: ACCOUNT
+            - link [ref=f62e26] [cursor=pointer]:
+              - /url: /pricing/gpu-virtual-machine
+              - button [ref=f62e27]
+            - link [ref=f62e31] [cursor=pointer]:
+              - /url: /undefined/billing
+              - button [ref=f62e32]
+            - link [ref=f62e36] [cursor=pointer]:
+              - /url: /undefined/referral
+              - button [ref=f62e37]
+            - link [ref=f62e41] [cursor=pointer]:
+              - /url: /undefined/usage
+              - button [ref=f62e42]
+            - link [ref=f62e46] [cursor=pointer]:
+              - /url: /undefined/audit-logs
+              - button [ref=f62e47]
+            - button [disabled] [ref=f62e52]
+          - generic [ref=f62e57]:
+            - generic [ref=f62e58]: HELP
+            - link [ref=f62e59] [cursor=pointer]:
+              - /url: https://fptcloud.com/en/fpt-ai-factory-en/
+              - button [ref=f62e60]
+            - link [ref=f62e64] [cursor=pointer]:
+              - /url: https://support.fptcloud.com/en/support/home
+              - button [ref=f62e65]
+            - button [ref=f62e69] [cursor=pointer]
+    - generic [ref=f62e70]:
+      - generic [ref=f62e73]:
+        - heading "Home" [level=6] [ref=f62e74]
+        - generic [ref=f62e76]:
+          - combobox "selected" [ref=f62e77] [cursor=pointer]:
+            - generic [ref=f62e78]: EN
+          - button [ref=f62e84] [cursor=pointer]
+          - button "Sign in/Sign up" [ref=f62e88] [cursor=pointer]
+      - main [ref=f62e92]:
+        - generic [ref=f62e93]:
+          - generic [ref=f62e96]:
+            - generic [ref=f62e97]:
+              - generic [ref=f62e98]: Build, Deploy & Scale AI Faster
+              - generic [ref=f62e99]: Build, deploy, and manage your AI workloads from one place.
+            - generic [ref=f62e100]:
+              - link [ref=f62e101] [cursor=pointer]:
+                - /url: /pricing
+                - button "View pricing" [ref=f62e102]
+              - button "Enterprise solutions" [ref=f62e104] [cursor=pointer]
+            - img "nvidia" [ref=f62e106]
+          - generic [ref=f62e107]:
+            - generic [ref=f62e108]: Quick access
+            - generic [ref=f62e109] [cursor=pointer]:
+              - img "/assets/gpu-container-Lk0KNMub.png" [ref=f62e112]
+              - generic [ref=f62e113]:
+                - heading "Run a GPU Container" [level=4] [ref=f62e114]
+                - paragraph [ref=f62e115]: Launch your container in a few minutes and start building immediately.
+            - generic [ref=f62e116] [cursor=pointer]:
+              - img "/assets/gpu-vm-f_X74PYL.png" [ref=f62e119]
+              - generic [ref=f62e120]:
+                - heading "Create a GPU Virtual Machine" [level=4] [ref=f62e121]
+                - paragraph [ref=f62e122]: Build your own environment with full OS-level control.
+            - generic [ref=f62e123] [cursor=pointer]:
+              - img "/assets/ai-inference-B7Fua7oK.png" [ref=f62e126]
+              - generic [ref=f62e127]:
+                - heading "Explore AI Model Inference" [level=4] [ref=f62e128]
+                - paragraph [ref=f62e129]: Explore AI Models, get your API keys and start integrating with Inference API
+          - generic [ref=f62e130]:
+            - generic [ref=f62e131]:
+              - generic [ref=f62e133]:
+                - generic [ref=f62e135]:
+                  - link "Manage your account" [ref=f62e136] [cursor=pointer]:
+                    - /url: /undefined/billing
+                  - paragraph [ref=f62e139]: Easily manage your credit balance
+                - button "Add credit" [ref=f62e141] [cursor=pointer]
+              - generic [ref=f62e145]:
+                - generic [ref=f62e147]:
+                  - text: A large-scale GPU cluster
+                  - paragraph [ref=f62e148]: Contact us to get better pricing for long-term reservation
+                - link [ref=f62e150] [cursor=pointer]:
+                  - /url: https://aifactory.fptcloud.com/fpt-ai-infrastructure/#contact
+                  - button "Reserve now" [ref=f62e151]
+            - generic [ref=f62e154]:
+              - generic [ref=f62e155]: Case studies
+              - list [ref=f62e159]:
+                - listitem [ref=f62e160]:
+                  - link "Case studies with NVIDIA" [ref=f62e161] [cursor=pointer]:
+                    - /url: https://www.nvidia.com/en-us/case-studies/fpt-smart-cloud-levels-up-customer-service-operations/
+                  - paragraph [ref=f62e165]: FPT Smart Cloud enhances customer support and workforce development
+                - listitem [ref=f62e166]:
+                  - link "AI Factory GPU Benchmark Comparison" [ref=f62e167] [cursor=pointer]:
+                    - /url: https://fptcloud.com/en/fpt-gpu-cloud-benchmark-gpus-for-ai-machine-learning/
+                  - paragraph [ref=f62e171]: Measures training speed and scalability across various GPU types to help users choose the best fit for their workloads.
+                - listitem [ref=f62e172]:
+                  - link "Training LLMs with Slurm on Metal Cloud" [ref=f62e173] [cursor=pointer]:
+                    - /url: https://fptcloud.com/en/use-cases-for-large-language-models-on-metal-cloud/
+                  - paragraph [ref=f62e177]: Explores the realm of distributed training, empowering you to leverage multiple GPUs efficiently to train LLMs using Slurm on Metal Cloud
+                - listitem [ref=f62e178]:
+                  - link "Vision-Language Models (VLM) for an Insurance company on NVIDIA H100 GPUs" [ref=f62e179] [cursor=pointer]:
+                    - /url: https://fptcloud.com/en/vision-language-models-vlm-use-cases-for-insurance-company-on-nvidia-h100-gpus/
+                  - paragraph [ref=f62e183]: Training large VLMs to power applications such as AI assistants, medical document analysis, and automated insurance claim processing.
+  - generic [ref=f62e186]:
+    - generic [ref=f62e187]:
+      - img "logo footer cloud" [ref=f62e188]
+      - link "About" [ref=f62e189] [cursor=pointer]:
+        - /url: https://fptcloud.com/en/about-us/
+      - link "Contact" [ref=f62e190] [cursor=pointer]:
+        - /url: https://fptcloud.com/en/contact/
+      - link "Terms" [ref=f62e191] [cursor=pointer]:
+        - /url: https://fptcloud.com/en/terms-of-use/
+      - link "Privacy Policy" [ref=f62e192] [cursor=pointer]:
+        - /url: https://fptcloud.com/en/privacy-policy/
+    - generic [ref=f62e193]: © 2026 FPT Corporation. All Rights Reserved.
+    - generic [ref=f62e194]:
+      - generic [ref=f62e195]: support@fptcloud.com - 1900 638 399
+      - generic [ref=f62e196]:
+        - link [ref=f62e197] [cursor=pointer]:
+          - /url: https://www.facebook.com/fptsmartcloud
+        - link [ref=f62e201] [cursor=pointer]:
+          - /url: https://www.linkedin.com/company/fpt-cloud/
+        - link [ref=f62e205] [cursor=pointer]:
+          - /url: https://www.youtube.com/channel/UCJM51jaizo0jSbv35HD2nYA

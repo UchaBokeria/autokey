@@ -1,0 +1,16 @@
+- generic [ref=f34e3]:
+  - img "FPTCLoudLogo" [ref=f34e6]
+  - generic [ref=f34e10]:
+    - banner [ref=f34e11]:
+      - generic [ref=f34e22]:
+        - heading "Email verification" [level=1] [ref=f34e23]
+        - text: You need to verify your email address to activate your account
+    - generic [ref=f34e27]:
+      - link "Resent mail" [ref=f34e29] [cursor=pointer]:
+        - /url: https://id.fptcloud.com/auth/realms/FptSmartCloud/login-actions/required-action?session_code=E9POPNKikq8ekxF0Ks7zW3cE2uv-npE7vxvoFdqzUIQ&execution=VERIFY_EMAIL&client_id=ai-studio-jp&tab_id=IOthyFF8xHM&client_data=eyJydSI6Imh0dHBzOi8vYWktYXBpLmZwdGNsb3VkLmpwL3YxL2xvZ2luLWNhbGxiYWNrP3JlZGlyZWN0X3VyaT1hSFIwY0hNNkx5OWhhUzVtY0hSamJHOTFaQzVxY0M4PSIsInJ0IjoiY29kZSJ9
+      - link "Back to Sign in" [ref=f34e33] [cursor=pointer]:
+        - /url: /auth/realms/FptSmartCloud/login-actions/authenticate?client_id=ai-studio-jp&tab_id=IOthyFF8xHM&client_data=eyJydSI6Imh0dHBzOi8vYWktYXBpLmZwdGNsb3VkLmpwL3YxL2xvZ2luLWNhbGxiYWNrP3JlZGlyZWN0X3VyaT1hSFIwY0hNNkx5OWhhUzVtY0hSamJHOTFaQzVxY0M4PSIsInJ0IjoiY29kZSJ9
+  - generic [ref=f34e37]:
+    - generic [ref=f34e38]: https://fptcloud.com
+    - generic [ref=f34e40]: support@fptcloud.com/support@fptcloud.jp (Japan)
+    - generic [ref=f34e42]: 1800 6139 (Vietnam)/+81-800-300-9739 (Japan)

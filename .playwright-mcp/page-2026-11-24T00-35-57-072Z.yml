@@ -1,0 +1,137 @@
+- table [ref=f36e2]:
+  - rowgroup [ref=f36e3]:
+    - row [ref=f36e4]:
+      - cell [ref=f36e5]
+    - row [ref=f36e6]:
+      - cell [ref=f36e7]:
+        - table [ref=f36e8]:
+          - rowgroup [ref=f36e9]:
+            - row [ref=f36e10]:
+              - cell [ref=f36e11]:
+                - table [ref=f36e12]:
+                  - rowgroup [ref=f36e13]:
+                    - row [ref=f36e14]:
+                      - cell [ref=f36e15]:
+                        - img "fptai" [ref=f36e16]
+                    - row [ref=f36e17]:
+                      - cell [ref=f36e18]
+                - table [ref=f36e19]:
+                  - rowgroup [ref=f36e20]:
+                    - row [ref=f36e21]:
+                      - cell [ref=f36e22]
+                    - row [ref=f36e23]:
+                      - cell [ref=f36e24]:
+                        - table [ref=f36e25]:
+                          - rowgroup [ref=f36e26]:
+                            - row [ref=f36e27]:
+                              - cell [ref=f36e28]:
+                                - link [ref=f36e29] [cursor=pointer]:
+                                  - /url: https://fpt.ai/
+                                  - img "image" [ref=f36e30]
+                              - cell [ref=f36e31]
+                              - cell [ref=f36e32]:
+                                - link [ref=f36e33] [cursor=pointer]:
+                                  - /url: https://fptcloud.com/
+                                  - img "image" [ref=f36e34]
+                    - row [ref=f36e35]:
+                      - cell [ref=f36e36]
+    - row [ref=f36e37]:
+      - cell [ref=f36e38]
+    - row [ref=f36e39]:
+      - cell [ref=f36e40]:
+        - table [ref=f36e41]:
+          - rowgroup [ref=f36e42]:
+            - row [ref=f36e43]:
+              - cell [ref=f36e44]:
+                - table [ref=f36e45]:
+                  - rowgroup [ref=f36e46]:
+                    - row [ref=f36e47]:
+                      - cell [ref=f36e48]:
+                        - img "image" [ref=f36e49]
+    - row [ref=f36e50]:
+      - cell [ref=f36e51]
+    - row [ref=f36e52]:
+      - cell [ref=f36e53]:
+        - table [ref=f36e54]:
+          - rowgroup [ref=f36e55]:
+            - row [ref=f36e56]:
+              - cell [ref=f36e57]:
+                - table [ref=f36e58]:
+                  - rowgroup [ref=f36e59]:
+                    - row [ref=f36e60]:
+                      - cell [ref=f36e61]:
+                        - strong [ref=f36e64]: Hello,
+                    - row [ref=f36e65]:
+                      - cell [ref=f36e66]
+                    - row [ref=f36e67]:
+                      - cell "Welcome to FPT Smart Cloud! Please confirm the button below within 24 hours to activate your account and use FPT Smart Clouds services." [ref=f36e68]
+                    - row [ref=f36e71]:
+                      - cell [ref=f36e72]:
+                        - link "Click here to activate your account" [ref=f36e73] [cursor=pointer]:
+                          - /url: https://id.fptcloud.com/auth/realms/FptSmartCloud/login-actions/action-token?key=eyJhbGciOiJIUzUxMiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICI4M2Q1MzZlZS00YTY4LTRmNWItOTExMi1kZmFiYmY3ZDJjZTEifQ.eyJleHAiOjE3OTU1NjY4NDYsImlhdCI6MTc5NTQ4MDQ0NiwianRpIjoiOTQzYmVjNDctYjMyMC00ODJmLWI3ODktNTAyMGVlODdlMmU4IiwiaXNzIjoiaHR0cHM6Ly9pZC5mcHRjbG91ZC5jb20vYXV0aC9yZWFsbXMvRnB0U21hcnRDbG91ZCIsImF1ZCI6Imh0dHBzOi8vaWQuZnB0Y2xvdWQuY29tL2F1dGgvcmVhbG1zL0ZwdFNtYXJ0Q2xvdWQiLCJzdWIiOiJhNmFhYjMwNi0xNTFjLTRiYTAtYTQ3My03YTgyZmM5NmY1MzUiLCJ0eXAiOiJ2ZXJpZnktZW1haWwiLCJhenAiOiJhaS1zdHVkaW8tanAiLCJub25jZSI6Ijk0M2JlYzQ3LWIzMjAtNDgyZi1iNzg5LTUwMjBlZTg3ZTJlOCIsImFzaWQiOiIwMmY2YTRkZS02ODVjLTRkYTQtYjNlMS1lNjg0OTU2YzZjNTYuSU90aHlGRjh4SE0uYjk4OWMzMjEtMjg0OC00NDQ5LTkzM2MtZTMwMTE4ZDFlODZhIiwiZW1sIjoibm92MjQxMTIwMjYtMmMyY0B1Y2hhYm9rZXJpYS5zcGFjZSJ9.pMDVd8nZRieIECbKOk1DPZ6VDxIQiodrutUEN_gQKQc74AWECfjsN_enLY1eqC1IxmrXKdFxT_-Sv6sKZRax2Q&client_id=ai-studio-jp&tab_id=IOthyFF8xHM&client_data=eyJydSI6Imh0dHBzOi8vYWktYXBpLmZwdGNsb3VkLmpwL3YxL2xvZ2luLWNhbGxiYWNrP3JlZGlyZWN0X3VyaT1hSFIwY0hNNkx5OWhhUzVtY0hSamJHOTFaQzVxY0M4PSIsInJ0IjoiY29kZSJ9
+                    - row [ref=f36e74]:
+                      - cell [ref=f36e75]:
+                        - generic [ref=f36e76]:
+                          - paragraph [ref=f36e77]:
+                            - text: "In case the button cannot be clicked, click the following link to activate your account:"
+                            - link "Activate your account" [ref=f36e78] [cursor=pointer]:
+                              - /url: https://id.fptcloud.com/auth/realms/FptSmartCloud/login-actions/action-token?key=eyJhbGciOiJIUzUxMiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICI4M2Q1MzZlZS00YTY4LTRmNWItOTExMi1kZmFiYmY3ZDJjZTEifQ.eyJleHAiOjE3OTU1NjY4NDYsImlhdCI6MTc5NTQ4MDQ0NiwianRpIjoiOTQzYmVjNDctYjMyMC00ODJmLWI3ODktNTAyMGVlODdlMmU4IiwiaXNzIjoiaHR0cHM6Ly9pZC5mcHRjbG91ZC5jb20vYXV0aC9yZWFsbXMvRnB0U21hcnRDbG91ZCIsImF1ZCI6Imh0dHBzOi8vaWQuZnB0Y2xvdWQuY29tL2F1dGgvcmVhbG1zL0ZwdFNtYXJ0Q2xvdWQiLCJzdWIiOiJhNmFhYjMwNi0xNTFjLTRiYTAtYTQ3My03YTgyZmM5NmY1MzUiLCJ0eXAiOiJ2ZXJpZnktZW1haWwiLCJhenAiOiJhaS1zdHVkaW8tanAiLCJub25jZSI6Ijk0M2JlYzQ3LWIzMjAtNDgyZi1iNzg5LTUwMjBlZTg3ZTJlOCIsImFzaWQiOiIwMmY2YTRkZS02ODVjLTRkYTQtYjNlMS1lNjg0OTU2YzZjNTYuSU90aHlGRjh4SE0uYjk4OWMzMjEtMjg0OC00NDQ5LTkzM2MtZTMwMTE4ZDFlODZhIiwiZW1sIjoibm92MjQxMTIwMjYtMmMyY0B1Y2hhYm9rZXJpYS5zcGFjZSJ9.pMDVd8nZRieIECbKOk1DPZ6VDxIQiodrutUEN_gQKQc74AWECfjsN_enLY1eqC1IxmrXKdFxT_-Sv6sKZRax2Q&client_id=ai-studio-jp&tab_id=IOthyFF8xHM&client_data=eyJydSI6Imh0dHBzOi8vYWktYXBpLmZwdGNsb3VkLmpwL3YxL2xvZ2luLWNhbGxiYWNrP3JlZGlyZWN0X3VyaT1hSFIwY0hNNkx5OWhhUzVtY0hSamJHOTFaQzVxY0M4PSIsInJ0IjoiY29kZSJ9
+                          - paragraph [ref=f36e79]: Please dont hesitate to contact us with any questions or feedback. We are always ready to assist you!
+                    - row [ref=f36e80]:
+                      - cell [ref=f36e81]
+                    - row [ref=f36e82]:
+                      - cell [ref=f36e83]:
+                        - strong [ref=f36e86]: Cheerfully yours, FPT Smart Cloud Team.
+                    - row [ref=f36e87]:
+                      - cell [ref=f36e88]
+    - row [ref=f36e89]:
+      - cell [ref=f36e90]
+    - row [ref=f36e91]:
+      - cell [ref=f36e92]:
+        - table [ref=f36e93]:
+          - rowgroup [ref=f36e94]:
+            - row [ref=f36e95]:
+              - cell [ref=f36e96]:
+                - table [ref=f36e97]:
+                  - rowgroup [ref=f36e98]:
+                    - row [ref=f36e99]:
+                      - cell [ref=f36e100]:
+                        - strong [ref=f36e103]: Xin chào,
+                    - row [ref=f36e104]:
+                      - cell [ref=f36e105]
+                    - row [ref=f36e106]:
+                      - 'cell "Chào mừng bạn Äã Äến với FPT Smart CloudI! Hãy click vào nút dÆ°ới Äây trong vòng 24h Äể kích hoạt tài khoản và sử dụng dịch vụ của FPT Smart Cloud." [ref=f36e107]'
+                    - row [ref=f36e110]:
+                      - cell [ref=f36e111]:
+                        - 'link "Nháº¥p vÃ o ÄÃ¢y Äá» kÃch hoáº¡t tÃ i khoáº£n cá»§a báº¡n" [ref=f36e112] [cursor=pointer]':
+                          - /url: https://id.fptcloud.com/auth/realms/FptSmartCloud/login-actions/action-token?key=eyJhbGciOiJIUzUxMiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICI4M2Q1MzZlZS00YTY4LTRmNWItOTExMi1kZmFiYmY3ZDJjZTEifQ.eyJleHAiOjE3OTU1NjY4NDYsImlhdCI6MTc5NTQ4MDQ0NiwianRpIjoiOTQzYmVjNDctYjMyMC00ODJmLWI3ODktNTAyMGVlODdlMmU4IiwiaXNzIjoiaHR0cHM6Ly9pZC5mcHRjbG91ZC5jb20vYXV0aC9yZWFsbXMvRnB0U21hcnRDbG91ZCIsImF1ZCI6Imh0dHBzOi8vaWQuZnB0Y2xvdWQuY29tL2F1dGgvcmVhbG1zL0ZwdFNtYXJ0Q2xvdWQiLCJzdWIiOiJhNmFhYjMwNi0xNTFjLTRiYTAtYTQ3My03YTgyZmM5NmY1MzUiLCJ0eXAiOiJ2ZXJpZnktZW1haWwiLCJhenAiOiJhaS1zdHVkaW8tanAiLCJub25jZSI6Ijk0M2JlYzQ3LWIzMjAtNDgyZi1iNzg5LTUwMjBlZTg3ZTJlOCIsImFzaWQiOiIwMmY2YTRkZS02ODVjLTRkYTQtYjNlMS1lNjg0OTU2YzZjNTYuSU90aHlGRjh4SE0uYjk4OWMzMjEtMjg0OC00NDQ5LTkzM2MtZTMwMTE4ZDFlODZhIiwiZW1sIjoibm92MjQxMTIwMjYtMmMyY0B1Y2hhYm9rZXJpYS5zcGFjZSJ9.pMDVd8nZRieIECbKOk1DPZ6VDxIQiodrutUEN_gQKQc74AWECfjsN_enLY1eqC1IxmrXKdFxT_-Sv6sKZRax2Q&client_id=ai-studio-jp&tab_id=IOthyFF8xHM&client_data=eyJydSI6Imh0dHBzOi8vYWktYXBpLmZwdGNsb3VkLmpwL3YxL2xvZ2luLWNhbGxiYWNrP3JlZGlyZWN0X3VyaT1hSFIwY0hNNkx5OWhhUzVtY0hSamJHOTFaQzVxY0M4PSIsInJ0IjoiY29kZSJ9
+                    - row [ref=f36e113]:
+                      - cell [ref=f36e114]:
+                        - generic [ref=f36e115]:
+                          - paragraph [ref=f36e116]:
+                            - text: "Trong trÆ°á»\x9dng hợp khÃ´ng click Ä\x91Æ°ợc vÃ o nÃºt, hÃ£y nháº¥p vÃ o Ä\x91Æ°á»\x9dng link sau Ä\x91á»\x83 kÃch hoáº¡t tÃ i khoáº£n:"
+                            - link "KÃch hoáº¡t tÃ i khoáº£n" [ref=f36e117] [cursor=pointer]:
+                              - /url: https://id.fptcloud.com/auth/realms/FptSmartCloud/login-actions/action-token?key=eyJhbGciOiJIUzUxMiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICI4M2Q1MzZlZS00YTY4LTRmNWItOTExMi1kZmFiYmY3ZDJjZTEifQ.eyJleHAiOjE3OTU1NjY4NDYsImlhdCI6MTc5NTQ4MDQ0NiwianRpIjoiOTQzYmVjNDctYjMyMC00ODJmLWI3ODktNTAyMGVlODdlMmU4IiwiaXNzIjoiaHR0cHM6Ly9pZC5mcHRjbG91ZC5jb20vYXV0aC9yZWFsbXMvRnB0U21hcnRDbG91ZCIsImF1ZCI6Imh0dHBzOi8vaWQuZnB0Y2xvdWQuY29tL2F1dGgvcmVhbG1zL0ZwdFNtYXJ0Q2xvdWQiLCJzdWIiOiJhNmFhYjMwNi0xNTFjLTRiYTAtYTQ3My03YTgyZmM5NmY1MzUiLCJ0eXAiOiJ2ZXJpZnktZW1haWwiLCJhenAiOiJhaS1zdHVkaW8tanAiLCJub25jZSI6Ijk0M2JlYzQ3LWIzMjAtNDgyZi1iNzg5LTUwMjBlZTg3ZTJlOCIsImFzaWQiOiIwMmY2YTRkZS02ODVjLTRkYTQtYjNlMS1lNjg0OTU2YzZjNTYuSU90aHlGRjh4SE0uYjk4OWMzMjEtMjg0OC00NDQ5LTkzM2MtZTMwMTE4ZDFlODZhIiwiZW1sIjoibm92MjQxMTIwMjYtMmMyY0B1Y2hhYm9rZXJpYS5zcGFjZSJ9.pMDVd8nZRieIECbKOk1DPZ6VDxIQiodrutUEN_gQKQc74AWECfjsN_enLY1eqC1IxmrXKdFxT_-Sv6sKZRax2Q&client_id=ai-studio-jp&tab_id=IOthyFF8xHM&client_data=eyJydSI6Imh0dHBzOi8vYWktYXBpLmZwdGNsb3VkLmpwL3YxL2xvZ2luLWNhbGxiYWNrP3JlZGlyZWN0X3VyaT1hSFIwY0hNNkx5OWhhUzVtY0hSamJHOTFaQzVxY0M4PSIsInJ0IjoiY29kZSJ9
+                          - paragraph [ref=f36e118]: "Nếu bạn gáº·p bất kÃ¬ khó khÄ\x83n nào, hãy liên hệ ngay với chúng tôi. Chúng tôi luôn sẵn sàng Ä\x91Æ°ợc hỗ trợ."
+                    - row [ref=f36e119]:
+                      - cell [ref=f36e120]
+                    - row [ref=f36e121]:
+                      - cell [ref=f36e122]:
+                        - strong [ref=f36e125]: "Trân trọng, Ä\x90ội ngÅ© FPT Smart Cloud."
+                    - row [ref=f36e126]:
+                      - cell [ref=f36e127]
+    - row [ref=f36e128]:
+      - cell [ref=f36e129]
+    - row [ref=f36e130]:
+      - cell [ref=f36e131]:
+        - table [ref=f36e132]:
+          - rowgroup [ref=f36e133]:
+            - row [ref=f36e134]:
+              - cell "© FPT Smart Cloud. All Rights Reserved." [ref=f36e135]
+            - row [ref=f36e137]:
+              - cell [ref=f36e138]
+            - row [ref=f36e139]:
+              - cell [ref=f36e140]:
+                - generic [ref=f36e141]: "Ha Noi: No. 10 Pham Van Bach, Dich Vong Ward, Cau Giay DistrictHo Chi Minh: PJICO building, 186 Dien Bien Phu, Ward Vo Thi Sau, District 3Tokyo: 33F, Sumitomo Fudosan Tokyo Mita Garden Tower, 3-5-19 Mita, Minato-ku Website: https://fptcloud.com | Email: support@fptcloud.com; support@fptcloud.jp (Japan) | Hotline: 1800 6139 (Vietnam), +81-800-300-9739 (Japan)"
+    - row [ref=f36e143]:
+      - cell [ref=f36e144]

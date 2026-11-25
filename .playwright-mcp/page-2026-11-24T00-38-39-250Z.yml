@@ -1,0 +1,34 @@
+- generic [ref=f60e27]:
+  - generic [ref=f60e28]:
+    - button [ref=f60e29] [cursor=pointer]
+    - img [ref=f60e31] [cursor=pointer]
+    - button "Get Premium" [ref=f60e41] [cursor=pointer]
+    - button [ref=f60e45] [cursor=pointer]
+  - generic [ref=f60e47]:
+    - generic [ref=f60e50] [cursor=pointer]:
+      - img "jp" [ref=f60e52]
+      - paragraph [ref=f60e53]: Japan
+    - generic [ref=f60e58]:
+      - button [ref=f60e69] [cursor=pointer]
+      - generic [ref=f60e72]:
+        - generic [ref=f60e73]: "00 : 00 : 00"
+        - paragraph [ref=f60e76]: Disconnecting
+        - generic [ref=f60e77]:
+          - img "jp" [ref=f60e78]
+          - paragraph [ref=f60e79]: 103.108.230.52
+      - generic [ref=f60e81]:
+        - paragraph [ref=f60e82]: Blocked threats
+        - generic [ref=f60e83]:
+          - generic [ref=f60e84]:
+            - paragraph [ref=f60e85]: "0"
+            - paragraph [ref=f60e86]: Phishing
+          - generic [ref=f60e87]:
+            - paragraph [ref=f60e88]: "0"
+            - paragraph [ref=f60e89]: Ads
+  - generic [ref=f60e91]:
+    - generic [ref=f60e92]: Urban VPN is also available on
+    - generic [ref=f60e93]:
+      - button [ref=f60e94] [cursor=pointer]
+      - button [ref=f60e97] [cursor=pointer]
+      - button [ref=f60e100] [cursor=pointer]
+      - button [ref=f60e103] [cursor=pointer]

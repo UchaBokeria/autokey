@@ -1,0 +1,28 @@
+- generic [ref=f15e3]:
+  - img "FPTCLoudLogo" [ref=f15e6]
+  - generic [ref=f15e10]:
+    - banner [ref=f15e11]:
+      - heading "Sign in" [level=1] [ref=f15e13]
+    - generic [ref=f15e15]:
+      - generic [ref=f15e18]:
+        - generic [ref=f15e19]:
+          - generic [ref=f15e20]: Username/Email
+          - textbox "Username/Email" [active] [ref=f15e23]:
+            - /placeholder: Enter username/email
+        - generic [ref=f15e24]:
+          - generic [ref=f15e25]: Password
+          - generic [ref=f15e27]:
+            - textbox "Password" [ref=f15e28]:
+              - /placeholder: Enter password
+            - button [ref=f15e29] [cursor=pointer]
+        - link "Forgot password" [ref=f15e35] [cursor=pointer]:
+          - /url: /auth/realms/FptSmartCloud/login-actions/reset-credentials?client_id=ai-studio-jp&tab_id=IOthyFF8xHM&client_data=eyJydSI6Imh0dHBzOi8vYWktYXBpLmZwdGNsb3VkLmpwL3YxL2xvZ2luLWNhbGxiYWNrP3JlZGlyZWN0X3VyaT1hSFIwY0hNNkx5OWhhUzVtY0hSamJHOTFaQzVxY0M4PSIsInJ0IjoiY29kZSJ9
+        - button "Sign in" [ref=f15e38] [cursor=pointer]
+      - generic [ref=f15e42]:
+        - text: Don’t have an account?
+        - link "Sign up" [ref=f15e43] [cursor=pointer]:
+          - /url: /auth/realms/FptSmartCloud/login-actions/registration?client_id=ai-studio-jp&tab_id=IOthyFF8xHM&client_data=eyJydSI6Imh0dHBzOi8vYWktYXBpLmZwdGNsb3VkLmpwL3YxL2xvZ2luLWNhbGxiYWNrP3JlZGlyZWN0X3VyaT1hSFIwY0hNNkx5OWhhUzVtY0hSamJHOTFaQzVxY0M4PSIsInJ0IjoiY29kZSJ9&kc_locale=en
+  - generic [ref=f15e44]:
+    - generic [ref=f15e45]: https://fptcloud.com
+    - generic [ref=f15e47]: support@fptcloud.com/support@fptcloud.jp (Japan)
+    - generic [ref=f15e49]: 1800 6139 (Vietnam)/+81-800-300-9739 (Japan)

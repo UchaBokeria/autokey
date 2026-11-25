@@ -1,0 +1,940 @@
+- generic [ref=f125e1]:
+  - generic [ref=f125e8]:
+    - complementary [ref=f125e9]:
+      - generic [ref=f125e12]:
+        - link [ref=f125e13] [cursor=pointer]:
+          - /url: /AI-MR3W52DLC
+        - generic [ref=f125e16]:
+          - generic [ref=f125e17]:
+            - link [ref=f125e18] [cursor=pointer]:
+              - /url: /AI-MR3W52DLC
+              - button [ref=f125e19]
+            - link [ref=f125e23] [cursor=pointer]:
+              - /url: /AI-MR3W52DLC/gpu-containers
+              - button [ref=f125e24]
+            - link [ref=f125e25] [cursor=pointer]:
+              - /url: https://marketplace.fptcloud.com/en
+              - button [ref=f125e26]
+          - generic [ref=f125e28]:
+            - generic [ref=f125e29]: ACCOUNT
+            - link [ref=f125e30] [cursor=pointer]:
+              - /url: /AI-MR3W52DLC/pricing/gpu-virtual-machine
+              - button [ref=f125e31]
+            - link [ref=f125e35] [cursor=pointer]:
+              - /url: /AI-MR3W52DLC/billing
+              - button [ref=f125e36]
+            - link [ref=f125e40] [cursor=pointer]:
+              - /url: /AI-MR3W52DLC/referral
+              - button [ref=f125e41]
+            - link [ref=f125e45] [cursor=pointer]:
+              - /url: /AI-MR3W52DLC/usage
+              - button [ref=f125e46]
+            - link [ref=f125e50] [cursor=pointer]:
+              - /url: /AI-MR3W52DLC/audit-logs
+              - button [ref=f125e51]
+            - button [disabled] [ref=f125e56]
+          - generic [ref=f125e61]:
+            - generic [ref=f125e62]: HELP
+            - link [ref=f125e63] [cursor=pointer]:
+              - /url: https://fptcloud.com/en/fpt-ai-factory-en/
+              - button [ref=f125e64]
+            - link [ref=f125e68] [cursor=pointer]:
+              - /url: https://support.fptcloud.com/en/support/home
+              - button [ref=f125e69]
+            - button [ref=f125e73] [cursor=pointer]
+    - generic [ref=f125e74]:
+      - generic [ref=f125e77]:
+        - heading "Home" [level=6] [ref=f125e78]
+        - generic [ref=f125e80]:
+          - combobox "selected" [ref=f125e81] [cursor=pointer]:
+            - generic [ref=f125e85]: AI-MR3W52DLC
+          - combobox "selected" [ref=f125e91] [cursor=pointer]:
+            - generic [ref=f125e95]: Hanoi 2 (Vietnam)
+          - button [ref=f125e102] [cursor=pointer]:
+            - strong [ref=f125e105]: "Total Balance: $0.00"
+          - combobox "selected" [ref=f125e108] [cursor=pointer]:
+            - generic [ref=f125e109]: EN
+          - button [ref=f125e115] [cursor=pointer]
+          - listitem [ref=f125e120]:
+            - img "User" [ref=f125e122]: U
+      - main [ref=f125e123]:
+        - main [ref=f125e126]:
+          - generic [ref=f125e127]:
+            - generic [ref=f125e129]:
+              - generic [ref=f125e130]:
+                - generic [ref=f125e131]: Build, Deploy & Scale AI Faster
+                - generic [ref=f125e132]: Build, deploy, and manage your AI workloads from one place.
+              - generic [ref=f125e133]:
+                - link [ref=f125e134] [cursor=pointer]:
+                  - /url: /AI-MR3W52DLC/top-up/pricing
+                  - button "View pricing" [ref=f125e135]
+                - button "Enterprise solutions" [ref=f125e137] [cursor=pointer]
+              - img "nvidia" [ref=f125e139]
+            - generic [ref=f125e143]:
+              - generic [ref=f125e144]: It is a win-win! Invite friendsto get $25 and give 30% bonus
+              - link [ref=f125e145] [cursor=pointer]:
+                - /url: /AI-MR3W52DLC/referral
+                - button "Invite & Earn $25" [ref=f125e146]
+          - generic [ref=f125e171]:
+            - generic [ref=f125e172]: Quick access
+            - generic [ref=f125e173] [cursor=pointer]:
+              - img "/assets/gpu-container-Lk0KNMub.png" [ref=f125e176]
+              - generic [ref=f125e177]:
+                - heading "Run a GPU Container" [level=4] [ref=f125e178]
+                - paragraph [ref=f125e179]: Launch your container in a few minutes and start building immediately.
+            - generic [ref=f125e180] [cursor=pointer]:
+              - img "/assets/gpu-vm-f_X74PYL.png" [ref=f125e183]
+              - generic [ref=f125e184]:
+                - heading "Create a GPU Virtual Machine" [level=4] [ref=f125e185]
+                - paragraph [ref=f125e186]: Build your own environment with full OS-level control.
+            - generic [ref=f125e187] [cursor=pointer]:
+              - img "/assets/ai-inference-B7Fua7oK.png" [ref=f125e190]
+              - generic [ref=f125e191]:
+                - heading "Explore AI Model Inference" [level=4] [ref=f125e192]
+                - paragraph [ref=f125e193]: Explore AI Models, get your API keys and start integrating with Inference API
+          - generic [ref=f125e194]:
+            - generic [ref=f125e195]:
+              - generic [ref=f125e197]:
+                - generic [ref=f125e199]:
+                  - link "Manage your account" [ref=f125e200] [cursor=pointer]:
+                    - /url: /AI-MR3W52DLC/billing
+                  - paragraph [ref=f125e203]: Easily manage your credit balance
+                - link [ref=f125e205] [cursor=pointer]:
+                  - /url: /AI-MR3W52DLC/top-up
+                  - button "Add credit" [ref=f125e206]
+              - generic [ref=f125e210]:
+                - generic [ref=f125e212]:
+                  - text: A large-scale GPU cluster
+                  - paragraph [ref=f125e213]: Contact us to get better pricing for long-term reservation
+                - link [ref=f125e215] [cursor=pointer]:
+                  - /url: https://aifactory.fptcloud.com/fpt-ai-infrastructure/#contact
+                  - button "Reserve now" [ref=f125e216]
+            - generic [ref=f125e219]:
+              - generic [ref=f125e220]: Case studies
+              - list [ref=f125e224]:
+                - listitem [ref=f125e225]:
+                  - link "Case studies with NVIDIA" [ref=f125e226] [cursor=pointer]:
+                    - /url: https://www.nvidia.com/en-us/case-studies/fpt-smart-cloud-levels-up-customer-service-operations/
+                  - paragraph [ref=f125e230]: FPT Smart Cloud enhances customer support and workforce development
+                - listitem [ref=f125e231]:
+                  - link "AI Factory GPU Benchmark Comparison" [ref=f125e232] [cursor=pointer]:
+                    - /url: https://fptcloud.com/en/fpt-gpu-cloud-benchmark-gpus-for-ai-machine-learning/
+                  - paragraph [ref=f125e236]: Measures training speed and scalability across various GPU types to help users choose the best fit for their workloads.
+                - listitem [ref=f125e237]:
+                  - link "Training LLMs with Slurm on Metal Cloud" [ref=f125e238] [cursor=pointer]:
+                    - /url: https://fptcloud.com/en/use-cases-for-large-language-models-on-metal-cloud/
+                  - paragraph [ref=f125e242]: Explores the realm of distributed training, empowering you to leverage multiple GPUs efficiently to train LLMs using Slurm on Metal Cloud
+                - listitem [ref=f125e243]:
+                  - link "Vision-Language Models (VLM) for an Insurance company on NVIDIA H100 GPUs" [ref=f125e244] [cursor=pointer]:
+                    - /url: https://fptcloud.com/en/vision-language-models-vlm-use-cases-for-insurance-company-on-nvidia-h100-gpus/
+                  - paragraph [ref=f125e248]: Training large VLMs to power applications such as AI assistants, medical document analysis, and automated insurance claim processing.
+  - dialog [ref=f125e251]:
+    - generic [ref=f125e252]:
+      - heading "Billing Settings" [level=5] [ref=f125e253]
+      - button "close" [ref=f125e254] [cursor=pointer]:
+        - img "close" [ref=f125e256]
+    - generic [ref=f125e260]:
+      - generic [ref=f125e261]:
+        - generic [ref=f125e262]: Currency
+        - generic [ref=f125e263]: Select a currency for your payment and balance
+        - combobox "selected" [disabled] [ref=f125e264]:
+          - generic [ref=f125e269]: VND - Vietnamese dong
+        - paragraph [ref=f125e276]: "NOTICE: You can only choose once and cannot change it later. Any payments you make will be credited to the balance in this currency."
+      - generic [ref=f125e278]:
+        - generic [ref=f125e279]:
+          - generic [ref=f125e280]: Billing information
+          - generic [ref=f125e282]: Please update your billing information for invoicing and tax purposes. You will be unable to add credits until resolved.
+        - generic [ref=f125e283]:
+          - generic [ref=f125e284] [cursor=pointer]:
+            - generic [ref=f125e285]:
+              - radio "Personal" [checked] [ref=f125e286]
+              - img "radio" [ref=f125e288]
+            - generic [ref=f125e291]: Personal
+          - generic [ref=f125e294] [cursor=pointer]:
+            - radio "Company" [ref=f125e296]
+            - generic [ref=f125e298]: Company
+        - generic [ref=f125e301]:
+          - generic [ref=f125e302]:
+            - generic [ref=f125e303]:
+              - generic [ref=f125e304]: Name*
+              - textbox "Name*" [ref=f125e308]:
+                - /placeholder: Enter name
+            - generic [ref=f125e309]:
+              - generic [ref=f125e310]: Email*
+              - textbox "Email*" [ref=f125e314]:
+                - /placeholder: Enter email address
+                - text: nov24112026-2c2c@uchabokeria.space
+          - generic [ref=f125e315]:
+            - generic [ref=f125e316]: Address*
+            - textbox "Address*" [ref=f125e320]:
+              - /placeholder: Enter address
+          - generic [ref=f125e321]:
+            - generic [ref=f125e322]:
+              - generic [ref=f125e323]: Country*
+              - combobox "Country*" [expanded] [ref=f125e326] [cursor=pointer]:
+                - generic [ref=f125e328]:
+                  - generic [ref=f125e329]: Viet Nam
+                  - textbox [active] [ref=f125e357]
+                - img "clear" [ref=f125e358]
+            - generic [ref=f125e334]:
+              - generic [ref=f125e335]: Tax code/ID number*
+              - textbox "Tax code/ID number*" [ref=f125e339]:
+                - /placeholder: Enter tax code/ID number
+        - alert [ref=f125e340]:
+          - generic [ref=f125e341]:
+            - img "Warning" [ref=f125e343]
+            - generic [ref=f125e344]:
+              - generic [ref=f125e345]: If Country is Vietnam, currency must be VND.
+              - generic [ref=f125e346]: Invoicing is only supported in VND for Vietnam; your settings will be updated accordingly.
+          - button [ref=f125e347] [cursor=pointer]:
+            - img "close" [ref=f125e349]
+      - button "Continue" [disabled] [ref=f125e354]
+  - dialog [ref=f125e362]:
+    - listbox [ref=f125e367]:
+      - option "tick Afghanistan" [ref=f125e368] [cursor=pointer]:
+        - img "tick" [ref=f125e370]
+        - generic [ref=f125e373]: Afghanistan
+      - option "tick Åland Islands" [ref=f125e374] [cursor=pointer]:
+        - img "tick" [ref=f125e376]
+        - generic [ref=f125e379]: Åland Islands
+      - option "tick Albania" [ref=f125e380] [cursor=pointer]:
+        - img "tick" [ref=f125e382]
+        - generic [ref=f125e385]: Albania
+      - option "tick Algeria" [ref=f125e386] [cursor=pointer]:
+        - img "tick" [ref=f125e388]
+        - generic [ref=f125e391]: Algeria
+      - option "tick American Samoa" [ref=f125e392] [cursor=pointer]:
+        - img "tick" [ref=f125e394]
+        - generic [ref=f125e397]: American Samoa
+      - option "tick Andorra" [ref=f125e398] [cursor=pointer]:
+        - img "tick" [ref=f125e400]
+        - generic [ref=f125e403]: Andorra
+      - option "tick Angola" [ref=f125e404] [cursor=pointer]:
+        - img "tick" [ref=f125e406]
+        - generic [ref=f125e409]: Angola
+      - option "tick Anguilla" [ref=f125e410] [cursor=pointer]:
+        - img "tick" [ref=f125e412]
+        - generic [ref=f125e415]: Anguilla
+      - option "tick Antarctica" [ref=f125e416] [cursor=pointer]:
+        - img "tick" [ref=f125e418]
+        - generic [ref=f125e421]: Antarctica
+      - option "tick Antigua and Barbuda" [ref=f125e422] [cursor=pointer]:
+        - img "tick" [ref=f125e424]
+        - generic [ref=f125e427]: Antigua and Barbuda
+      - option "tick Argentina" [ref=f125e428] [cursor=pointer]:
+        - img "tick" [ref=f125e430]
+        - generic [ref=f125e433]: Argentina
+      - option "tick Armenia" [ref=f125e434] [cursor=pointer]:
+        - img "tick" [ref=f125e436]
+        - generic [ref=f125e439]: Armenia
+      - option "tick Aruba" [ref=f125e440] [cursor=pointer]:
+        - img "tick" [ref=f125e442]
+        - generic [ref=f125e445]: Aruba
+      - option "tick Australia" [ref=f125e446] [cursor=pointer]:
+        - img "tick" [ref=f125e448]
+        - generic [ref=f125e451]: Australia
+      - option "tick Austria" [ref=f125e452] [cursor=pointer]:
+        - img "tick" [ref=f125e454]
+        - generic [ref=f125e457]: Austria
+      - option "tick Azerbaijan" [ref=f125e458] [cursor=pointer]:
+        - img "tick" [ref=f125e460]
+        - generic [ref=f125e463]: Azerbaijan
+      - option "tick Bahamas" [ref=f125e464] [cursor=pointer]:
+        - img "tick" [ref=f125e466]
+        - generic [ref=f125e469]: Bahamas
+      - option "tick Bahrain" [ref=f125e470] [cursor=pointer]:
+        - img "tick" [ref=f125e472]
+        - generic [ref=f125e475]: Bahrain
+      - option "tick Bangladesh" [ref=f125e476] [cursor=pointer]:
+        - img "tick" [ref=f125e478]
+        - generic [ref=f125e481]: Bangladesh
+      - option "tick Barbados" [ref=f125e482] [cursor=pointer]:
+        - img "tick" [ref=f125e484]
+        - generic [ref=f125e487]: Barbados
+      - option "tick Belarus" [ref=f125e488] [cursor=pointer]:
+        - img "tick" [ref=f125e490]
+        - generic [ref=f125e493]: Belarus
+      - option "tick Belgium" [ref=f125e494] [cursor=pointer]:
+        - img "tick" [ref=f125e496]
+        - generic [ref=f125e499]: Belgium
+      - option "tick Belize" [ref=f125e500] [cursor=pointer]:
+        - img "tick" [ref=f125e502]
+        - generic [ref=f125e505]: Belize
+      - option "tick Benin" [ref=f125e506] [cursor=pointer]:
+        - img "tick" [ref=f125e508]
+        - generic [ref=f125e511]: Benin
+      - option "tick Bermuda" [ref=f125e512] [cursor=pointer]:
+        - img "tick" [ref=f125e514]
+        - generic [ref=f125e517]: Bermuda
+      - option "tick Bhutan" [ref=f125e518] [cursor=pointer]:
+        - img "tick" [ref=f125e520]
+        - generic [ref=f125e523]: Bhutan
+      - option "tick Bolivia (Plurinational State of)" [ref=f125e524] [cursor=pointer]:
+        - img "tick" [ref=f125e526]
+        - generic [ref=f125e529]: Bolivia (Plurinational State of)
+      - option "tick Bonaire, Sint Eustatius and Saba" [ref=f125e530] [cursor=pointer]:
+        - img "tick" [ref=f125e532]
+        - generic [ref=f125e535]: Bonaire, Sint Eustatius and Saba
+      - option "tick Bosnia and Herzegovina" [ref=f125e536] [cursor=pointer]:
+        - img "tick" [ref=f125e538]
+        - generic [ref=f125e541]: Bosnia and Herzegovina
+      - option "tick Botswana" [ref=f125e542] [cursor=pointer]:
+        - img "tick" [ref=f125e544]
+        - generic [ref=f125e547]: Botswana
+      - option "tick Bouvet Island" [ref=f125e548] [cursor=pointer]:
+        - img "tick" [ref=f125e550]
+        - generic [ref=f125e553]: Bouvet Island
+      - option "tick Brazil" [ref=f125e554] [cursor=pointer]:
+        - img "tick" [ref=f125e556]
+        - generic [ref=f125e559]: Brazil
+      - option "tick British Indian Ocean Territory" [ref=f125e560] [cursor=pointer]:
+        - img "tick" [ref=f125e562]
+        - generic [ref=f125e565]: British Indian Ocean Territory
+      - option "tick Brunei Darussalam" [ref=f125e566] [cursor=pointer]:
+        - img "tick" [ref=f125e568]
+        - generic [ref=f125e571]: Brunei Darussalam
+      - option "tick Bulgaria" [ref=f125e572] [cursor=pointer]:
+        - img "tick" [ref=f125e574]
+        - generic [ref=f125e577]: Bulgaria
+      - option "tick Burkina Faso" [ref=f125e578] [cursor=pointer]:
+        - img "tick" [ref=f125e580]
+        - generic [ref=f125e583]: Burkina Faso
+      - option "tick Burundi" [ref=f125e584] [cursor=pointer]:
+        - img "tick" [ref=f125e586]
+        - generic [ref=f125e589]: Burundi
+      - option "tick Cabo Verde" [ref=f125e590] [cursor=pointer]:
+        - img "tick" [ref=f125e592]
+        - generic [ref=f125e595]: Cabo Verde
+      - option "tick Cambodia" [ref=f125e596] [cursor=pointer]:
+        - img "tick" [ref=f125e598]
+        - generic [ref=f125e601]: Cambodia
+      - option "tick Cameroon" [ref=f125e602] [cursor=pointer]:
+        - img "tick" [ref=f125e604]
+        - generic [ref=f125e607]: Cameroon
+      - option "tick Canada" [ref=f125e608] [cursor=pointer]:
+        - img "tick" [ref=f125e610]
+        - generic [ref=f125e613]: Canada
+      - option "tick Cayman Islands" [ref=f125e614] [cursor=pointer]:
+        - img "tick" [ref=f125e616]
+        - generic [ref=f125e619]: Cayman Islands
+      - option "tick Central African Republic" [ref=f125e620] [cursor=pointer]:
+        - img "tick" [ref=f125e622]
+        - generic [ref=f125e625]: Central African Republic
+      - option "tick Chad" [ref=f125e626] [cursor=pointer]:
+        - img "tick" [ref=f125e628]
+        - generic [ref=f125e631]: Chad
+      - option "tick Chile" [ref=f125e632] [cursor=pointer]:
+        - img "tick" [ref=f125e634]
+        - generic [ref=f125e637]: Chile
+      - option "tick China" [ref=f125e638] [cursor=pointer]:
+        - img "tick" [ref=f125e640]
+        - generic [ref=f125e643]: China
+      - option "tick Christmas Island" [ref=f125e644] [cursor=pointer]:
+        - img "tick" [ref=f125e646]
+        - generic [ref=f125e649]: Christmas Island
+      - option "tick Cocos (Keeling) Islands" [ref=f125e650] [cursor=pointer]:
+        - img "tick" [ref=f125e652]
+        - generic [ref=f125e655]: Cocos (Keeling) Islands
+      - option "tick Colombia" [ref=f125e656] [cursor=pointer]:
+        - img "tick" [ref=f125e658]
+        - generic [ref=f125e661]: Colombia
+      - option "tick Comoros" [ref=f125e662] [cursor=pointer]:
+        - img "tick" [ref=f125e664]
+        - generic [ref=f125e667]: Comoros
+      - option "tick Congo" [ref=f125e668] [cursor=pointer]:
+        - img "tick" [ref=f125e670]
+        - generic [ref=f125e673]: Congo
+      - option "tick Congo (Democratic Republic of the)" [ref=f125e674] [cursor=pointer]:
+        - img "tick" [ref=f125e676]
+        - generic [ref=f125e679]: Congo (Democratic Republic of the)
+      - option "tick Cook Islands" [ref=f125e680] [cursor=pointer]:
+        - img "tick" [ref=f125e682]
+        - generic [ref=f125e685]: Cook Islands
+      - option "tick Costa Rica" [ref=f125e686] [cursor=pointer]:
+        - img "tick" [ref=f125e688]
+        - generic [ref=f125e691]: Costa Rica
+      - option "tick Côte d'Ivoire" [ref=f125e692] [cursor=pointer]:
+        - img "tick" [ref=f125e694]
+        - generic [ref=f125e697]: Côte d'Ivoire
+      - option "tick Croatia" [ref=f125e698] [cursor=pointer]:
+        - img "tick" [ref=f125e700]
+        - generic [ref=f125e703]: Croatia
+      - option "tick Cuba" [ref=f125e704] [cursor=pointer]:
+        - img "tick" [ref=f125e706]
+        - generic [ref=f125e709]: Cuba
+      - option "tick Curaçao" [ref=f125e710] [cursor=pointer]:
+        - img "tick" [ref=f125e712]
+        - generic [ref=f125e715]: Curaçao
+      - option "tick Cyprus" [ref=f125e716] [cursor=pointer]:
+        - img "tick" [ref=f125e718]
+        - generic [ref=f125e721]: Cyprus
+      - option "tick Czechia" [ref=f125e722] [cursor=pointer]:
+        - img "tick" [ref=f125e724]
+        - generic [ref=f125e727]: Czechia
+      - option "tick Denmark" [ref=f125e728] [cursor=pointer]:
+        - img "tick" [ref=f125e730]
+        - generic [ref=f125e733]: Denmark
+      - option "tick Djibouti" [ref=f125e734] [cursor=pointer]:
+        - img "tick" [ref=f125e736]
+        - generic [ref=f125e739]: Djibouti
+      - option "tick Dominica" [ref=f125e740] [cursor=pointer]:
+        - img "tick" [ref=f125e742]
+        - generic [ref=f125e745]: Dominica
+      - option "tick Dominican Republic" [ref=f125e746] [cursor=pointer]:
+        - img "tick" [ref=f125e748]
+        - generic [ref=f125e751]: Dominican Republic
+      - option "tick Ecuador" [ref=f125e752] [cursor=pointer]:
+        - img "tick" [ref=f125e754]
+        - generic [ref=f125e757]: Ecuador
+      - option "tick Egypt" [ref=f125e758] [cursor=pointer]:
+        - img "tick" [ref=f125e760]
+        - generic [ref=f125e763]: Egypt
+      - option "tick El Salvador" [ref=f125e764] [cursor=pointer]:
+        - img "tick" [ref=f125e766]
+        - generic [ref=f125e769]: El Salvador
+      - option "tick Equatorial Guinea" [ref=f125e770] [cursor=pointer]:
+        - img "tick" [ref=f125e772]
+        - generic [ref=f125e775]: Equatorial Guinea
+      - option "tick Eritrea" [ref=f125e776] [cursor=pointer]:
+        - img "tick" [ref=f125e778]
+        - generic [ref=f125e781]: Eritrea
+      - option "tick Estonia" [ref=f125e782] [cursor=pointer]:
+        - img "tick" [ref=f125e784]
+        - generic [ref=f125e787]: Estonia
+      - option "tick Eswatini" [ref=f125e788] [cursor=pointer]:
+        - img "tick" [ref=f125e790]
+        - generic [ref=f125e793]: Eswatini
+      - option "tick Ethiopia" [ref=f125e794] [cursor=pointer]:
+        - img "tick" [ref=f125e796]
+        - generic [ref=f125e799]: Ethiopia
+      - option "tick Falkland Islands (Malvinas)" [ref=f125e800] [cursor=pointer]:
+        - img "tick" [ref=f125e802]
+        - generic [ref=f125e805]: Falkland Islands (Malvinas)
+      - option "tick Faroe Islands" [ref=f125e806] [cursor=pointer]:
+        - img "tick" [ref=f125e808]
+        - generic [ref=f125e811]: Faroe Islands
+      - option "tick Fiji" [ref=f125e812] [cursor=pointer]:
+        - img "tick" [ref=f125e814]
+        - generic [ref=f125e817]: Fiji
+      - option "tick Finland" [ref=f125e818] [cursor=pointer]:
+        - img "tick" [ref=f125e820]
+        - generic [ref=f125e823]: Finland
+      - option "tick France" [ref=f125e824] [cursor=pointer]:
+        - img "tick" [ref=f125e826]
+        - generic [ref=f125e829]: France
+      - option "tick French Guiana" [ref=f125e830] [cursor=pointer]:
+        - img "tick" [ref=f125e832]
+        - generic [ref=f125e835]: French Guiana
+      - option "tick French Polynesia" [ref=f125e836] [cursor=pointer]:
+        - img "tick" [ref=f125e838]
+        - generic [ref=f125e841]: French Polynesia
+      - option "tick French Southern Territories" [ref=f125e842] [cursor=pointer]:
+        - img "tick" [ref=f125e844]
+        - generic [ref=f125e847]: French Southern Territories
+      - option "tick Gabon" [ref=f125e848] [cursor=pointer]:
+        - img "tick" [ref=f125e850]
+        - generic [ref=f125e853]: Gabon
+      - option "tick Gambia" [ref=f125e854] [cursor=pointer]:
+        - img "tick" [ref=f125e856]
+        - generic [ref=f125e859]: Gambia
+      - option "tick Georgia" [ref=f125e860] [cursor=pointer]:
+        - img "tick" [ref=f125e862]
+        - generic [ref=f125e865]: Georgia
+      - option "tick Germany" [ref=f125e866] [cursor=pointer]:
+        - img "tick" [ref=f125e868]
+        - generic [ref=f125e871]: Germany
+      - option "tick Ghana" [ref=f125e872] [cursor=pointer]:
+        - img "tick" [ref=f125e874]
+        - generic [ref=f125e877]: Ghana
+      - option "tick Gibraltar" [ref=f125e878] [cursor=pointer]:
+        - img "tick" [ref=f125e880]
+        - generic [ref=f125e883]: Gibraltar
+      - option "tick Greece" [ref=f125e884] [cursor=pointer]:
+        - img "tick" [ref=f125e886]
+        - generic [ref=f125e889]: Greece
+      - option "tick Greenland" [ref=f125e890] [cursor=pointer]:
+        - img "tick" [ref=f125e892]
+        - generic [ref=f125e895]: Greenland
+      - option "tick Grenada" [ref=f125e896] [cursor=pointer]:
+        - img "tick" [ref=f125e898]
+        - generic [ref=f125e901]: Grenada
+      - option "tick Guadeloupe" [ref=f125e902] [cursor=pointer]:
+        - img "tick" [ref=f125e904]
+        - generic [ref=f125e907]: Guadeloupe
+      - option "tick Guam" [ref=f125e908] [cursor=pointer]:
+        - img "tick" [ref=f125e910]
+        - generic [ref=f125e913]: Guam
+      - option "tick Guatemala" [ref=f125e914] [cursor=pointer]:
+        - img "tick" [ref=f125e916]
+        - generic [ref=f125e919]: Guatemala
+      - option "tick Guernsey" [ref=f125e920] [cursor=pointer]:
+        - img "tick" [ref=f125e922]
+        - generic [ref=f125e925]: Guernsey
+      - option "tick Guinea" [ref=f125e926] [cursor=pointer]:
+        - img "tick" [ref=f125e928]
+        - generic [ref=f125e931]: Guinea
+      - option "tick Guinea-Bissau" [ref=f125e932] [cursor=pointer]:
+        - img "tick" [ref=f125e934]
+        - generic [ref=f125e937]: Guinea-Bissau
+      - option "tick Guyana" [ref=f125e938] [cursor=pointer]:
+        - img "tick" [ref=f125e940]
+        - generic [ref=f125e943]: Guyana
+      - option "tick Haiti" [ref=f125e944] [cursor=pointer]:
+        - img "tick" [ref=f125e946]
+        - generic [ref=f125e949]: Haiti
+      - option "tick Heard Island and McDonald Islands" [ref=f125e950] [cursor=pointer]:
+        - img "tick" [ref=f125e952]
+        - generic [ref=f125e955]: Heard Island and McDonald Islands
+      - option "tick Holy See" [ref=f125e956] [cursor=pointer]:
+        - img "tick" [ref=f125e958]
+        - generic [ref=f125e961]: Holy See
+      - option "tick Honduras" [ref=f125e962] [cursor=pointer]:
+        - img "tick" [ref=f125e964]
+        - generic [ref=f125e967]: Honduras
+      - option "tick Hong Kong" [ref=f125e968] [cursor=pointer]:
+        - img "tick" [ref=f125e970]
+        - generic [ref=f125e973]: Hong Kong
+      - option "tick Hungary" [ref=f125e974] [cursor=pointer]:
+        - img "tick" [ref=f125e976]
+        - generic [ref=f125e979]: Hungary
+      - option "tick Iceland" [ref=f125e980] [cursor=pointer]:
+        - img "tick" [ref=f125e982]
+        - generic [ref=f125e985]: Iceland
+      - option "tick India" [ref=f125e986] [cursor=pointer]:
+        - img "tick" [ref=f125e988]
+        - generic [ref=f125e991]: India
+      - option "tick Indonesia" [ref=f125e992] [cursor=pointer]:
+        - img "tick" [ref=f125e994]
+        - generic [ref=f125e997]: Indonesia
+      - option "tick Iran (Islamic Republic of)" [ref=f125e998] [cursor=pointer]:
+        - img "tick" [ref=f125e1000]
+        - generic [ref=f125e1003]: Iran (Islamic Republic of)
+      - option "tick Iraq" [ref=f125e1004] [cursor=pointer]:
+        - img "tick" [ref=f125e1006]
+        - generic [ref=f125e1009]: Iraq
+      - option "tick Ireland" [ref=f125e1010] [cursor=pointer]:
+        - img "tick" [ref=f125e1012]
+        - generic [ref=f125e1015]: Ireland
+      - option "tick Isle of Man" [ref=f125e1016] [cursor=pointer]:
+        - img "tick" [ref=f125e1018]
+        - generic [ref=f125e1021]: Isle of Man
+      - option "tick Israel" [ref=f125e1022] [cursor=pointer]:
+        - img "tick" [ref=f125e1024]
+        - generic [ref=f125e1027]: Israel
+      - option "tick Italy" [ref=f125e1028] [cursor=pointer]:
+        - img "tick" [ref=f125e1030]
+        - generic [ref=f125e1033]: Italy
+      - option "tick Jamaica" [ref=f125e1034] [cursor=pointer]:
+        - img "tick" [ref=f125e1036]
+        - generic [ref=f125e1039]: Jamaica
+      - option "tick Japan" [ref=f125e1040] [cursor=pointer]:
+        - img "tick" [ref=f125e1042]
+        - generic [ref=f125e1045]: Japan
+      - option "tick Jersey" [ref=f125e1046] [cursor=pointer]:
+        - img "tick" [ref=f125e1048]
+        - generic [ref=f125e1051]: Jersey
+      - option "tick Jordan" [ref=f125e1052] [cursor=pointer]:
+        - img "tick" [ref=f125e1054]
+        - generic [ref=f125e1057]: Jordan
+      - option "tick Kazakhstan" [ref=f125e1058] [cursor=pointer]:
+        - img "tick" [ref=f125e1060]
+        - generic [ref=f125e1063]: Kazakhstan
+      - option "tick Kenya" [ref=f125e1064] [cursor=pointer]:
+        - img "tick" [ref=f125e1066]
+        - generic [ref=f125e1069]: Kenya
+      - option "tick Kiribati" [ref=f125e1070] [cursor=pointer]:
+        - img "tick" [ref=f125e1072]
+        - generic [ref=f125e1075]: Kiribati
+      - option "tick Korea (Democratic People's Republic of)" [ref=f125e1076] [cursor=pointer]:
+        - img "tick" [ref=f125e1078]
+        - generic [ref=f125e1081]: Korea (Democratic People's Republic of)
+      - option "tick Korea (Republic of)" [ref=f125e1082] [cursor=pointer]:
+        - img "tick" [ref=f125e1084]
+        - generic [ref=f125e1087]: Korea (Republic of)
+      - option "tick Kuwait" [ref=f125e1088] [cursor=pointer]:
+        - img "tick" [ref=f125e1090]
+        - generic [ref=f125e1093]: Kuwait
+      - option "tick Kyrgyzstan" [ref=f125e1094] [cursor=pointer]:
+        - img "tick" [ref=f125e1096]
+        - generic [ref=f125e1099]: Kyrgyzstan
+      - option "tick Lao People's Democratic Republic" [ref=f125e1100] [cursor=pointer]:
+        - img "tick" [ref=f125e1102]
+        - generic [ref=f125e1105]: Lao People's Democratic Republic
+      - option "tick Latvia" [ref=f125e1106] [cursor=pointer]:
+        - img "tick" [ref=f125e1108]
+        - generic [ref=f125e1111]: Latvia
+      - option "tick Lebanon" [ref=f125e1112] [cursor=pointer]:
+        - img "tick" [ref=f125e1114]
+        - generic [ref=f125e1117]: Lebanon
+      - option "tick Lesotho" [ref=f125e1118] [cursor=pointer]:
+        - img "tick" [ref=f125e1120]
+        - generic [ref=f125e1123]: Lesotho
+      - option "tick Liberia" [ref=f125e1124] [cursor=pointer]:
+        - img "tick" [ref=f125e1126]
+        - generic [ref=f125e1129]: Liberia
+      - option "tick Libya" [ref=f125e1130] [cursor=pointer]:
+        - img "tick" [ref=f125e1132]
+        - generic [ref=f125e1135]: Libya
+      - option "tick Liechtenstein" [ref=f125e1136] [cursor=pointer]:
+        - img "tick" [ref=f125e1138]
+        - generic [ref=f125e1141]: Liechtenstein
+      - option "tick Lithuania" [ref=f125e1142] [cursor=pointer]:
+        - img "tick" [ref=f125e1144]
+        - generic [ref=f125e1147]: Lithuania
+      - option "tick Luxembourg" [ref=f125e1148] [cursor=pointer]:
+        - img "tick" [ref=f125e1150]
+        - generic [ref=f125e1153]: Luxembourg
+      - option "tick Macao" [ref=f125e1154] [cursor=pointer]:
+        - img "tick" [ref=f125e1156]
+        - generic [ref=f125e1159]: Macao
+      - option "tick Madagascar" [ref=f125e1160] [cursor=pointer]:
+        - img "tick" [ref=f125e1162]
+        - generic [ref=f125e1165]: Madagascar
+      - option "tick Malawi" [ref=f125e1166] [cursor=pointer]:
+        - img "tick" [ref=f125e1168]
+        - generic [ref=f125e1171]: Malawi
+      - option "tick Malaysia" [ref=f125e1172] [cursor=pointer]:
+        - img "tick" [ref=f125e1174]
+        - generic [ref=f125e1177]: Malaysia
+      - option "tick Maldives" [ref=f125e1178] [cursor=pointer]:
+        - img "tick" [ref=f125e1180]
+        - generic [ref=f125e1183]: Maldives
+      - option "tick Mali" [ref=f125e1184] [cursor=pointer]:
+        - img "tick" [ref=f125e1186]
+        - generic [ref=f125e1189]: Mali
+      - option "tick Malta" [ref=f125e1190] [cursor=pointer]:
+        - img "tick" [ref=f125e1192]
+        - generic [ref=f125e1195]: Malta
+      - option "tick Marshall Islands" [ref=f125e1196] [cursor=pointer]:
+        - img "tick" [ref=f125e1198]
+        - generic [ref=f125e1201]: Marshall Islands
+      - option "tick Martinique" [ref=f125e1202] [cursor=pointer]:
+        - img "tick" [ref=f125e1204]
+        - generic [ref=f125e1207]: Martinique
+      - option "tick Mauritania" [ref=f125e1208] [cursor=pointer]:
+        - img "tick" [ref=f125e1210]
+        - generic [ref=f125e1213]: Mauritania
+      - option "tick Mauritius" [ref=f125e1214] [cursor=pointer]:
+        - img "tick" [ref=f125e1216]
+        - generic [ref=f125e1219]: Mauritius
+      - option "tick Mayotte" [ref=f125e1220] [cursor=pointer]:
+        - img "tick" [ref=f125e1222]
+        - generic [ref=f125e1225]: Mayotte
+      - option "tick Mexico" [ref=f125e1226] [cursor=pointer]:
+        - img "tick" [ref=f125e1228]
+        - generic [ref=f125e1231]: Mexico
+      - option "tick Micronesia (Federated States of)" [ref=f125e1232] [cursor=pointer]:
+        - img "tick" [ref=f125e1234]
+        - generic [ref=f125e1237]: Micronesia (Federated States of)
+      - option "tick Moldova (Republic of)" [ref=f125e1238] [cursor=pointer]:
+        - img "tick" [ref=f125e1240]
+        - generic [ref=f125e1243]: Moldova (Republic of)
+      - option "tick Monaco" [ref=f125e1244] [cursor=pointer]:
+        - img "tick" [ref=f125e1246]
+        - generic [ref=f125e1249]: Monaco
+      - option "tick Mongolia" [ref=f125e1250] [cursor=pointer]:
+        - img "tick" [ref=f125e1252]
+        - generic [ref=f125e1255]: Mongolia
+      - option "tick Montenegro" [ref=f125e1256] [cursor=pointer]:
+        - img "tick" [ref=f125e1258]
+        - generic [ref=f125e1261]: Montenegro
+      - option "tick Montserrat" [ref=f125e1262] [cursor=pointer]:
+        - img "tick" [ref=f125e1264]
+        - generic [ref=f125e1267]: Montserrat
+      - option "tick Morocco" [ref=f125e1268] [cursor=pointer]:
+        - img "tick" [ref=f125e1270]
+        - generic [ref=f125e1273]: Morocco
+      - option "tick Mozambique" [ref=f125e1274] [cursor=pointer]:
+        - img "tick" [ref=f125e1276]
+        - generic [ref=f125e1279]: Mozambique
+      - option "tick Myanmar" [ref=f125e1280] [cursor=pointer]:
+        - img "tick" [ref=f125e1282]
+        - generic [ref=f125e1285]: Myanmar
+      - option "tick Namibia" [ref=f125e1286] [cursor=pointer]:
+        - img "tick" [ref=f125e1288]
+        - generic [ref=f125e1291]: Namibia
+      - option "tick Nauru" [ref=f125e1292] [cursor=pointer]:
+        - img "tick" [ref=f125e1294]
+        - generic [ref=f125e1297]: Nauru
+      - option "tick Nepal" [ref=f125e1298] [cursor=pointer]:
+        - img "tick" [ref=f125e1300]
+        - generic [ref=f125e1303]: Nepal
+      - option "tick Netherlands" [ref=f125e1304] [cursor=pointer]:
+        - img "tick" [ref=f125e1306]
+        - generic [ref=f125e1309]: Netherlands
+      - option "tick New Caledonia" [ref=f125e1310] [cursor=pointer]:
+        - img "tick" [ref=f125e1312]
+        - generic [ref=f125e1315]: New Caledonia
+      - option "tick New Zealand" [ref=f125e1316] [cursor=pointer]:
+        - img "tick" [ref=f125e1318]
+        - generic [ref=f125e1321]: New Zealand
+      - option "tick Nicaragua" [ref=f125e1322] [cursor=pointer]:
+        - img "tick" [ref=f125e1324]
+        - generic [ref=f125e1327]: Nicaragua
+      - option "tick Niger" [ref=f125e1328] [cursor=pointer]:
+        - img "tick" [ref=f125e1330]
+        - generic [ref=f125e1333]: Niger
+      - option "tick Nigeria" [ref=f125e1334] [cursor=pointer]:
+        - img "tick" [ref=f125e1336]
+        - generic [ref=f125e1339]: Nigeria
+      - option "tick Niue" [ref=f125e1340] [cursor=pointer]:
+        - img "tick" [ref=f125e1342]
+        - generic [ref=f125e1345]: Niue
+      - option "tick Norfolk Island" [ref=f125e1346] [cursor=pointer]:
+        - img "tick" [ref=f125e1348]
+        - generic [ref=f125e1351]: Norfolk Island
+      - option "tick Northern Mariana Islands" [ref=f125e1352] [cursor=pointer]:
+        - img "tick" [ref=f125e1354]
+        - generic [ref=f125e1357]: Northern Mariana Islands
+      - option "tick North Macedonia" [ref=f125e1358] [cursor=pointer]:
+        - img "tick" [ref=f125e1360]
+        - generic [ref=f125e1363]: North Macedonia
+      - option "tick Norway" [ref=f125e1364] [cursor=pointer]:
+        - img "tick" [ref=f125e1366]
+        - generic [ref=f125e1369]: Norway
+      - option "tick Oman" [ref=f125e1370] [cursor=pointer]:
+        - img "tick" [ref=f125e1372]
+        - generic [ref=f125e1375]: Oman
+      - option "tick Pakistan" [ref=f125e1376] [cursor=pointer]:
+        - img "tick" [ref=f125e1378]
+        - generic [ref=f125e1381]: Pakistan
+      - option "tick Palau" [ref=f125e1382] [cursor=pointer]:
+        - img "tick" [ref=f125e1384]
+        - generic [ref=f125e1387]: Palau
+      - option "tick Palestine, State of" [ref=f125e1388] [cursor=pointer]:
+        - img "tick" [ref=f125e1390]
+        - generic [ref=f125e1393]: Palestine, State of
+      - option "tick Panama" [ref=f125e1394] [cursor=pointer]:
+        - img "tick" [ref=f125e1396]
+        - generic [ref=f125e1399]: Panama
+      - option "tick Papua New Guinea" [ref=f125e1400] [cursor=pointer]:
+        - img "tick" [ref=f125e1402]
+        - generic [ref=f125e1405]: Papua New Guinea
+      - option "tick Paraguay" [ref=f125e1406] [cursor=pointer]:
+        - img "tick" [ref=f125e1408]
+        - generic [ref=f125e1411]: Paraguay
+      - option "tick Peru" [ref=f125e1412] [cursor=pointer]:
+        - img "tick" [ref=f125e1414]
+        - generic [ref=f125e1417]: Peru
+      - option "tick Philippines" [ref=f125e1418] [cursor=pointer]:
+        - img "tick" [ref=f125e1420]
+        - generic [ref=f125e1423]: Philippines
+      - option "tick Pitcairn" [ref=f125e1424] [cursor=pointer]:
+        - img "tick" [ref=f125e1426]
+        - generic [ref=f125e1429]: Pitcairn
+      - option "tick Poland" [ref=f125e1430] [cursor=pointer]:
+        - img "tick" [ref=f125e1432]
+        - generic [ref=f125e1435]: Poland
+      - option "tick Portugal" [ref=f125e1436] [cursor=pointer]:
+        - img "tick" [ref=f125e1438]
+        - generic [ref=f125e1441]: Portugal
+      - option "tick Puerto Rico" [ref=f125e1442] [cursor=pointer]:
+        - img "tick" [ref=f125e1444]
+        - generic [ref=f125e1447]: Puerto Rico
+      - option "tick Qatar" [ref=f125e1448] [cursor=pointer]:
+        - img "tick" [ref=f125e1450]
+        - generic [ref=f125e1453]: Qatar
+      - option "tick Réunion" [ref=f125e1454] [cursor=pointer]:
+        - img "tick" [ref=f125e1456]
+        - generic [ref=f125e1459]: Réunion
+      - option "tick Romania" [ref=f125e1460] [cursor=pointer]:
+        - img "tick" [ref=f125e1462]
+        - generic [ref=f125e1465]: Romania
+      - option "tick Russian Federation" [ref=f125e1466] [cursor=pointer]:
+        - img "tick" [ref=f125e1468]
+        - generic [ref=f125e1471]: Russian Federation
+      - option "tick Rwanda" [ref=f125e1472] [cursor=pointer]:
+        - img "tick" [ref=f125e1474]
+        - generic [ref=f125e1477]: Rwanda
+      - option "tick Saint Barthélemy" [ref=f125e1478] [cursor=pointer]:
+        - img "tick" [ref=f125e1480]
+        - generic [ref=f125e1483]: Saint Barthélemy
+      - option "tick Saint Helena, Ascension and Tristan da Cunha" [ref=f125e1484] [cursor=pointer]:
+        - img "tick" [ref=f125e1486]
+        - generic [ref=f125e1489]: Saint Helena, Ascension and Tristan da Cunha
+      - option "tick Saint Kitts and Nevis" [ref=f125e1490] [cursor=pointer]:
+        - img "tick" [ref=f125e1492]
+        - generic [ref=f125e1495]: Saint Kitts and Nevis
+      - option "tick Saint Lucia" [ref=f125e1496] [cursor=pointer]:
+        - img "tick" [ref=f125e1498]
+        - generic [ref=f125e1501]: Saint Lucia
+      - option "tick Saint Martin (French part)" [ref=f125e1502] [cursor=pointer]:
+        - img "tick" [ref=f125e1504]
+        - generic [ref=f125e1507]: Saint Martin (French part)
+      - option "tick Saint Pierre and Miquelon" [ref=f125e1508] [cursor=pointer]:
+        - img "tick" [ref=f125e1510]
+        - generic [ref=f125e1513]: Saint Pierre and Miquelon
+      - option "tick Saint Vincent and the Grenadines" [ref=f125e1514] [cursor=pointer]:
+        - img "tick" [ref=f125e1516]
+        - generic [ref=f125e1519]: Saint Vincent and the Grenadines
+      - option "tick Samoa" [ref=f125e1520] [cursor=pointer]:
+        - img "tick" [ref=f125e1522]
+        - generic [ref=f125e1525]: Samoa
+      - option "tick San Marino" [ref=f125e1526] [cursor=pointer]:
+        - img "tick" [ref=f125e1528]
+        - generic [ref=f125e1531]: San Marino
+      - option "tick Sao Tome and Principe" [ref=f125e1532] [cursor=pointer]:
+        - img "tick" [ref=f125e1534]
+        - generic [ref=f125e1537]: Sao Tome and Principe
+      - option "tick Saudi Arabia" [ref=f125e1538] [cursor=pointer]:
+        - img "tick" [ref=f125e1540]
+        - generic [ref=f125e1543]: Saudi Arabia
+      - option "tick Senegal" [ref=f125e1544] [cursor=pointer]:
+        - img "tick" [ref=f125e1546]
+        - generic [ref=f125e1549]: Senegal
+      - option "tick Serbia" [ref=f125e1550] [cursor=pointer]:
+        - img "tick" [ref=f125e1552]
+        - generic [ref=f125e1555]: Serbia
+      - option "tick Seychelles" [ref=f125e1556] [cursor=pointer]:
+        - img "tick" [ref=f125e1558]
+        - generic [ref=f125e1561]: Seychelles
+      - option "tick Sierra Leone" [ref=f125e1562] [cursor=pointer]:
+        - img "tick" [ref=f125e1564]
+        - generic [ref=f125e1567]: Sierra Leone
+      - option "tick Singapore" [ref=f125e1568] [cursor=pointer]:
+        - img "tick" [ref=f125e1570]
+        - generic [ref=f125e1573]: Singapore
+      - option "tick Sint Maarten (Dutch part)" [ref=f125e1574] [cursor=pointer]:
+        - img "tick" [ref=f125e1576]
+        - generic [ref=f125e1579]: Sint Maarten (Dutch part)
+      - option "tick Slovakia" [ref=f125e1580] [cursor=pointer]:
+        - img "tick" [ref=f125e1582]
+        - generic [ref=f125e1585]: Slovakia
+      - option "tick Slovenia" [ref=f125e1586] [cursor=pointer]:
+        - img "tick" [ref=f125e1588]
+        - generic [ref=f125e1591]: Slovenia
+      - option "tick Solomon Islands" [ref=f125e1592] [cursor=pointer]:
+        - img "tick" [ref=f125e1594]
+        - generic [ref=f125e1597]: Solomon Islands
+      - option "tick Somalia" [ref=f125e1598] [cursor=pointer]:
+        - img "tick" [ref=f125e1600]
+        - generic [ref=f125e1603]: Somalia
+      - option "tick South Africa" [ref=f125e1604] [cursor=pointer]:
+        - img "tick" [ref=f125e1606]
+        - generic [ref=f125e1609]: South Africa
+      - option "tick South Georgia and the South Sandwich Islands" [ref=f125e1610] [cursor=pointer]:
+        - img "tick" [ref=f125e1612]
+        - generic [ref=f125e1615]: South Georgia and the South Sandwich Islands
+      - option "tick South Sudan" [ref=f125e1616] [cursor=pointer]:
+        - img "tick" [ref=f125e1618]
+        - generic [ref=f125e1621]: South Sudan
+      - option "tick Spain" [ref=f125e1622] [cursor=pointer]:
+        - img "tick" [ref=f125e1624]
+        - generic [ref=f125e1627]: Spain
+      - option "tick Sri Lanka" [ref=f125e1628] [cursor=pointer]:
+        - img "tick" [ref=f125e1630]
+        - generic [ref=f125e1633]: Sri Lanka
+      - option "tick Sudan" [ref=f125e1634] [cursor=pointer]:
+        - img "tick" [ref=f125e1636]
+        - generic [ref=f125e1639]: Sudan
+      - option "tick Suriname" [ref=f125e1640] [cursor=pointer]:
+        - img "tick" [ref=f125e1642]
+        - generic [ref=f125e1645]: Suriname
+      - option "tick Svalbard and Jan Mayen" [ref=f125e1646] [cursor=pointer]:
+        - img "tick" [ref=f125e1648]
+        - generic [ref=f125e1651]: Svalbard and Jan Mayen
+      - option "tick Sweden" [ref=f125e1652] [cursor=pointer]:
+        - img "tick" [ref=f125e1654]
+        - generic [ref=f125e1657]: Sweden
+      - option "tick Switzerland" [ref=f125e1658] [cursor=pointer]:
+        - img "tick" [ref=f125e1660]
+        - generic [ref=f125e1663]: Switzerland
+      - option "tick Syrian Arab Republic" [ref=f125e1664] [cursor=pointer]:
+        - img "tick" [ref=f125e1666]
+        - generic [ref=f125e1669]: Syrian Arab Republic
+      - option "tick Taiwan (Province of China)" [ref=f125e1670] [cursor=pointer]:
+        - img "tick" [ref=f125e1672]
+        - generic [ref=f125e1675]: Taiwan (Province of China)
+      - option "tick Tajikistan" [ref=f125e1676] [cursor=pointer]:
+        - img "tick" [ref=f125e1678]
+        - generic [ref=f125e1681]: Tajikistan
+      - option "tick Tanzania, United Republic of" [ref=f125e1682] [cursor=pointer]:
+        - img "tick" [ref=f125e1684]
+        - generic [ref=f125e1687]: Tanzania, United Republic of
+      - option "tick Thailand" [ref=f125e1688] [cursor=pointer]:
+        - img "tick" [ref=f125e1690]
+        - generic [ref=f125e1693]: Thailand
+      - option "tick Timor-Leste" [ref=f125e1694] [cursor=pointer]:
+        - img "tick" [ref=f125e1696]
+        - generic [ref=f125e1699]: Timor-Leste
+      - option "tick Togo" [ref=f125e1700] [cursor=pointer]:
+        - img "tick" [ref=f125e1702]
+        - generic [ref=f125e1705]: Togo
+      - option "tick Tokelau" [ref=f125e1706] [cursor=pointer]:
+        - img "tick" [ref=f125e1708]
+        - generic [ref=f125e1711]: Tokelau
+      - option "tick Tonga" [ref=f125e1712] [cursor=pointer]:
+        - img "tick" [ref=f125e1714]
+        - generic [ref=f125e1717]: Tonga
+      - option "tick Trinidad and Tobago" [ref=f125e1718] [cursor=pointer]:
+        - img "tick" [ref=f125e1720]
+        - generic [ref=f125e1723]: Trinidad and Tobago
+      - option "tick Tunisia" [ref=f125e1724] [cursor=pointer]:
+        - img "tick" [ref=f125e1726]
+        - generic [ref=f125e1729]: Tunisia
+      - option "tick Turkey" [ref=f125e1730] [cursor=pointer]:
+        - img "tick" [ref=f125e1732]
+        - generic [ref=f125e1735]: Turkey
+      - option "tick Turkmenistan" [ref=f125e1736] [cursor=pointer]:
+        - img "tick" [ref=f125e1738]
+        - generic [ref=f125e1741]: Turkmenistan
+      - option "tick Turks and Caicos Islands" [ref=f125e1742] [cursor=pointer]:
+        - img "tick" [ref=f125e1744]
+        - generic [ref=f125e1747]: Turks and Caicos Islands
+      - option "tick Tuvalu" [ref=f125e1748] [cursor=pointer]:
+        - img "tick" [ref=f125e1750]
+        - generic [ref=f125e1753]: Tuvalu
+      - option "tick Uganda" [ref=f125e1754] [cursor=pointer]:
+        - img "tick" [ref=f125e1756]
+        - generic [ref=f125e1759]: Uganda
+      - option "tick Ukraine" [ref=f125e1760] [cursor=pointer]:
+        - img "tick" [ref=f125e1762]
+        - generic [ref=f125e1765]: Ukraine
+      - option "tick United Arab Emirates" [ref=f125e1766] [cursor=pointer]:
+        - img "tick" [ref=f125e1768]
+        - generic [ref=f125e1771]: United Arab Emirates
+      - option "tick United Kingdom of Great Britain and Northern Ireland" [ref=f125e1772] [cursor=pointer]:
+        - img "tick" [ref=f125e1774]
+        - generic [ref=f125e1777]: United Kingdom of Great Britain and Northern Ireland
+      - option "tick United States Minor Outlying Islands" [ref=f125e1778] [cursor=pointer]:
+        - img "tick" [ref=f125e1780]
+        - generic [ref=f125e1783]: United States Minor Outlying Islands
+      - option "tick United States of America" [ref=f125e1784] [cursor=pointer]:
+        - img "tick" [ref=f125e1786]
+        - generic [ref=f125e1789]: United States of America
+      - option "tick Uruguay" [ref=f125e1790] [cursor=pointer]:
+        - img "tick" [ref=f125e1792]
+        - generic [ref=f125e1795]: Uruguay
+      - option "tick Uzbekistan" [ref=f125e1796] [cursor=pointer]:
+        - img "tick" [ref=f125e1798]
+        - generic [ref=f125e1801]: Uzbekistan
+      - option "tick Vanuatu" [ref=f125e1802] [cursor=pointer]:
+        - img "tick" [ref=f125e1804]
+        - generic [ref=f125e1807]: Vanuatu
+      - option "tick Venezuela (Bolivarian Republic of)" [ref=f125e1808] [cursor=pointer]:
+        - img "tick" [ref=f125e1810]
+        - generic [ref=f125e1813]: Venezuela (Bolivarian Republic of)
+      - option "tick Viet Nam" [selected] [ref=f125e1814] [cursor=pointer]:
+        - img "tick" [ref=f125e1816]
+        - generic [ref=f125e1819]: Viet Nam
+      - option "tick Virgin Islands (British)" [ref=f125e1820] [cursor=pointer]:
+        - img "tick" [ref=f125e1822]
+        - generic [ref=f125e1825]: Virgin Islands (British)
+      - option "tick Virgin Islands (U.S.)" [ref=f125e1826] [cursor=pointer]:
+        - img "tick" [ref=f125e1828]
+        - generic [ref=f125e1831]: Virgin Islands (U.S.)
+      - option "tick Wallis and Futuna" [ref=f125e1832] [cursor=pointer]:
+        - img "tick" [ref=f125e1834]
+        - generic [ref=f125e1837]: Wallis and Futuna
+      - option "tick Western Sahara" [ref=f125e1838] [cursor=pointer]:
+        - img "tick" [ref=f125e1840]
+        - generic [ref=f125e1843]: Western Sahara
+      - option "tick Yemen" [ref=f125e1844] [cursor=pointer]:
+        - img "tick" [ref=f125e1846]
+        - generic [ref=f125e1849]: Yemen
+      - option "tick Zambia" [ref=f125e1850] [cursor=pointer]:
+        - img "tick" [ref=f125e1852]
+        - generic [ref=f125e1855]: Zambia
+      - option "tick Zimbabwe" [ref=f125e1856] [cursor=pointer]:
+        - img "tick" [ref=f125e1858]
+        - generic [ref=f125e1861]: Zimbabwe

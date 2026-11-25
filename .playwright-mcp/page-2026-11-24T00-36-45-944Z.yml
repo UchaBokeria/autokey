@@ -1,0 +1,128 @@
+- generic [ref=f53e1]:
+  - generic [ref=f53e4]:
+    - complementary [ref=f53e5]:
+      - generic [ref=f53e8]:
+        - link [ref=f53e9] [cursor=pointer]:
+          - /url: /AI-YONL5PGMX
+        - generic [ref=f53e12]:
+          - generic [ref=f53e13]:
+            - link [ref=f53e14] [cursor=pointer]:
+              - /url: /AI-YONL5PGMX
+              - button [ref=f53e15]
+            - link [ref=f53e19] [cursor=pointer]:
+              - /url: /AI-YONL5PGMX/gpu-containers
+              - button [ref=f53e20]
+          - generic [ref=f53e22]:
+            - generic [ref=f53e23]: ACCOUNT
+            - link [ref=f53e24] [cursor=pointer]:
+              - /url: /AI-YONL5PGMX/pricing/gpu-virtual-machine
+              - button [ref=f53e25]
+            - link [ref=f53e29] [cursor=pointer]:
+              - /url: /AI-YONL5PGMX/billing
+              - button [ref=f53e30]
+            - link [ref=f53e34] [cursor=pointer]:
+              - /url: /AI-YONL5PGMX/referral
+              - button [ref=f53e35]
+            - link [ref=f53e39] [cursor=pointer]:
+              - /url: /AI-YONL5PGMX/usage
+              - button [ref=f53e40]
+            - link [ref=f53e44] [cursor=pointer]:
+              - /url: /AI-YONL5PGMX/audit-logs
+              - button [ref=f53e45]
+            - button [disabled] [ref=f53e50]
+          - generic [ref=f53e55]:
+            - generic [ref=f53e56]: HELP
+            - link [ref=f53e57] [cursor=pointer]:
+              - /url: https://fptcloud.com/en/fpt-ai-factory-en/
+              - button [ref=f53e58]
+            - link [ref=f53e62] [cursor=pointer]:
+              - /url: https://support.fptcloud.jp/ja-JP/support/home
+              - button [ref=f53e63]
+            - button [ref=f53e67] [cursor=pointer]
+    - generic [ref=f53e68]:
+      - generic [ref=f53e71]:
+        - heading "Billing" [level=6] [ref=f53e124]
+        - generic [ref=f53e73]:
+          - combobox "selected" [ref=f53e74] [cursor=pointer]:
+            - generic [ref=f53e78]: AI-YONL5PGMX
+          - combobox "selected" [ref=f53e84] [cursor=pointer]:
+            - generic [ref=f53e88]: Japan (JPN01)
+          - button [ref=f53e95] [cursor=pointer]:
+            - strong [ref=f53e98]: "Total Balance: $0.00"
+          - combobox "selected" [ref=f53e101] [cursor=pointer]:
+            - generic [ref=f53e102]: EN
+          - button [ref=f53e108] [cursor=pointer]
+          - listitem [ref=f53e113]:
+            - img "User" [ref=f53e115]: U
+      - main [ref=f53e116]:
+        - main [ref=f53e119]:
+          - generic [ref=f53e126]:
+            - generic [ref=f53e127]:
+              - generic [ref=f53e130]:
+                - generic [ref=f53e131]:
+                  - heading "Total Balance" [level=5] [ref=f53e132]
+                  - generic [ref=f53e133]: $0.00
+                  - generic [ref=f53e135]:
+                    - generic [ref=f53e138]:
+                      - generic [ref=f53e139]: Top-up
+                      - generic [ref=f53e140]: $0.00
+                    - generic [ref=f53e144]:
+                      - generic [ref=f53e145]: Voucher
+                      - generic [ref=f53e149]: $0.00
+                    - generic [ref=f53e153]:
+                      - generic [ref=f53e154]: Billing plans
+                      - generic [ref=f53e158]: $0.00
+                - button "Add Credit" [ref=f53e159] [cursor=pointer]
+              - generic [ref=f53e163]:
+                - generic [ref=f53e164]: Add Voucher
+                - generic [ref=f53e165]: Enter your voucher code to redeem credits
+                - generic [ref=f53e166]:
+                  - textbox "Voucher code" [ref=f53e168]
+                  - button "Apply Code" [ref=f53e169] [cursor=pointer]
+            - generic [ref=f53e172]:
+              - tablist [ref=f53e173]:
+                - tab "Credit history" [selected] [ref=f53e174]
+                - tab "Payment history" [ref=f53e176] [cursor=pointer]
+                - tab "Voucher list" [ref=f53e178] [cursor=pointer]
+                - tab "Billing plans" [ref=f53e180] [cursor=pointer]
+                - tab "Settings" [ref=f53e182] [cursor=pointer]
+              - generic [ref=f53e184]:
+                - tabpanel "Credit history" [ref=f53e185]:
+                  - generic [ref=f53e186]:
+                    - generic [ref=f53e187]:
+                      - generic [ref=f53e188]:
+                        - generic [ref=f53e189]:
+                          - img "search" [ref=f53e191] [cursor=pointer]
+                          - textbox "Source" [ref=f53e194]
+                        - combobox "selected" [ref=f53e195] [cursor=pointer]:
+                          - generic [ref=f53e196]: All
+                        - button "Filter" [ref=f53e203] [cursor=pointer]
+                      - button "Export Excel" [ref=f53e208] [cursor=pointer]
+                    - generic [ref=f53e216]:
+                      - generic [ref=f53e218]:
+                        - grid [ref=f53e219]:
+                          - rowgroup [ref=f53e229]:
+                            - row [ref=f53e230]:
+                              - columnheader "Date" [ref=f53e231]
+                              - columnheader "Service" [ref=f53e232]
+                              - columnheader "Source" [ref=f53e233]
+                              - columnheader "Description" [ref=f53e234]
+                              - columnheader "Code" [ref=f53e235]
+                              - columnheader "Plan ID" [ref=f53e236]
+                              - columnheader "Status" [ref=f53e237]
+                              - columnheader "Amount" [ref=f53e238]
+                          - rowgroup
+                        - generic [ref=f53e260]:
+                          - heading "No credit transactions found" [level=2] [ref=f53e261]
+                          - paragraph [ref=f53e263]: It looks like there aren’t any transaction yet. Top up your balance to start use AI Factory services
+                      - generic [ref=f53e264]: "Total items: 0"
+                - text: "* *"
+  - dialog [ref=f53e268]:
+    - generic [ref=f53e269]: Billing currency
+    - generic [ref=f53e270]:
+      - text: Select a currency for your payment and balance
+      - combobox "selected" [active] [ref=f53e271] [cursor=pointer]:
+        - generic [ref=f53e275]: JPY - Japanese yen
+      - generic [ref=f53e282]: "NOTE: You can only choose once and cannot change it later"
+      - generic [ref=f53e283]: Any payments you make will be credited to the balance in this currency.
+    - button "Save" [ref=f53e286] [cursor=pointer]

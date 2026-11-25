@@ -1,0 +1,289 @@
+- generic [ref=f60e27]:
+  - generic [ref=f60e28]:
+    - button [ref=f60e29] [cursor=pointer]
+    - img [ref=f60e31] [cursor=pointer]
+    - button "Get Premium" [ref=f60e41] [cursor=pointer]
+    - button [ref=f60e45] [cursor=pointer]
+  - generic [ref=f60e47]:
+    - generic [ref=f60e48]:
+      - generic [ref=f60e50] [cursor=pointer]:
+        - img "vn" [ref=f60e454]
+        - paragraph [ref=f60e53]: Vietnam
+      - generic [ref=f60e455]:
+        - textbox "Search" [ref=f60e461]
+        - generic [ref=f60e462]:
+          - paragraph [ref=f60e463]: Top locations
+          - generic [ref=f60e464] [cursor=pointer]:
+            - img "de" [ref=f60e466]
+            - paragraph [ref=f60e467]: Germany
+          - generic [ref=f60e468] [cursor=pointer]:
+            - img "gb" [ref=f60e470]
+            - paragraph [ref=f60e471]: United Kingdom (UK)
+          - generic [ref=f60e472] [cursor=pointer]:
+            - img "us" [ref=f60e474]
+            - paragraph [ref=f60e475]: United States (USA)
+          - paragraph [ref=f60e476]: All locations
+          - generic [ref=f60e477] [cursor=pointer]:
+            - img "dz" [ref=f60e479]
+            - paragraph [ref=f60e480]: Algeria
+          - generic [ref=f60e481] [cursor=pointer]:
+            - img "ar" [ref=f60e483]
+            - paragraph [ref=f60e484]: Argentina
+          - generic [ref=f60e485] [cursor=pointer]:
+            - img "au" [ref=f60e487]
+            - paragraph [ref=f60e488]: Australia
+          - generic [ref=f60e489] [cursor=pointer]:
+            - img "at" [ref=f60e491]
+            - paragraph [ref=f60e492]: Austria
+          - generic [ref=f60e493] [cursor=pointer]:
+            - img "be" [ref=f60e495]
+            - paragraph [ref=f60e496]: Belgium
+          - generic [ref=f60e497] [cursor=pointer]:
+            - img "bo" [ref=f60e499]
+            - paragraph [ref=f60e500]: Bolivia
+          - generic [ref=f60e501] [cursor=pointer]:
+            - img "br" [ref=f60e503]
+            - paragraph [ref=f60e504]: Brazil
+          - generic [ref=f60e505] [cursor=pointer]:
+            - img "bg" [ref=f60e507]
+            - paragraph [ref=f60e508]: Bulgaria
+          - generic [ref=f60e509] [cursor=pointer]:
+            - img "ca" [ref=f60e511]
+            - paragraph [ref=f60e512]: Canada
+          - generic [ref=f60e513] [cursor=pointer]:
+            - img "cl" [ref=f60e515]
+            - paragraph [ref=f60e516]: Chile
+          - generic [ref=f60e517] [cursor=pointer]:
+            - img "cn" [ref=f60e519]
+            - paragraph [ref=f60e520]: China
+          - generic [ref=f60e521] [cursor=pointer]:
+            - img "co" [ref=f60e523]
+            - paragraph [ref=f60e524]: Colombia
+          - generic [ref=f60e525] [cursor=pointer]:
+            - img "cr" [ref=f60e527]
+            - paragraph [ref=f60e528]: Costa Rica
+          - generic [ref=f60e529] [cursor=pointer]:
+            - img "hr" [ref=f60e531]
+            - paragraph [ref=f60e532]: Croatia
+          - generic [ref=f60e533] [cursor=pointer]:
+            - img "cy" [ref=f60e535]
+            - paragraph [ref=f60e536]: Cyprus
+          - generic [ref=f60e537] [cursor=pointer]:
+            - img "cz" [ref=f60e539]
+            - paragraph [ref=f60e540]: Czech Republic
+          - generic [ref=f60e541] [cursor=pointer]:
+            - img "dk" [ref=f60e543]
+            - paragraph [ref=f60e544]: Denmark
+          - generic [ref=f60e545] [cursor=pointer]:
+            - img "ec" [ref=f60e547]
+            - paragraph [ref=f60e548]: Ecuador
+          - generic [ref=f60e549] [cursor=pointer]:
+            - img "eg" [ref=f60e551]
+            - paragraph [ref=f60e552]: Egypt
+          - generic [ref=f60e553] [cursor=pointer]:
+            - img "ee" [ref=f60e555]
+            - paragraph [ref=f60e556]: Estonia
+          - generic [ref=f60e557] [cursor=pointer]:
+            - img "fi" [ref=f60e559]
+            - paragraph [ref=f60e560]: Finland
+          - generic [ref=f60e561] [cursor=pointer]:
+            - img "fr" [ref=f60e563]
+            - paragraph [ref=f60e564]: France
+          - generic [ref=f60e565] [cursor=pointer]:
+            - img "ge" [ref=f60e567]
+            - paragraph [ref=f60e568]: Georgia
+          - generic [ref=f60e569] [cursor=pointer]:
+            - img "gh" [ref=f60e571]
+            - paragraph [ref=f60e572]: Ghana
+          - generic [ref=f60e573] [cursor=pointer]:
+            - img "gr" [ref=f60e575]
+            - paragraph [ref=f60e576]: Greece
+          - generic [ref=f60e577] [cursor=pointer]:
+            - img "gt" [ref=f60e579]
+            - paragraph [ref=f60e580]: Guatemala
+          - generic [ref=f60e581] [cursor=pointer]:
+            - img "hk" [ref=f60e583]
+            - paragraph [ref=f60e584]: Hong Kong
+          - generic [ref=f60e585] [cursor=pointer]:
+            - img "hu" [ref=f60e587]
+            - paragraph [ref=f60e588]: Hungary
+          - generic [ref=f60e589] [cursor=pointer]:
+            - img "is" [ref=f60e591]
+            - paragraph [ref=f60e592]: Iceland
+          - generic [ref=f60e593] [cursor=pointer]:
+            - img "in" [ref=f60e595]
+            - paragraph [ref=f60e596]: India
+          - generic [ref=f60e597] [cursor=pointer]:
+            - img "id" [ref=f60e599]
+            - paragraph [ref=f60e600]: Indonesia
+          - generic [ref=f60e601] [cursor=pointer]:
+            - img "ie" [ref=f60e603]
+            - paragraph [ref=f60e604]: Ireland
+          - generic [ref=f60e605] [cursor=pointer]:
+            - img "il" [ref=f60e607]
+            - paragraph [ref=f60e608]: Israel
+          - generic [ref=f60e609] [cursor=pointer]:
+            - img "it" [ref=f60e611]
+            - paragraph [ref=f60e612]: Italy
+          - generic [ref=f60e613] [cursor=pointer]:
+            - img "ci" [ref=f60e615]
+            - paragraph [ref=f60e616]: Ivory Coast
+          - generic [ref=f60e617] [cursor=pointer]:
+            - img "jp" [ref=f60e619]
+            - paragraph [ref=f60e620]: Japan
+          - generic [ref=f60e621] [cursor=pointer]:
+            - img "jo" [ref=f60e623]
+            - paragraph [ref=f60e624]: Jordan
+          - generic [ref=f60e625] [cursor=pointer]:
+            - img "kz" [ref=f60e627]
+            - paragraph [ref=f60e628]: Kazakhstan
+          - generic [ref=f60e631] [cursor=pointer]:
+            - img "ke" [ref=f60e633]
+            - paragraph [ref=f60e634]: Kenya
+          - generic [ref=f60e635] [cursor=pointer]:
+            - img "kr" [ref=f60e637]
+            - paragraph [ref=f60e638]: Korea
+          - generic [ref=f60e639] [cursor=pointer]:
+            - img "kw" [ref=f60e641]
+            - paragraph [ref=f60e642]: Kuwait
+          - generic [ref=f60e643] [cursor=pointer]:
+            - img "kg" [ref=f60e645]
+            - paragraph [ref=f60e646]: Kyrgyzstan
+          - generic [ref=f60e647] [cursor=pointer]:
+            - img "lv" [ref=f60e649]
+            - paragraph [ref=f60e650]: Latvia
+          - generic [ref=f60e651] [cursor=pointer]:
+            - img "lt" [ref=f60e653]
+            - paragraph [ref=f60e654]: Lithuania
+          - generic [ref=f60e655] [cursor=pointer]:
+            - img "lu" [ref=f60e657]
+            - paragraph [ref=f60e658]: Luxembourg
+          - generic [ref=f60e659] [cursor=pointer]:
+            - img "my" [ref=f60e661]
+            - paragraph [ref=f60e662]: Malaysia
+          - generic [ref=f60e663] [cursor=pointer]:
+            - img "mt" [ref=f60e665]
+            - paragraph [ref=f60e666]: Malta
+          - generic [ref=f60e667] [cursor=pointer]:
+            - img "mx" [ref=f60e669]
+            - paragraph [ref=f60e670]: Mexico
+          - generic [ref=f60e671] [cursor=pointer]:
+            - img "mn" [ref=f60e673]
+            - paragraph [ref=f60e674]: Mongolia
+          - generic [ref=f60e675] [cursor=pointer]:
+            - img "ma" [ref=f60e677]
+            - paragraph [ref=f60e678]: Morocco
+          - generic [ref=f60e679] [cursor=pointer]:
+            - img "nl" [ref=f60e681]
+            - paragraph [ref=f60e682]: Netherlands
+          - generic [ref=f60e683] [cursor=pointer]:
+            - img "nz" [ref=f60e685]
+            - paragraph [ref=f60e686]: New Zealand
+          - generic [ref=f60e687] [cursor=pointer]:
+            - img "ni" [ref=f60e689]
+            - paragraph [ref=f60e690]: Nicaragua
+          - generic [ref=f60e691] [cursor=pointer]:
+            - img "ng" [ref=f60e693]
+            - paragraph [ref=f60e694]: Nigeria
+          - generic [ref=f60e695] [cursor=pointer]:
+            - img "no" [ref=f60e697]
+            - paragraph [ref=f60e698]: Norway
+          - generic [ref=f60e699] [cursor=pointer]:
+            - img "pk" [ref=f60e701]
+            - paragraph [ref=f60e702]: Pakistan
+          - generic [ref=f60e703] [cursor=pointer]:
+            - img "py" [ref=f60e705]
+            - paragraph [ref=f60e706]: Paraguay
+          - generic [ref=f60e707] [cursor=pointer]:
+            - img "pe" [ref=f60e709]
+            - paragraph [ref=f60e710]: Peru
+          - generic [ref=f60e711] [cursor=pointer]:
+            - img "ph" [ref=f60e713]
+            - paragraph [ref=f60e714]: Philippines
+          - generic [ref=f60e715] [cursor=pointer]:
+            - img "pl" [ref=f60e717]
+            - paragraph [ref=f60e718]: Poland
+          - generic [ref=f60e719] [cursor=pointer]:
+            - img "pt" [ref=f60e721]
+            - paragraph [ref=f60e722]: Portugal
+          - generic [ref=f60e723] [cursor=pointer]:
+            - img "pr" [ref=f60e725]
+            - paragraph [ref=f60e726]: Puerto Rico
+          - generic [ref=f60e727] [cursor=pointer]:
+            - img "ro" [ref=f60e729]
+            - paragraph [ref=f60e730]: Romania
+          - generic [ref=f60e731] [cursor=pointer]:
+            - img "ru" [ref=f60e733]
+            - paragraph [ref=f60e734]: Russia
+          - generic [ref=f60e735] [cursor=pointer]:
+            - img "sa" [ref=f60e737]
+            - paragraph [ref=f60e738]: Saudi Arabia
+          - generic [ref=f60e739] [cursor=pointer]:
+            - img "sg" [ref=f60e741]
+            - paragraph [ref=f60e742]: Singapore
+          - generic [ref=f60e743] [cursor=pointer]:
+            - img "sk" [ref=f60e745]
+            - paragraph [ref=f60e746]: Slovakia
+          - generic [ref=f60e747] [cursor=pointer]:
+            - img "si" [ref=f60e749]
+            - paragraph [ref=f60e750]: Slovenia
+          - generic [ref=f60e751] [cursor=pointer]:
+            - img "za" [ref=f60e753]
+            - paragraph [ref=f60e754]: South Africa
+          - generic [ref=f60e755] [cursor=pointer]:
+            - img "es" [ref=f60e757]
+            - paragraph [ref=f60e758]: Spain
+          - generic [ref=f60e759] [cursor=pointer]:
+            - img "lk" [ref=f60e761]
+            - paragraph [ref=f60e762]: Sri Lanka
+          - generic [ref=f60e763] [cursor=pointer]:
+            - img "se" [ref=f60e765]
+            - paragraph [ref=f60e766]: Sweden
+          - generic [ref=f60e767] [cursor=pointer]:
+            - img "ch" [ref=f60e769]
+            - paragraph [ref=f60e770]: Switzerland
+          - generic [ref=f60e771] [cursor=pointer]:
+            - img "tw" [ref=f60e773]
+            - paragraph [ref=f60e774]: Taiwan
+          - generic [ref=f60e775] [cursor=pointer]:
+            - img "th" [ref=f60e777]
+            - paragraph [ref=f60e778]: Thailand
+          - generic [ref=f60e779] [cursor=pointer]:
+            - img "tr" [ref=f60e781]
+            - paragraph [ref=f60e782]: Turkey
+          - generic [ref=f60e783] [cursor=pointer]:
+            - img "ua" [ref=f60e785]
+            - paragraph [ref=f60e786]: Ukraine
+          - generic [ref=f60e787] [cursor=pointer]:
+            - img "ae" [ref=f60e789]
+            - paragraph [ref=f60e790]: United Arab Emirates
+          - generic [ref=f60e791] [cursor=pointer]:
+            - img "uy" [ref=f60e793]
+            - paragraph [ref=f60e794]: Uruguay
+          - generic [ref=f60e795] [cursor=pointer]:
+            - img "vn" [ref=f60e797]
+            - paragraph [ref=f60e798]: Vietnam
+    - generic [ref=f60e58]:
+      - button [ref=f60e69] [cursor=pointer]
+      - generic [ref=f60e72]:
+        - generic [ref=f60e73]: "00 : 00 : 08"
+        - paragraph [ref=f60e76]: Connected
+        - generic [ref=f60e77]:
+          - img "vn" [ref=f60e803]
+          - paragraph [ref=f60e79]: 103.97.125.216
+      - generic [ref=f60e81]:
+        - paragraph [ref=f60e82]: Blocked threats
+        - generic [ref=f60e83]:
+          - generic [ref=f60e84]:
+            - paragraph [ref=f60e85]: "0"
+            - paragraph [ref=f60e86]: Phishing
+          - generic [ref=f60e87]:
+            - paragraph [ref=f60e88]: "0"
+            - paragraph [ref=f60e89]: Ads
+  - generic [ref=f60e91]:
+    - generic [ref=f60e92]: Urban VPN is also available on
+    - generic [ref=f60e93]:
+      - button [ref=f60e94] [cursor=pointer]
+      - button [ref=f60e97] [cursor=pointer]
+      - button [ref=f60e100] [cursor=pointer]
+      - button [ref=f60e103] [cursor=pointer]

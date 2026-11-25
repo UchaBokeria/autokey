@@ -229,8 +229,8 @@ func (c *Client) readLoop() {
 			// event broadcast: buffer recent ones for diagnosis.
 			c.mu.Lock()
 			c.events = append(c.events, m)
-			if len(c.events) > 200 {
-				c.events = c.events[len(c.events)-200:]
+			if len(c.events) > 4000 {
+				c.events = c.events[len(c.events)-4000:]
 			}
 			auth := c.proxyAuth
 			c.mu.Unlock()
@@ -668,14 +668,20 @@ func (s *Session) KeyPress(ctx context.Context, ch rune) error {
 	return err
 }
 
-// PressKey sends a non-text key (Tab, Enter, Escape, Backspace).
+// PressKey sends a non-text key (Tab, Enter, Escape, Backspace, Delete).
 func (s *Session) PressKey(ctx context.Context, key string) error {
-	codes := map[string]int{"Tab": 9, "Enter": 13, "Escape": 27, "Backspace": 8}
-	code := codes[key]
-	text := "\r"
-	typ := "keyDown"
-	if key == "Tab" {
-		typ, text = "rawKeyDown", ""
+	codes := map[string]int{"Tab": 9, "Enter": 13, "Escape": 27, "Backspace": 8, "Delete": 46}
+	code, ok := codes[key]
+	if !ok {
+		return fmt.Errorf("unsupported key %q (supported: Tab, Enter, Escape, Backspace, Delete)", key)
+	}
+	// Only Enter produces text ("\r") — everything else must be raw:
+	// sending text with a wrong key name previously made "-press
+	// Delete" type a phantom ENTER (verified the hard way).
+	text := ""
+	typ := "rawKeyDown"
+	if key == "Enter" {
+		text, typ = "\r", "keyDown"
 	}
 	if _, err := s.Call(ctx, "Input.dispatchKeyEvent", map[string]any{
 		"type": typ, "key": key, "code": key, "text": text,
@@ -690,6 +696,31 @@ func (s *Session) PressKey(ctx context.Context, key string) error {
 	return err
 }
 
+// usKeys maps printable-ASCII punctuation to its US-QWERTY physical key
+// (DOM code + Windows VK). CRITICAL: windowsVK must NEVER fall back to
+// ord(ch) — VK collisions turn a keystroke into a different key entirely:
+// ord('$')=36=VK_HOME made Chrome drop the text insert AND perform HOME
+// (cursor jumps to position 0), so every later char inserted at the FRONT —
+// the 11-char password "Pepela22$22" materialized as "22Pepela22" (10
+// chars, front-rotated) and Google rejected sign-in with "wrong password"
+// for hours while the visible-7-char "re-enter the characters" captcha
+// error masked it. ('!',' ' etc. collide with VK_PRIOR/VK_* similarly.)
+// Verified with a keydown/input event logger on a scratch input.
+var usKeys = map[rune]struct {
+	code string
+	vk   int
+}{
+	' ': {"Space", 32}, '!': {"Digit1", 49}, '@': {"Digit2", 50}, '#': {"Digit3", 51},
+	'$': {"Digit4", 52}, '%': {"Digit5", 53}, '^': {"Digit6", 54}, '&': {"Digit7", 55},
+	'*': {"Digit8", 56}, '(': {"Digit9", 57}, ')': {"Digit0", 48},
+	'-': {"Minus", 189}, '_': {"Minus", 189}, '=': {"Equal", 187}, '+': {"Equal", 187},
+	'[': {"BracketLeft", 219}, '{': {"BracketLeft", 219}, ']': {"BracketRight", 221}, '}': {"BracketRight", 221},
+	'\\': {"Backslash", 220}, '|': {"Backslash", 220}, ';': {"Semicolon", 186}, ':': {"Semicolon", 186},
+	'\'': {"Quote", 222}, '"': {"Quote", 222}, '`': {"Backquote", 192}, '~': {"Backquote", 192},
+	',': {"Comma", 188}, '<': {"Comma", 188}, '.': {"Period", 190}, '>': {"Period", 190},
+	'/': {"Slash", 191}, '?': {"Slash", 191},
+}
+
 func keyCode(ch rune) string {
 	switch {
 	case ch >= 'a' && ch <= 'z', ch >= 'A' && ch <= 'Z':
@@ -701,18 +732,12 @@ func keyCode(ch rune) string {
 	case ch >= '0' && ch <= '9':
 		return "Digit" + string(ch)
 	}
-	switch ch {
-	case ' ':
-		return "Space"
-	case '.':
-		return "Period"
-	case '@':
-		return "Digit2"
-	case '-':
-		return "Minus"
-	case '_':
-		return "Minus"
+	if k, ok := usKeys[ch]; ok {
+		return k.code
 	}
+	// Unknown rune: text still carries the character (verified: '^' with
+	// an undefined VK inserted fine), but the VK must be neutral (0), not
+	// ord(ch) — see the usKeys comment.
 	return "Unidentified"
 }
 
@@ -728,19 +753,11 @@ func windowsVK(ch rune) int {
 	case ch >= '0' && ch <= '9':
 		return int(ch)
 	}
-	switch ch {
-	case ' ':
-		return 32
-	case '.':
-		return 190
-	case '@':
-		return 50 // Digit2 physical key
-	case '-':
-		return 189
-	case '_':
-		return 189
-	case '/':
-		return 191
+	if k, ok := usKeys[ch]; ok {
+		return k.vk
 	}
-	return int(ch)
+	// NOT ord(ch): VK collisions (ord('$')=VK_HOME etc.) both drop the
+	// text insert and fire the VK's action — see usKeys comment. 0 is a
+	// neutral VK: Chrome then falls back to inserting event.text.
+	return 0
 }

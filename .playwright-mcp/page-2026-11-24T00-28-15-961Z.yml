@@ -1,0 +1,61 @@
+- generic [ref=f19e2]:
+  - generic [ref=f19e3]:
+    - img "FPTCLoudLogo" [ref=f19e6]
+    - generic [ref=f19e10]:
+      - banner [ref=f19e11]:
+        - heading "Sign up" [level=1] [ref=f19e12]
+      - generic [ref=f19e15]:
+        - generic [ref=f19e16]:
+          - generic [ref=f19e17]:
+            - generic [ref=f19e18]: First name *
+            - textbox "First name *" [ref=f19e21]:
+              - /placeholder: Enter first name
+          - generic [ref=f19e22]:
+            - generic [ref=f19e23]: Last name *
+            - textbox "Last name *" [ref=f19e26]:
+              - /placeholder: Enter last name
+        - generic [ref=f19e27]:
+          - generic [ref=f19e28]: Email *
+          - textbox "Email *" [ref=f19e31]:
+            - /placeholder: Enter email
+        - generic [ref=f19e32]:
+          - generic [ref=f19e33]: Username *
+          - generic [ref=f19e35]:
+            - textbox "Username *" [ref=f19e36]:
+              - /placeholder: Enter username
+            - generic [ref=f19e37]: 6–32 characters, using letters, numbers, "-", ".", "_" or "@"
+        - generic [ref=f19e38]:
+          - generic [ref=f19e39]: Password *
+          - generic [ref=f19e41]:
+            - textbox "Password *" [ref=f19e42]:
+              - /placeholder: Enter password
+            - button [ref=f19e43] [cursor=pointer]
+          - generic [ref=f19e44]:
+            - list [ref=f19e45]:
+              - listitem [ref=f19e46]: At least 1 lowercase letters
+              - listitem [ref=f19e47]: At least 12 characters
+              - listitem [ref=f19e48]: At least 1 special characters
+            - list [ref=f19e49]:
+              - listitem [ref=f19e50]: At least 1 uppercase letters
+              - listitem [ref=f19e51]: At least 1 digits
+        - generic [ref=f19e52]:
+          - generic [ref=f19e53]: Confirm password *
+          - generic [ref=f19e55]:
+            - textbox "Confirm password *" [ref=f19e56]:
+              - /placeholder: Confirm password
+            - button [ref=f19e57] [cursor=pointer]
+        - generic [ref=f19e61]:
+          - checkbox "By creating an account, you agree to our Terms and Privacy Policy." [ref=f19e62]
+          - generic [ref=f19e63]:
+            - text: By creating an account, you agree to our
+            - link "Terms and Privacy Policy" [ref=f19e64] [cursor=pointer]:
+              - /url: https://fptcloud.com/en/privacy-policy/
+            - text: .
+        - generic [ref=f19e65]:
+          - button "Sign up" [ref=f19e67] [cursor=pointer]
+          - link "Back to Sign in" [ref=f19e71] [cursor=pointer]:
+            - /url: /auth/realms/FptSmartCloud/login-actions/authenticate?client_id=ai-studio-jp&tab_id=IOthyFF8xHM&client_data=eyJydSI6Imh0dHBzOi8vYWktYXBpLmZwdGNsb3VkLmpwL3YxL2xvZ2luLWNhbGxiYWNrP3JlZGlyZWN0X3VyaT1hSFIwY0hNNkx5OWhhUzVtY0hSamJHOTFaQzVxY0M4PSIsInJ0IjoiY29kZSJ9
+  - generic [ref=f19e75]:
+    - generic [ref=f19e76]: https://fptcloud.com
+    - generic [ref=f19e78]: support@fptcloud.com/support@fptcloud.jp (Japan)
+    - generic [ref=f19e80]: 1800 6139 (Vietnam)/+81-800-300-9739 (Japan)

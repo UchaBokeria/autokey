@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"strings"
+	"time"
 
 	"github.com/uchabokeria/autokey/automation/internal/cdp"
 )
@@ -36,18 +37,46 @@ func captchaImageB64(ctx context.Context, s *cdp.Session) (string, error) {
 // typeCaptchaAnswer focuses the captcha response input and types the
 // answer with real key events.
 func typeCaptchaAnswer(ctx context.Context, s *cdp.Session, ans string) error {
-	v, err := s.Evaluate(ctx, `(function(){
+	for attempt := 1; attempt <= 2; attempt++ {
+		v, err := s.Evaluate(ctx, `(function(){
 	  const ins = Array.from(document.querySelectorAll('input')).filter(i => i.offsetParent);
 	  const capIn = ins.find(i => /text you hear/i.test((i.getAttribute('aria-label')||'') + (i.placeholder||'')));
 	  if (!capIn) return false;
-	  capIn.focus(); capIn.value='';
-	  return true;
+	  capIn.focus(); capIn.select();   // select() — a bare value='' reset is IGNORED
+	  return true;                     // by the Wiz input model; a REAL Delete
+	})()`)                              // key event clears it properly.
+		if err != nil {
+			return err
+		}
+		if b, _ := v.(bool); !b {
+			return fmt.Errorf("captcha input not found")
+		}
+		// Real Delete keystroke on the selection — clears the input's
+		// own model state too (verified: -press Delete works since the
+		// PressKey fix; before that it typed a phantom ENTER).
+		if err := s.PressKey(ctx, "Delete"); err != nil {
+			return err
+		}
+		if err := typeKeys(ctx, s, ans); err != nil {
+			return err
+		}
+		// Verify the field actually holds exactly the answer (guards
+		// against append/stale-model bugs and fill races).
+		got, err := s.Evaluate(ctx, `(function(){
+	  const ins = Array.from(document.querySelectorAll('input')).filter(i => i.offsetParent);
+	  const capIn = ins.find(i => /text you hear/i.test((i.getAttribute('aria-label')||'') + (i.placeholder||'')));
+	  return capIn ? (capIn.value||'') : null;
 	})()`)
-	if err != nil {
-		return err
+		if err == nil {
+			if gv, _ := got.(string); gv == ans {
+				// Let the input's own model register the value before
+				// any submit click races it (documented fill race).
+				time.Sleep(600 * time.Millisecond)
+				return nil
+			} else if got != nil {
+				continue // one retry with a fresh select+Delete
+			}
+		}
 	}
-	if b, _ := v.(bool); !b {
-		return fmt.Errorf("captcha input not found")
-	}
-	return typeKeys(ctx, s, ans)
+	return fmt.Errorf("captcha fill verify failed (value != answer after retry)")
 }

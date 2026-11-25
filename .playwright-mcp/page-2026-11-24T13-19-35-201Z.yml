@@ -1,0 +1,144 @@
+- generic [ref=f100e1]:
+  - generic [ref=f100e3]:
+    - generic [ref=f100e4]:
+      - complementary [ref=f100e5]:
+        - generic [ref=f100e8]:
+          - link [ref=f100e9] [cursor=pointer]:
+            - /url: /
+          - generic [ref=f100e12]:
+            - generic [ref=f100e13]:
+              - link [ref=f100e14] [cursor=pointer]:
+                - /url: /
+                - button [ref=f100e15]
+              - link [ref=f100e19] [cursor=pointer]:
+                - /url: /undefined/gpu-containers
+                - button [ref=f100e20]
+              - link [ref=f100e21] [cursor=pointer]:
+                - /url: https://marketplace.fptcloud.com/en
+                - button [ref=f100e22]
+            - generic [ref=f100e24]:
+              - generic [ref=f100e25]: ACCOUNT
+              - link [ref=f100e26] [cursor=pointer]:
+                - /url: /pricing/gpu-virtual-machine
+                - button [ref=f100e27]
+              - link [ref=f100e31] [cursor=pointer]:
+                - /url: /undefined/billing
+                - button [ref=f100e32]
+              - link [ref=f100e36] [cursor=pointer]:
+                - /url: /undefined/referral
+                - button [ref=f100e37]
+              - link [ref=f100e41] [cursor=pointer]:
+                - /url: /undefined/usage
+                - button [ref=f100e42]
+              - link [ref=f100e46] [cursor=pointer]:
+                - /url: /undefined/audit-logs
+                - button [ref=f100e47]
+              - button [disabled] [ref=f100e52]
+            - generic [ref=f100e57]:
+              - generic [ref=f100e58]: HELP
+              - link [ref=f100e59] [cursor=pointer]:
+                - /url: https://fptcloud.com/en/fpt-ai-factory-en/
+                - button [ref=f100e60]
+              - link [ref=f100e64] [cursor=pointer]:
+                - /url: https://support.fptcloud.com/en/support/home
+                - button [ref=f100e65]
+              - button [ref=f100e69] [cursor=pointer]
+      - generic [ref=f100e70]:
+        - generic [ref=f100e73]:
+          - heading "Home" [level=6] [ref=f100e74]
+          - generic [ref=f100e76]:
+            - combobox "selected" [ref=f100e77] [cursor=pointer]:
+              - generic [ref=f100e78]: EN
+            - button [ref=f100e84] [cursor=pointer]
+            - button "Sign in/Sign up" [ref=f100e88] [cursor=pointer]
+        - main [ref=f100e92]:
+          - generic [ref=f100e93]:
+            - generic [ref=f100e96]:
+              - generic [ref=f100e97]:
+                - generic [ref=f100e98]: Build, Deploy & Scale AI Faster
+                - generic [ref=f100e99]: Build, deploy, and manage your AI workloads from one place.
+              - generic [ref=f100e100]:
+                - link [ref=f100e101] [cursor=pointer]:
+                  - /url: /pricing
+                  - button "View pricing" [ref=f100e102]
+                - button "Enterprise solutions" [ref=f100e104] [cursor=pointer]
+              - img "nvidia" [ref=f100e106]
+            - generic [ref=f100e107]:
+              - generic [ref=f100e108]: Quick access
+              - generic [ref=f100e109] [cursor=pointer]:
+                - img "/assets/gpu-container-Lk0KNMub.png" [ref=f100e112]
+                - generic [ref=f100e113]:
+                  - heading "Run a GPU Container" [level=4] [ref=f100e114]
+                  - paragraph [ref=f100e115]: Launch your container in a few minutes and start building immediately.
+              - generic [ref=f100e116] [cursor=pointer]:
+                - img "/assets/gpu-vm-f_X74PYL.png" [ref=f100e119]
+                - generic [ref=f100e120]:
+                  - heading "Create a GPU Virtual Machine" [level=4] [ref=f100e121]
+                  - paragraph [ref=f100e122]: Build your own environment with full OS-level control.
+              - generic [ref=f100e123] [cursor=pointer]:
+                - img "/assets/ai-inference-B7Fua7oK.png" [ref=f100e126]
+                - generic [ref=f100e127]:
+                  - heading "Explore AI Model Inference" [level=4] [ref=f100e128]
+                  - paragraph [ref=f100e129]: Explore AI Models, get your API keys and start integrating with Inference API
+            - generic [ref=f100e130]:
+              - generic [ref=f100e131]:
+                - generic [ref=f100e133]:
+                  - generic [ref=f100e135]:
+                    - link "Manage your account" [ref=f100e136] [cursor=pointer]:
+                      - /url: /undefined/billing
+                    - paragraph [ref=f100e139]: Easily manage your credit balance
+                  - button "Add credit" [ref=f100e141] [cursor=pointer]
+                - generic [ref=f100e145]:
+                  - generic [ref=f100e147]:
+                    - text: A large-scale GPU cluster
+                    - paragraph [ref=f100e148]: Contact us to get better pricing for long-term reservation
+                  - link [ref=f100e150] [cursor=pointer]:
+                    - /url: https://aifactory.fptcloud.com/fpt-ai-infrastructure/#contact
+                    - button "Reserve now" [ref=f100e151]
+              - generic [ref=f100e154]:
+                - generic [ref=f100e155]: Case studies
+                - list [ref=f100e159]:
+                  - listitem [ref=f100e160]:
+                    - link "Case studies with NVIDIA" [ref=f100e161] [cursor=pointer]:
+                      - /url: https://www.nvidia.com/en-us/case-studies/fpt-smart-cloud-levels-up-customer-service-operations/
+                    - paragraph [ref=f100e165]: FPT Smart Cloud enhances customer support and workforce development
+                  - listitem [ref=f100e166]:
+                    - link "AI Factory GPU Benchmark Comparison" [ref=f100e167] [cursor=pointer]:
+                      - /url: https://fptcloud.com/en/fpt-gpu-cloud-benchmark-gpus-for-ai-machine-learning/
+                    - paragraph [ref=f100e171]: Measures training speed and scalability across various GPU types to help users choose the best fit for their workloads.
+                  - listitem [ref=f100e172]:
+                    - link "Training LLMs with Slurm on Metal Cloud" [ref=f100e173] [cursor=pointer]:
+                      - /url: https://fptcloud.com/en/use-cases-for-large-language-models-on-metal-cloud/
+                    - paragraph [ref=f100e177]: Explores the realm of distributed training, empowering you to leverage multiple GPUs efficiently to train LLMs using Slurm on Metal Cloud
+                  - listitem [ref=f100e178]:
+                    - link "Vision-Language Models (VLM) for an Insurance company on NVIDIA H100 GPUs" [ref=f100e179] [cursor=pointer]:
+                      - /url: https://fptcloud.com/en/vision-language-models-vlm-use-cases-for-insurance-company-on-nvidia-h100-gpus/
+                    - paragraph [ref=f100e183]: Training large VLMs to power applications such as AI assistants, medical document analysis, and automated insurance claim processing.
+    - generic [ref=f100e186]:
+      - generic [ref=f100e187]:
+        - img "logo footer cloud" [ref=f100e188]
+        - link "About" [ref=f100e189] [cursor=pointer]:
+          - /url: https://fptcloud.com/en/about-us/
+        - link "Contact" [ref=f100e190] [cursor=pointer]:
+          - /url: https://fptcloud.com/en/contact/
+        - link "Terms" [ref=f100e191] [cursor=pointer]:
+          - /url: https://fptcloud.com/en/terms-of-use/
+        - link "Privacy Policy" [ref=f100e192] [cursor=pointer]:
+          - /url: https://fptcloud.com/en/privacy-policy/
+      - generic [ref=f100e193]: © 2026 FPT Corporation. All Rights Reserved.
+      - generic [ref=f100e194]:
+        - generic [ref=f100e195]: support@fptcloud.com - 1900 638 399
+        - generic [ref=f100e196]:
+          - link [ref=f100e197] [cursor=pointer]:
+            - /url: https://www.facebook.com/fptsmartcloud
+          - link [ref=f100e201] [cursor=pointer]:
+            - /url: https://www.linkedin.com/company/fpt-cloud/
+          - link [ref=f100e205] [cursor=pointer]:
+            - /url: https://www.youtube.com/channel/UCJM51jaizo0jSbv35HD2nYA
+  - dialog [ref=f100e211]:
+    - generic [ref=f100e214]:
+      - heading "Sign in to AI Factory" [level=2] [ref=f100e216]
+      - generic [ref=f100e217]: Welcome back! Please sign in to your account
+      - button "Continue with FPT ID" [active] [ref=f100e219] [cursor=pointer]
+      - button "Continue with Google" [ref=f100e230] [cursor=pointer]
+      - button "Continue with Microsoft" [ref=f100e240] [cursor=pointer]

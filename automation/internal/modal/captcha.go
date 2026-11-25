@@ -5,6 +5,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"io"
 	"net/http"
 	"strings"
 	"time"
@@ -43,6 +44,7 @@ func solveImageCaptcha(ctx context.Context, clientKey, b64 string) (string, erro
 	var out struct {
 		ErrorID          int    `json:"errorId"`
 		Status           string `json:"status"`
+		TaskID           string `json:"taskId"`
 		Solution         struct {
 			Text string `json:"text"`
 		} `json:"solution"`
@@ -51,8 +53,51 @@ func solveImageCaptcha(ctx context.Context, clientKey, b64 string) (string, erro
 	if err := json.NewDecoder(resp.Body).Decode(&out); err != nil {
 		return "", err
 	}
-	if out.ErrorID != 0 || out.Solution.Text == "" {
+	if out.ErrorID != 0 {
 		return "", fmt.Errorf("capsolver: %s", strings.TrimSpace(out.ErrorDescription+", status "+out.Status))
 	}
-	return out.Solution.Text, nil
+	if out.Solution.Text != "" {
+		// VERIFIED Nov-23: CapSolver usually answers ~3-5s SYNCHRONOUSLY
+		// in the createTask response itself ("rdmn", "wzud", "mwuh").
+		return out.Solution.Text, nil
+	}
+	// Queued: poll getTaskResult until ready (answer was observed to also
+	// land here after a duplicate createTask — dedup by image).
+	if out.TaskID == "" {
+		return "", fmt.Errorf("capsolver: no solution, no taskId (status %s)", out.Status)
+	}
+	deadline := time.Now().Add(50 * time.Second)
+	for time.Now().Before(deadline) {
+		time.Sleep(3 * time.Second)
+		poll, err := http.NewRequestWithContext(hctx, "POST", "https://api.capsolver.com/getTaskResult",
+			bytes.NewReader([]byte(`{"clientKey":"`+clientKey+`","taskId":"`+out.TaskID+`"}`)))
+		if err != nil {
+			return "", err
+		}
+		poll.Header.Set("Content-Type", "application/json")
+		presp, err := http.DefaultClient.Do(poll)
+		if err != nil {
+			return "", err
+		}
+		var pout struct {
+			ErrorID   int    `json:"errorId"`
+			Status    string `json:"status"`
+			Solution  struct {
+				Text string `json:"text"`
+			} `json:"solution"`
+			ErrorDesc string `json:"errorDescription"`
+		}
+		err = json.NewDecoder(io.LimitReader(presp.Body, 1<<20)).Decode(&pout)
+		presp.Body.Close()
+		if err != nil {
+			return "", err
+		}
+		if pout.ErrorID != 0 {
+			return "", fmt.Errorf("capsolver poll: %s", pout.ErrorDesc)
+		}
+		if pout.Solution.Text != "" {
+			return pout.Solution.Text, nil
+		}
+	}
+	return "", fmt.Errorf("capsolver: timed out waiting for %s", out.TaskID)
 }

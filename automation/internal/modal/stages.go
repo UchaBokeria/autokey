@@ -123,6 +123,42 @@ func (f *Flow) stepGuarded(ctx context.Context, s *cdp.Session) error {
 
 func (f *Flow) googleStep(ctx context.Context, s *cdp.Session) error {
 	f.snap(ctx, s, "09-google-step")
+	// Sign-in attempt lock: "/signin/rejected" with "You've tried to
+	// sign in too many times" (seen live on both dev01 and dev02 after
+	// rapid sign-in cycles). The banner is a page-load snapshot that
+	// NEVER updates in place, and every credential submit EXTENDS the
+	// lock — so enter the same passive reload-poll wait as the phone
+	// leg instead of hammering the account-row chooser.
+	if txt, _ := docText(s); strings.Contains(txt, "tried to sign in too many times") {
+		f.step("google: sign-in attempt lock — reload-poll every 10 min (no submits)")
+		deadline := time.Now().Add(8 * time.Hour)
+		for time.Now().Before(deadline) {
+			select {
+			case <-ctx.Done():
+				return errStatic("run deadline reached during sign-in lock wait")
+			case <-time.After(10 * time.Minute):
+			}
+			cur, _ := ui.Location(ctx, s)
+			if cur == "" {
+				f.log("lock-poll: no location")
+				continue
+			}
+			if err := s.Navigate(ctx, cur, 8e9); err != nil {
+				f.log("lock-poll reload: %v", err)
+			}
+			time.Sleep(3 * time.Second)
+			t2, _ := docText(s)
+			if !strings.Contains(t2, "tried to sign in too many times") {
+				f.step("google: sign-in lock cleared — re-dispatching on the new page state")
+				return nil
+			}
+			loc, _ := ui.Location(ctx, s)
+			if strings.Contains(loc, "sessionexpired") || strings.Contains(t2, "You're not signed in") {
+				return errStatic("session expired during sign-in lock wait")
+			}
+		}
+		return errWaitDevice
+	}
 	// Skippable interstitials first (recovery email, consent, promo).
 	for _, skip := range []string{"Not now", "Skip", "I agree", "Yes, I'm in", "Confirm"} {
 		if ok, _ := ui.HasText(ctx, s, skip, "button", "contains"); ok {
@@ -162,19 +198,25 @@ func (f *Flow) googleStep(ctx context.Context, s *cdp.Session) error {
 		if err != nil {
 			f.log("captcha image extract: %v", err)
 		} else {
-			// Solver chain: NopeCHA textcaptcha (tuned for Google's
-			// login words) first, CapSolver ImageToText fallback.
+			// Solver chain: CapSolver ImageToText FIRST — VERIFIED Nov-23:
+			// NopeCHA textcaptcha word-hallucinates Google's login
+			// captchas (8-11 char "answers" like "nadirium" on 4-char
+			// captchas → 15+ straight rejections). CapSolver reads raw
+			// characters and answered correctly on both live tests
+			// ("rdmn", "wzud" — "wzud" was ACCEPTED by Google, proven by
+			// the banner moving from captcha-error to password-error).
+			// NopeCHA stays as a fallback only.
 			ans := ""
-			if f.NopeKey != "" {
+			if f.CaptchaKey != "" {
+				ans, err = solveImageCaptcha(ctx, f.CaptchaKey, b64)
+				f.log("capsolver answer: %q (err=%v)", ans, err)
+			}
+			if ans == "" && f.NopeKey != "" {
 				png, derr := base64.StdEncoding.DecodeString(b64)
 				if derr == nil {
 					ans, err = nopecha.SolveText(ctx, f.NopeKey, png)
 					f.log("nopecha answer: %q (err=%v)", ans, err)
 				}
-			}
-			if ans == "" && f.CaptchaKey != "" {
-				ans, err = solveImageCaptcha(ctx, f.CaptchaKey, b64)
-				f.log("capsolver answer: %q (err=%v)", ans, err)
 			}
 			ans = strings.ToLower(strings.TrimSpace(ans))
 			if ans != "" {

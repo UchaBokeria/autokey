@@ -53,7 +53,7 @@ type Purchase struct {
 	Country        string  `json:"country"`
 	Service        string  `json:"service"`
 	Cost           json.Number `json:"cost"`
-	CurrentBalance float64 `json:"current_balance"`
+	CurrentBalance json.Number `json:"current_balance"`
 	ExpiresIn      int     `json:"expires_in"`
 	Message        string  `json:"message"`
 }

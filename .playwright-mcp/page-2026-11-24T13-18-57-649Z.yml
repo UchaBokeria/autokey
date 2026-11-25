@@ -1,0 +1,139 @@
+- generic [ref=f82e1]:
+  - iframe [active] [ref=f82e1883]:
+    - img [ref=f98e17] [cursor=pointer]
+  - generic [ref=f82e3]:
+    - generic [ref=f82e4]:
+      - complementary [ref=f82e5]:
+        - generic [ref=f82e8]:
+          - link [ref=f82e9] [cursor=pointer]:
+            - /url: /
+          - generic [ref=f82e12]:
+            - generic [ref=f82e13]:
+              - link [ref=f82e14] [cursor=pointer]:
+                - /url: /
+                - button [ref=f82e15]
+              - link [ref=f82e19] [cursor=pointer]:
+                - /url: /undefined/gpu-containers
+                - button [ref=f82e20]
+              - link [ref=f82e21] [cursor=pointer]:
+                - /url: https://marketplace.fptcloud.com/en
+                - button [ref=f82e22]
+            - generic [ref=f82e24]:
+              - generic [ref=f82e25]: ACCOUNT
+              - link [ref=f82e26] [cursor=pointer]:
+                - /url: /pricing/gpu-virtual-machine
+                - button [ref=f82e27]
+              - link [ref=f82e31] [cursor=pointer]:
+                - /url: /undefined/billing
+                - button [ref=f82e32]
+              - link [ref=f82e36] [cursor=pointer]:
+                - /url: /undefined/referral
+                - button [ref=f82e37]
+              - link [ref=f82e41] [cursor=pointer]:
+                - /url: /undefined/usage
+                - button [ref=f82e42]
+              - link [ref=f82e46] [cursor=pointer]:
+                - /url: /undefined/audit-logs
+                - button [ref=f82e47]
+              - button [disabled] [ref=f82e52]
+            - generic [ref=f82e57]:
+              - generic [ref=f82e58]: HELP
+              - link [ref=f82e59] [cursor=pointer]:
+                - /url: https://fptcloud.com/en/fpt-ai-factory-en/
+                - button [ref=f82e60]
+              - link [ref=f82e64] [cursor=pointer]:
+                - /url: https://support.fptcloud.com/en/support/home
+                - button [ref=f82e65]
+              - button [ref=f82e69] [cursor=pointer]
+      - generic [ref=f82e70]:
+        - generic [ref=f82e73]:
+          - heading "Home" [level=6] [ref=f82e74]
+          - generic [ref=f82e76]:
+            - combobox "selected" [ref=f82e104] [cursor=pointer]:
+              - generic [ref=f82e105]: EN
+            - button [ref=f82e111] [cursor=pointer]
+            - button "Sign in/Sign up" [ref=f82e1884] [cursor=pointer]
+        - main [ref=f82e119]:
+          - generic [ref=f82e120]:
+            - generic [ref=f82e1890]:
+              - generic [ref=f82e1891]:
+                - generic [ref=f82e1892]: Build, Deploy & Scale AI Faster
+                - generic [ref=f82e1893]: Build, deploy, and manage your AI workloads from one place.
+              - generic [ref=f82e1894]:
+                - link [ref=f82e1895] [cursor=pointer]:
+                  - /url: /pricing
+                  - button "View pricing" [ref=f82e1896]
+                - button "Enterprise solutions" [ref=f82e1898] [cursor=pointer]
+              - img "nvidia" [ref=f82e1900]
+            - generic [ref=f82e1901]:
+              - generic [ref=f82e1902]: Quick access
+              - generic [ref=f82e1903] [cursor=pointer]:
+                - img "/assets/gpu-container-Lk0KNMub.png" [ref=f82e1906]
+                - generic [ref=f82e1907]:
+                  - heading "Run a GPU Container" [level=4] [ref=f82e1908]
+                  - paragraph [ref=f82e1909]: Launch your container in a few minutes and start building immediately.
+              - generic [ref=f82e1910] [cursor=pointer]:
+                - img "/assets/gpu-vm-f_X74PYL.png" [ref=f82e1913]
+                - generic [ref=f82e1914]:
+                  - heading "Create a GPU Virtual Machine" [level=4] [ref=f82e1915]
+                  - paragraph [ref=f82e1916]: Build your own environment with full OS-level control.
+              - generic [ref=f82e1917] [cursor=pointer]:
+                - img "/assets/ai-inference-B7Fua7oK.png" [ref=f82e1920]
+                - generic [ref=f82e1921]:
+                  - heading "Explore AI Model Inference" [level=4] [ref=f82e1922]
+                  - paragraph [ref=f82e1923]: Explore AI Models, get your API keys and start integrating with Inference API
+            - generic [ref=f82e1924]:
+              - generic [ref=f82e1925]:
+                - generic [ref=f82e1927]:
+                  - generic [ref=f82e1929]:
+                    - link "Manage your account" [ref=f82e1930] [cursor=pointer]:
+                      - /url: /undefined/billing
+                    - paragraph [ref=f82e1933]: Easily manage your credit balance
+                  - button "Add credit" [ref=f82e1935] [cursor=pointer]
+                - generic [ref=f82e1939]:
+                  - generic [ref=f82e1941]:
+                    - text: A large-scale GPU cluster
+                    - paragraph [ref=f82e1942]: Contact us to get better pricing for long-term reservation
+                  - link [ref=f82e1944] [cursor=pointer]:
+                    - /url: https://aifactory.fptcloud.com/fpt-ai-infrastructure/#contact
+                    - button "Reserve now" [ref=f82e1945]
+              - generic [ref=f82e1948]:
+                - generic [ref=f82e1949]: Case studies
+                - list [ref=f82e1953]:
+                  - listitem [ref=f82e1954]:
+                    - link "Case studies with NVIDIA" [ref=f82e1955] [cursor=pointer]:
+                      - /url: https://www.nvidia.com/en-us/case-studies/fpt-smart-cloud-levels-up-customer-service-operations/
+                    - paragraph [ref=f82e1959]: FPT Smart Cloud enhances customer support and workforce development
+                  - listitem [ref=f82e1960]:
+                    - link "AI Factory GPU Benchmark Comparison" [ref=f82e1961] [cursor=pointer]:
+                      - /url: https://fptcloud.com/en/fpt-gpu-cloud-benchmark-gpus-for-ai-machine-learning/
+                    - paragraph [ref=f82e1965]: Measures training speed and scalability across various GPU types to help users choose the best fit for their workloads.
+                  - listitem [ref=f82e1966]:
+                    - link "Training LLMs with Slurm on Metal Cloud" [ref=f82e1967] [cursor=pointer]:
+                      - /url: https://fptcloud.com/en/use-cases-for-large-language-models-on-metal-cloud/
+                    - paragraph [ref=f82e1971]: Explores the realm of distributed training, empowering you to leverage multiple GPUs efficiently to train LLMs using Slurm on Metal Cloud
+                  - listitem [ref=f82e1972]:
+                    - link "Vision-Language Models (VLM) for an Insurance company on NVIDIA H100 GPUs" [ref=f82e1973] [cursor=pointer]:
+                      - /url: https://fptcloud.com/en/vision-language-models-vlm-use-cases-for-insurance-company-on-nvidia-h100-gpus/
+                    - paragraph [ref=f82e1977]: Training large VLMs to power applications such as AI assistants, medical document analysis, and automated insurance claim processing.
+    - generic [ref=f82e1980]:
+      - generic [ref=f82e1981]:
+        - img "logo footer cloud" [ref=f82e1982]
+        - link "About" [ref=f82e1983] [cursor=pointer]:
+          - /url: https://fptcloud.com/en/about-us/
+        - link "Contact" [ref=f82e1984] [cursor=pointer]:
+          - /url: https://fptcloud.com/en/contact/
+        - link "Terms" [ref=f82e1985] [cursor=pointer]:
+          - /url: https://fptcloud.com/en/terms-of-use/
+        - link "Privacy Policy" [ref=f82e1986] [cursor=pointer]:
+          - /url: https://fptcloud.com/en/privacy-policy/
+      - generic [ref=f82e1987]: © 2026 FPT Corporation. All Rights Reserved.
+      - generic [ref=f82e1988]:
+        - generic [ref=f82e1989]: support@fptcloud.com - 1900 638 399
+        - generic [ref=f82e1990]:
+          - link [ref=f82e1991] [cursor=pointer]:
+            - /url: https://www.facebook.com/fptsmartcloud
+          - link [ref=f82e1995] [cursor=pointer]:
+            - /url: https://www.linkedin.com/company/fpt-cloud/
+          - link [ref=f82e1999] [cursor=pointer]:
+            - /url: https://www.youtube.com/channel/UCJM51jaizo0jSbv35HD2nYA

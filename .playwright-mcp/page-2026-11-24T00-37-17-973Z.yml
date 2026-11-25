@@ -1,0 +1,129 @@
+- generic [ref=f53e4]:
+  - complementary [ref=f53e5]:
+    - generic [ref=f53e8]:
+      - link [ref=f53e9] [cursor=pointer]:
+        - /url: /AI-YONL5PGMX
+      - generic [ref=f53e12]:
+        - generic [ref=f53e13]:
+          - link [ref=f53e14] [cursor=pointer]:
+            - /url: /AI-YONL5PGMX
+            - button [ref=f53e15]
+          - link [ref=f53e19] [cursor=pointer]:
+            - /url: /AI-YONL5PGMX/gpu-containers
+            - button [ref=f53e20]
+        - generic [ref=f53e22]:
+          - generic [ref=f53e23]: ACCOUNT
+          - link [ref=f53e24] [cursor=pointer]:
+            - /url: /AI-YONL5PGMX/pricing/gpu-virtual-machine
+            - button [ref=f53e25]
+          - link [ref=f53e29] [cursor=pointer]:
+            - /url: /AI-YONL5PGMX/billing
+            - button [ref=f53e30]
+          - link [ref=f53e34] [cursor=pointer]:
+            - /url: /AI-YONL5PGMX/referral
+            - button [ref=f53e35]
+          - link [ref=f53e39] [cursor=pointer]:
+            - /url: /AI-YONL5PGMX/usage
+            - button [ref=f53e40]
+          - link [ref=f53e44] [cursor=pointer]:
+            - /url: /AI-YONL5PGMX/audit-logs
+            - button [ref=f53e45]
+          - button [disabled] [ref=f53e50]
+        - generic [ref=f53e55]:
+          - generic [ref=f53e56]: HELP
+          - link [ref=f53e57] [cursor=pointer]:
+            - /url: https://fptcloud.com/en/fpt-ai-factory-en/
+            - button [ref=f53e58]
+          - link [ref=f53e62] [cursor=pointer]:
+            - /url: https://support.fptcloud.jp/ja-JP/support/home
+            - button [ref=f53e63]
+          - button [ref=f53e67] [cursor=pointer]
+  - generic [ref=f53e68]:
+    - generic [ref=f53e71]:
+      - heading "Billing" [level=6] [ref=f53e124]
+      - generic [ref=f53e73]:
+        - combobox "selected" [ref=f53e74] [cursor=pointer]:
+          - generic [ref=f53e78]: AI-YONL5PGMX
+        - combobox "selected" [ref=f53e84] [cursor=pointer]:
+          - generic [ref=f53e88]: Japan (JPN01)
+        - button [ref=f53e95] [cursor=pointer]:
+          - strong [ref=f53e98]: "Total Balance: $0.00"
+        - combobox "selected" [ref=f53e101] [cursor=pointer]:
+          - generic [ref=f53e102]: EN
+        - button [ref=f53e108] [cursor=pointer]
+        - listitem [ref=f53e113]:
+          - img "User" [ref=f53e115]: U
+    - main [ref=f53e116]:
+      - main [ref=f53e119]:
+        - generic [ref=f53e126]:
+          - generic [ref=f53e127]:
+            - generic [ref=f53e130]:
+              - generic [ref=f53e131]:
+                - heading "Total Balance" [level=5] [ref=f53e132]
+                - generic [ref=f53e133]: $0.00
+                - generic [ref=f53e135]:
+                  - generic [ref=f53e349]:
+                    - generic [ref=f53e350]: Top-up
+                    - generic [ref=f53e351]: $0.00
+                  - generic [ref=f53e354]:
+                    - generic [ref=f53e355]: Voucher
+                    - generic [ref=f53e359]: $0.00
+                  - generic [ref=f53e362]:
+                    - generic [ref=f53e363]: Billing plans
+                    - generic [ref=f53e367]: $0.00
+              - button "Add Credit" [ref=f53e159] [cursor=pointer]
+            - generic [ref=f53e163]:
+              - generic [ref=f53e164]: Add Voucher
+              - generic [ref=f53e165]: Enter your voucher code to redeem credits
+              - generic [ref=f53e166]:
+                - textbox "Voucher code" [ref=f53e168]
+                - button "Apply Code" [ref=f53e169] [cursor=pointer]
+          - generic [ref=f53e172]:
+            - tablist [ref=f53e173]:
+              - tab "Credit history" [ref=f53e174] [cursor=pointer]
+              - tab "Payment history" [ref=f53e176] [cursor=pointer]
+              - tab "Voucher list" [ref=f53e178] [cursor=pointer]
+              - tab "Billing plans" [active] [selected] [ref=f53e180]
+              - tab "Settings" [ref=f53e182] [cursor=pointer]
+            - generic [ref=f53e184]:
+              - tabpanel "Billing plans" [ref=f53e368]:
+                - generic [ref=f53e370]:
+                  - generic [ref=f53e371]:
+                    - generic [ref=f53e376]:
+                      - generic [ref=f53e377]: "0"
+                      - generic [ref=f53e378]: Active plans
+                    - generic [ref=f53e383]:
+                      - generic [ref=f53e384]: "0"
+                      - generic [ref=f53e385]: Expired plans
+                    - generic [ref=f53e390]:
+                      - generic [ref=f53e391]: $0.00
+                      - generic [ref=f53e392]: Total spent
+                    - generic [ref=f53e397]:
+                      - generic [ref=f53e398]: "0"
+                      - generic [ref=f53e399]: Expiring this month
+                  - generic [ref=f53e400]:
+                    - generic [ref=f53e401]:
+                      - img "search" [ref=f53e403] [cursor=pointer]
+                      - textbox "Search by Billing Plan ID or Name" [ref=f53e406]
+                    - button "Filter" [ref=f53e407] [cursor=pointer]
+                  - generic [ref=f53e415]:
+                    - generic [ref=f53e417]:
+                      - grid [ref=f53e418]:
+                        - rowgroup [ref=f53e430]:
+                          - row [ref=f53e431]:
+                            - columnheader "Plan ID" [ref=f53e432]
+                            - columnheader "Billing Plan Name" [ref=f53e437]
+                            - columnheader "Service" [ref=f53e440]
+                            - columnheader "Start date" [ref=f53e441]
+                            - columnheader "End date" [ref=f53e446]
+                            - columnheader "Plan status" [ref=f53e451]
+                            - columnheader "Spent amount" [ref=f53e452]
+                            - columnheader "Total amount" [ref=f53e455]
+                            - columnheader "Payment status" [ref=f53e460]
+                            - columnheader "Action" [ref=f53e461]
+                        - rowgroup
+                      - generic [ref=f53e481]:
+                        - paragraph [ref=f53e483]: It looks like no billing plan is set up yet. Contact us to create a custom plan with flexible payment options
+                        - button "Contact sales" [ref=f53e484] [cursor=pointer]
+                    - generic [ref=f53e486]: "Total items: 0"
+              - text: "* *"
