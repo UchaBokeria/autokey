@@ -56,7 +56,7 @@ curl -X POST http://127.0.0.1:8765/v1/generate \
 - `autokey.service` — the hook (`Restart=always`).
 - `autokey-tunnel.service` — ingress, `BindsTo` the hook:
   - **Named tunnel** if `~/.config/autokey/tunnel.yml` exists
-    (stable hostname, e.g. `https://hook.uchabokeria.space` — create
+    (stable hostname, e.g. `https://hook.uchabokeria.shop` — create
     once via `cloudflared tunnel create` + dashboard hostname route).
   - **Quick tunnel fallback** otherwise: fresh `trycloudflare.com`
     URL per restart, inbox Worker auto-repointed via `worker deploy`.

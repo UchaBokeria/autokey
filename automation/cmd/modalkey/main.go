@@ -164,7 +164,7 @@ func main() {
 		CardExp:     *cardExp,
 		CardCVV:     *cardCVV,
 		// Card holder = the email's username (user rule: name matches
-		// the Google-identity username, e.g. dev01@uchabokeria.space
+		// the Google-identity username, e.g. dev01@uchabokeria.shop
 		// → "dev01").
 		CardHolder:     cardHolderFor(*gEmail),
 		Address1:       *addr1,

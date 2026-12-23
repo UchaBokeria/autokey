@@ -367,13 +367,13 @@ func onCodeScreen(ctx context.Context, s *cdp.Session) (bool, error) {
 func (f *Flow) uiLogout(ctx context.Context, s *cdp.Session) error {
 	// Opener: the sidebar account chip is a BUTTON whose text is the
 	// account email + "Personal account" (verified live, 3 runs:
-	// "O oct12102026-XXXX@uchabokeria.space Personal account"). The
+	// "O <account email> Personal account"). The
 	// display name varies (TU Test User vs O <email>), so match the
 	// STABLE parts: email local-part, domain, or "Personal account".
 	// Plain press/release never opens its menu — HoverClick does.
 	openers := []string{}
 	if at := strings.Index(f.Email, "@"); at > 0 {
-		openers = append(openers, f.Email[:at], "uchabokeria.space")
+		openers = append(openers, f.Email[:at], f.Email[at+1:])
 	}
 	openers = append(openers, "Personal account", "Test User",
 		f.First+" "+f.Last, f.First, "TU")

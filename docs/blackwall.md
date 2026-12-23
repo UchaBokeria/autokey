@@ -14,7 +14,7 @@ not on the dev machine. Same user/home layout (`scriptkid`,
 | tunnel config | `~/.config/autokey/tunnel.yml` (named `autokey-hook`) |
 | units | `~/.config/systemd/user/autokey{,-tunnel}.service` (enabled) |
 | cloudflared | `~/.local/bin/cloudflared` |
-| public URL | `https://hook.uchabokeria.space` (dashboard hostname route) |
+| public URL | `https://hook.uchabokeria.shop` (dashboard hostname route) |
 
 ## Redeploy
 

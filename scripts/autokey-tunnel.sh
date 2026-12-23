@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # autokey-tunnel: persistent ingress + worker repoint.
 # Mode 1 (preferred): named tunnel config at ~/.config/autokey/tunnel.yml
-#   -> stable hostname (e.g. hook.uchabokeria.space), run directly.
+#   -> stable hostname (e.g. hook.uchabokeria.shop), run directly.
 # Mode 2 (fallback): quick tunnel -> extract public URL -> redeploy the
 #   inbox worker to it, then wait. systemd restarts this on
 #   reboot/failure -> ingress self-heals.

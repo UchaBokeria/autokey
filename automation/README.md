@@ -13,7 +13,7 @@ go run ./cmd/apikey -email you@example.com
 # -entry "Start building" -otp-file /tmp/otp.txt   # poll PATH for the real
 # -profile DIR   # reuse profile (keeps login; default fresh temp per run)
 go run ./cmd/apikey -base https://dev.meta.ai -entry "Start building" \
-  -email you@uchabokeria.space -otp-file /tmp/otp.txt
+  -email you@uchabokeria.shop -otp-file /tmp/otp.txt
 ```
 
 Logs go to stderr (`[apikey] ...` per step); **stdout carries only the key**.
